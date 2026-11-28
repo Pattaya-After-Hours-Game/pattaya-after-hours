@@ -9,8 +9,13 @@ existing Gabby/Daisy frame indices, cell sizes, alpha cutoff and foot pivots.
 Sources, exact built-in ImageGen prompts, manifest, deterministic scoped packer
 and light/dark Godot previews are included. All eight atlases and portraits are
 installed in `assets/art/` and selected by saved staff identity. They use normal
-model-owned service, walking and performance states. Existing production art
-is retained. See [staff talents](../docs/design/STAFF_TALENTS.md) for hiring and stats.
+model-owned service, walking and performance states. On 29 November 2026 the
+bar-staff bodies (Dao, Mali, Fern, Nok, Jin, Pim, Gabby, Anong, and the four
+bartender recruits) were redrawn in the Shotgun / Navy sailor pixel style with
+shorter nightlife outfits. Portraits and the entertainer sheets are unchanged.
+The supplied revised atlases are the current packed artwork; retained source
+sheets describe the earlier outfits, so regenerating them restores that artwork.
+Existing production art besides those atlases is retained. See [staff talents](../docs/design/STAFF_TALENTS.md) for hiring and stats.
 
 This directory contains authoring material only. `.gdignore` and the export
 presets keep it out of the game. Runtime PNGs are in `assets/art/`; there are no

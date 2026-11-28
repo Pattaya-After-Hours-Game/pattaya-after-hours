@@ -6,14 +6,17 @@ Dao's existing sprite supplied the rendering style. Reference photos, names,
 logos and advertising copy are not included in the pack. The nicknames below
 are the names of the eight discoverable recruits in the live hiring roster.
 
-![Cast lineup](lineup.png)
+![Original 27 November cast lineup](lineup.png)
+
+The lineup and bundled review images show the original 27 November outfits;
+the four bartender runtime atlases were updated on 29 November.
 
 | Character | Role | Design | Frames |
 | --- | --- | --- | --- |
-| Copper | Bartender | Copper ponytail, red cropped shirt, black apron/shorts | 4 |
-| Platinum | Bartender | Blonde bob, black dress with magenta piping | 4 |
-| Ruby | Bartender | High bun, red camisole, burgundy apron, floral arm tattoo | 4 |
-| Rose | Bartender | Dark braid, pink blouse, plum shorts | 4 |
+| Copper | Bartender | Copper ponytail, deeper red wrap, shorter black shorts | 4 |
+| Platinum | Bartender | Blonde bob, shorter black dress with magenta piping | 4 |
+| Ruby | Bartender | High bun, lower red camisole, burgundy mini, floral arm tattoo | 4 |
+| Rose | Bartender | Dark braid, tied pink crop, shorter black shorts | 4 |
 | Violet | Entertainer | Long ponytail, lavender performance outfit, silver boots | 6 |
 | Goldie | Entertainer | Honey-blonde bob, white halter, plum/gold plaid | 6 |
 | Scarlet | Entertainer | Burgundy hair, red jacket, black stage outfit | 6 |
@@ -21,8 +24,12 @@ are the names of the eight discoverable recruits in the live hiring roster.
 
 ## Files and compatibility
 
-- `sources/`: eight full-resolution generated sheets, retained without edits.
+- `sources/`: the 27 November full-resolution sheets, retained without edits.
 - `atlases/`: eight transparent, single-row PNG atlases; 40 poses total.
+  The four bartender atlases were restyled on 29 November 2026 to the shorter
+  bar outfits, packed with nearest-neighbour into the same cells. Running
+  `tools/prepare_staff_pack.py` rebuilds those atlases from `sources/` and
+  puts the earlier outfits back.
 - `portraits/`: eight transparent 96×96 portrait crops.
 - [manifest.json](manifest.json): frame order, rectangles, pivots, animation
   mappings, source cuts, portrait crops and SHA-256 hashes.
@@ -61,7 +68,8 @@ review without starting a campaign or adding decorative staff to a live venue.
 The PNGs have real alpha; some source viewers can display RGB colour stored
 under transparent pixels. The packed edge sheet shows their actual composition.
 
-Verification results are recorded in [verification.json](verification.json).
+Original 27 November verification results are recorded in [verification.json](verification.json).
+Current sprite verification is recorded in [TESTING](../../docs/TESTING.md).
 Use `PATTAYA_PREVIEW_SCRIPT=tests/preview_staff_talents.gd tools/preview-art.sh`
 for live hiring cards, odds, service, roles, renewal, closure and reload views.
 Device play remains a separate check.

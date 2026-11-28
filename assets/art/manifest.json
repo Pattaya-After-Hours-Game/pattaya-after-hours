@@ -21,7 +21,7 @@
       640,
       192
     ],
-    "sha256": "7a48f657a2ee477b9963f8287cfbc603d9366f0cc078005647fd85c53c16bb6c"
+    "sha256": "abb6f8b819f1df54759b74152b76895b18c28f9f8674ee836c78f283d61fb41c"
   },
   "anong-walk": {
     "file": "res://assets/art/anong-walk.png",
@@ -29,7 +29,7 @@
       512,
       768
     ],
-    "sha256": "b380fe728b29f64d5e62b0dd94c46486d47a489dbdc42b75a5c112b2698aa3ed"
+    "sha256": "1b7c7873a1913e50e5f2e791e8cdab456c5477b69c899430247bcb642687602f"
   },
   "bed-race-beach": {
     "file": "res://assets/art/bed-race-beach.png",
@@ -133,7 +133,7 @@
       640,
       192
     ],
-    "sha256": "64ad2e17efc97a21acec20773a9e37a710d384b14313b96a9bc0368df421f3f0"
+    "sha256": "2c8075aba8a8debf085588f7bc58bd212ec13626257f379735508f2279677f50"
   },
   "district": {
     "file": "res://assets/art/district.png",
@@ -213,7 +213,7 @@
       640,
       192
     ],
-    "sha256": "4e4e9eeaa299850ecb0f97daf688e2b087bdb7f8b40450e03391c0793d85649c"
+    "sha256": "07fe949fd1f702f93f982569b6c8170b73d73cb413e42fb551675500f9dba083"
   },
   "fight-juno": {
     "file": "res://assets/art/fight-juno.png",
@@ -325,7 +325,7 @@
       640,
       192
     ],
-    "sha256": "0f6d08a192c6a33181bc0b8adc9e029aed9e585a06aa7ba47eed26dab764ff9e"
+    "sha256": "8718a7cb5d992ff3f3717f571b2af12a829ed92b79698dde2d972f93dcdf1ec0"
   },
   "gogo-1": {
     "file": "res://assets/art/gogo-1.png",
@@ -365,7 +365,7 @@
       640,
       192
     ],
-    "sha256": "dd01e9ff9959b100c90a5f97689055ffc71f5547cf1517b286616a28ae17f331"
+    "sha256": "28b62500e53bd5db6d8b531f224f75e9fca2b116af5d4b0973adf821899bb47e"
   },
   "june": {
     "file": "res://assets/art/june.png",
@@ -389,7 +389,7 @@
       640,
       192
     ],
-    "sha256": "815d64a95eb945b67aff020ab33fd86f9c20514e4af9868fe6cd0522273ef915"
+    "sha256": "5a8758af950eede29c0f35ad814d0f48ebe964be03e372fdd271b98062be88ec"
   },
   "may": {
     "file": "res://assets/art/may.png",
@@ -429,7 +429,7 @@
       640,
       192
     ],
-    "sha256": "01186e811dde64fccd45bb561f791697ca5fccbd265506554ce4822dd33ff80c"
+    "sha256": "cbebc930c808e55e9aa94cc290cdc73b269a8cc03229efb13664ddf85ebd1b65"
   },
   "patrons-capybara": {
     "file": "res://assets/art/patrons-capybara.png",
@@ -469,7 +469,7 @@
       640,
       192
     ],
-    "sha256": "669ec36df629041121d829a3a013dbd473cb9dc6236d65ef8adc82f30712f1dd"
+    "sha256": "5f9b658bd866cc3b7d7ce2bd9515ef6fb735a04197544f69b312ebc486f546e6"
   },
   "portrait-anong": {
     "file": "res://assets/art/portrait-anong.png",
@@ -1549,7 +1549,7 @@
       640,
       192
     ],
-    "sha256": "bc752e12fd39b09cc9435c9749a0f022e6a0fe906c7b775d166f696c04f881a4"
+    "sha256": "9aa4d20c24c37b3c2472fcb46e5f3230e22985e38dd62145621ef569377c7d46"
   },
   "staff-platinum": {
     "file": "res://assets/art/staff-platinum.png",
@@ -1557,7 +1557,7 @@
       640,
       192
     ],
-    "sha256": "92b2cfd27760193745b734471c7aa5f0f5dcc3f8edea36b297827d2feabcc447"
+    "sha256": "40015cb4beeff5a6dc2bddea16a19df298d8173cce3806f2e977e25509a84883"
   },
   "staff-rose": {
     "file": "res://assets/art/staff-rose.png",
@@ -1565,7 +1565,7 @@
       640,
       192
     ],
-    "sha256": "1c77ef858f94a0dd5f8e3bd18ba360b07dbf87328ca8e7d38d542151b765079c"
+    "sha256": "249e1739bd1ed402a39108f7b4198bec0969fb5f7e41dcd64644b9138fe5c41b"
   },
   "staff-ruby": {
     "file": "res://assets/art/staff-ruby.png",
@@ -1573,7 +1573,7 @@
       640,
       192
     ],
-    "sha256": "a6150b49174c56c0f268299497d2ce3bacfec5a8dc7ec622b5133d31d0d71961"
+    "sha256": "b975deb136463937691fc8535fc04dd3da0d13acd0ee023c2e2ec119d84062fc"
   },
   "customer-usn-avery": {
     "file": "res://assets/art/customer-usn-avery.png",

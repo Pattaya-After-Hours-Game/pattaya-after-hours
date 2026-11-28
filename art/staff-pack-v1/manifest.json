@@ -38,7 +38,7 @@
         ]
       ],
       "atlas": "atlases/staff-copper.png",
-      "sha256": "bc752e12fd39b09cc9435c9749a0f022e6a0fe906c7b775d166f696c04f881a4",
+      "sha256": "9aa4d20c24c37b3c2472fcb46e5f3230e22985e38dd62145621ef569377c7d46",
       "cell": [
         160,
         192
@@ -78,7 +78,8 @@
           3,
           0
         ]
-      }
+      },
+      "atlas_revision": "2026-11-29: supplied restyled atlas; source and portrait retain original 2026-11-27 artwork"
     },
     {
       "id": "staff-platinum",
@@ -117,7 +118,7 @@
         ]
       ],
       "atlas": "atlases/staff-platinum.png",
-      "sha256": "92b2cfd27760193745b734471c7aa5f0f5dcc3f8edea36b297827d2feabcc447",
+      "sha256": "40015cb4beeff5a6dc2bddea16a19df298d8173cce3806f2e977e25509a84883",
       "cell": [
         160,
         192
@@ -157,7 +158,8 @@
           3,
           0
         ]
-      }
+      },
+      "atlas_revision": "2026-11-29: supplied restyled atlas; source and portrait retain original 2026-11-27 artwork"
     },
     {
       "id": "staff-ruby",
@@ -196,7 +198,7 @@
         ]
       ],
       "atlas": "atlases/staff-ruby.png",
-      "sha256": "a6150b49174c56c0f268299497d2ce3bacfec5a8dc7ec622b5133d31d0d71961",
+      "sha256": "b975deb136463937691fc8535fc04dd3da0d13acd0ee023c2e2ec119d84062fc",
       "cell": [
         160,
         192
@@ -236,7 +238,8 @@
           3,
           0
         ]
-      }
+      },
+      "atlas_revision": "2026-11-29: supplied restyled atlas; source and portrait retain original 2026-11-27 artwork"
     },
     {
       "id": "staff-rose",
@@ -275,7 +278,7 @@
         ]
       ],
       "atlas": "atlases/staff-rose.png",
-      "sha256": "1c77ef858f94a0dd5f8e3bd18ba360b07dbf87328ca8e7d38d542151b765079c",
+      "sha256": "249e1739bd1ed402a39108f7b4198bec0969fb5f7e41dcd64644b9138fe5c41b",
       "cell": [
         160,
         192
@@ -315,7 +318,8 @@
           3,
           0
         ]
-      }
+      },
+      "atlas_revision": "2026-11-29: supplied restyled atlas; source and portrait retain original 2026-11-27 artwork"
     },
     {
       "id": "host-violet",

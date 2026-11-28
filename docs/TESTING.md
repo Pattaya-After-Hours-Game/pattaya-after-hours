@@ -1,5 +1,32 @@
 # Testing and release checks
 
+## Staff sprite refresh — 29 November 2026
+
+Verified the supplied 13 gameplay atlases: twelve four-pose staff sheets plus
+Anong's sixteen directional walking poses. Dimensions and frame counts match
+the previous release; all 64 cells have nonempty transparency bounds, no edge
+clipping and the existing four-pixel foot baseline. Runtime manifest hashes and
+the staff-pack atlas/source/portrait hashes match the files; the four restyled
+recruit atlases are identical in the authoring pack and runtime directory.
+
+Rendered every changed pose through the production `Art.frame` helper on light
+and dark backgrounds using `tools/preview-art.sh`. Inspected staff-talent previews
+and the economy runner's `gabby-*` / `staff-ready-*` states at 960×540 and
+1280×720: real sales, hiring, all venue types, off duty, expired contracts,
+renewal, closure and reload. No sprite mapping or clipping issue was found.
+
+The full isolated Godot 4.7.2 `tools/test.sh` passed, including gameplay/save/UI
+regressions and every pacing suite. Local documentation links and
+`git diff --check` passed.
+
+This change updates artwork and documentation only. Story, economy, saves,
+portraits, entertainer sheets and animation indices retain their existing rules.
+The original source sheets and historical preview images remain documented as
+older outfits; regenerating those sources restores the older artwork.
+Physical Android, Windows and macOS play remains unverified. Publication is
+confirmed separately by the main release workflow.
+
+
 ## UI readability audit — 29 November 2026
 
 Audited the opening/resume/reset menus, all five management tabs, drawer tops

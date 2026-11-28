@@ -1,5 +1,20 @@
 # Current implementation and release handoff
 
+## Staff sprite release — 29 November 2026
+
+The supplied gameplay outfit refresh covers Anong, Gabby, Dao, Mali, Fern, Nok,
+Jin, Pim, Copper, Platinum, Ruby and Rose, including Anong's directional walks.
+The thirteen runtime sheets retain their dimensions, pose slots and foot pivots.
+Updated the four recruit authoring copies and stale pack hashes. Existing
+portraits, entertainer artwork, gameplay and saves are unchanged.
+
+Prepared from synced main `600c61e` in `codex/staff-sprite-release` so the separate
+illustrated title-screen work and personal attachments remain untouched.
+See [sprite verification](TESTING.md#staff-sprite-refresh--29-november-2026).
+The main-push release workflow builds and publishes signed downloads after its
+own tests; this source record alone is not a publication receipt.
+
+
 ## UI polish — 29 November 2026
 
 Built on the integrated Navy-visitor commit `b80b82e` in the isolated

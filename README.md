@@ -1,5 +1,12 @@
 # Pattaya After Hours
 
+## Updated staff sprites
+
+Anong, Gabby, Dao, Mali, Fern, Nok, Jin, Pim, Copper, Platinum, Ruby and Rose
+have refreshed gameplay outfits, including Anong’s directional walking poses.
+Existing animation slots, staff identities and saved progress stay the same.
+See [the art notes](art/README.md).
+
 ## Clearer menus on desktop and phones
 
 The interface now uses opaque plum panels, brighter secondary text, consistent
