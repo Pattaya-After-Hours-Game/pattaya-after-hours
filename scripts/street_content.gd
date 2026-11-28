@@ -33,6 +33,7 @@ const RAT_STRAGGLERS = 6
 const RAT_PATROL_CATCHES = 24
 const RAT_INSTRUCTION = "Click or tap each rat to catch it."
 const RAT_CLOSE = "Close for the day and leave it to Bo"
+const NAVY_GUESTS = ["usn-avery", "usn-brooks", "usn-rivera"]
 const EVENTS = [
 	["Reopening Blackout", "The new BLUE HOUR sign is ready. Bo suggests testing the generator before the party.", "Rent a generator", 350, "The sign lights up. So does the entire street. Only the karaoke machine loses power."],
 	["US Navy Carrier Visit", "Shore leave is announced. A lot of people will want the same cold drink.", "Book relief shifts & ice", 500, "Last orders! The rush back to the ship begins. Bo counts the empty crates twice."],

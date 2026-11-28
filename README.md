@@ -329,6 +329,10 @@ busy the street is. The existing room artwork and final beer-bar terrace stay in
 Bar traffic uses front/rear views as it approaches or heads away; the district
 retains side-facing walkers and vehicles.
 
+During an active US Navy Carrier Visit, new visitor customers arrive as three
+distinct sailors, with walking, drinking, chatting and pool animations. They use
+normal orders and stock, and finish their visits when shore leave ends.
+
 Street events include Navy visits, inspections, floods, Songkran, viral crowds,
 low season, rival promotions, Rat Plague and Godzilla. When rats pour in from
 the restaurant down the street, call Bo to clear most of the swarm, then click or

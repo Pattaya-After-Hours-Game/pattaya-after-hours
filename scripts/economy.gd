@@ -1126,7 +1126,9 @@ func admit(bar: Dictionary, promoted: bool = false, opening: bool = false, audie
 	customer.visit_phase = "waiting"
 	# Cosmetic identity on new admissions only. Saved guests keep their old look;
 	# this consumes no RNG and cannot change traffic, orders or visit plans.
-	if int(customer.id)%48==24: customer.appearance = "charcoal"
+	if not opening and audience==1 and event_id()==1 and not s.get("practice",false):
+		customer.appearance = C.NAVY_GUESTS[posmod(int(customer.id),C.NAVY_GUESTS.size())]
+	elif int(customer.id)%48==24: customer.appearance = "charcoal"
 	elif int(customer.id)%48==12: customer.appearance = "shotgun"
 	customer.party_patience = C.CELEBRATION_PATIENCE if celebrating(bar) else 0
 	customer.commission_visit = C.COMMISSION_PERCENT>0 and promoter_bonus(bar)>0

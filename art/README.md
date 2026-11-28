@@ -599,3 +599,28 @@ and angle the kick pose; flying kicks carry it through actual airborne motion.
 Uppercuts tilt the punch upward, and launched hurt poses rotate until landing.
 Contact sparks use the strike position, with a lower point for sweeps. Inspect
 `tests/preview_fight_impact.gd` through `tools/preview-art.sh` at both sizes.
+
+## US Navy visitors — 28 November 2026
+
+Three original fictional adult shore-leave customers were generated with the
+built-in imagegen tool, using the existing Shotgun sheet as a style/layout reference.
+Each source supplies 25 authored transparent poses: directional walks, idle,
+standing/seated drinks and chat, pool, watching and beer-carrying variants.
+The existing deterministic customer builder packs each into a 640×1344 atlas
+with 160×192 cells (25 poses plus three idle padding cells), grounded foot pivots,
+paired walking scales and the normal alpha cutoff. Original sources are retained.
+
+| Sailor | Source | Definition | Exact prompt and generation receipt | Runtime atlas |
+| --- | --- | --- | --- | --- |
+| Avery | [source](sources/customer-usn-avery-sheet.png) | [definition](characters/usn-avery.json) | [prompt](recipes/customer-usn-avery.json) | [atlas](../assets/art/customer-usn-avery.png) |
+| Brooks | [source](sources/customer-usn-brooks-sheet.png) | [definition](characters/usn-brooks.json) | [prompt](recipes/customer-usn-brooks.json) | [atlas](../assets/art/customer-usn-brooks.png) |
+| Rivera | [source](sources/customer-usn-rivera-sheet.png) | [definition](characters/usn-rivera.json) | [prompt](recipes/customer-usn-rivera.json) | [atlas](../assets/art/customer-usn-rivera.png) |
+
+```sh
+python3 tools/prepare_customers.py --character usn-avery --character usn-brooks --character usn-rivera
+PATTAYA_PREVIEW_SCRIPT=tests/preview_navy_guests.gd tools/preview-art.sh
+```
+
+Only real new visitor admissions during the active Navy event select this cast.
+Saved guests retain their identity after expiry; ordinary street walkers stay
+unchanged. [In-game preview](../docs/navy-visitors.png).

@@ -1574,5 +1574,29 @@
       192
     ],
     "sha256": "a6150b49174c56c0f268299497d2ce3bacfec5a8dc7ec622b5133d31d0d71961"
+  },
+  "customer-usn-avery": {
+    "file": "res://assets/art/customer-usn-avery.png",
+    "size": [
+      640,
+      1344
+    ],
+    "sha256": "d1df76b1ae8e94b2fa5b392ff8f974d3ebd687b8b316bb616731e2d4697ddc0e"
+  },
+  "customer-usn-brooks": {
+    "file": "res://assets/art/customer-usn-brooks.png",
+    "size": [
+      640,
+      1344
+    ],
+    "sha256": "108b08a65cbd6ebde260af099a2c70c46c6dfcfad2dc5d579e4d2339b9d93791"
+  },
+  "customer-usn-rivera": {
+    "file": "res://assets/art/customer-usn-rivera.png",
+    "size": [
+      640,
+      1344
+    ],
+    "sha256": "102d58e5bed9c5a81841cc0e7e98ffbe8e0f5b6d7bf084ce4c340e680aec618a"
   }
 }

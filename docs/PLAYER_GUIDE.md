@@ -163,6 +163,11 @@ crowds or owner cooldowns, or trigger Rat Plague during quiet trading. Return to
 
 ## Read The Soi Dispatch
 
+During an active **US Navy Carrier Visit**, new visitor customers wear white
+sailor uniforms. They order, drink, chat and play pool through the normal rules.
+The warning does not add sailors; guests already inside finish their visits
+after the event ends, including across save/reload.
+
 New street events, celebrations and late-night raids open a short newspaper
 notice. Open **Events** from the paper to act, or **Back to the bar** to dismiss
 it. When a story draws on real reporting, the paper includes a short note and

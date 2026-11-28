@@ -1,5 +1,26 @@
 # Testing and release checks
 
+## Navy-event sailors — 28 November 2026
+
+`tests/navy_guests_check.gd`, included in the normal suite, covers all three
+venue types, real admissions and paid service, identical economic fields/RNG,
+active and expired-event save round trips, invalid appearances, full/closed
+venues, other audiences/events, opening/practice visits, offline claims and
+read-only live animation. It also verifies the named poses and alternate walk
+frames. The focused gameplay run, customer-art builder test and full `tools/test.sh`
+passed, including every pacing suite. Linux, Windows and macOS exports, Linux
+AppImage creation, isolated Linux startup and local package checksum checks
+passed through `tools/release.sh`. Signed Android publication runs in CI.
+
+Generated and inspected all 75 authored poses on light/dark backgrounds, plus
+11 live states at both 960×540 and 1280×720 through
+`PATTAYA_PREVIEW_SCRIPT=tests/preview_navy_guests.gd tools/preview-art.sh`.
+These cover warnings, arrivals, orders, beer walks, drinking, pool, reload,
+all venue types, event expiry and closure. A scoped atlas rebuild is
+byte-identical; all pre-existing manifest/catalog entries remain unchanged.
+[In-game preview](navy-visitors.png). Physical-device play remains unverified.
+
+
 ## Release and sync audit — 28 November 2026
 
 Gameplay commit `97eaacb320445af632613b56bf3d8f4cb6a7c343` is integrated into

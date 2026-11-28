@@ -1,5 +1,20 @@
 # Current implementation and release handoff
 
+## Navy-event sailors — 28 November 2026
+
+Adds three fictional adult US Navy customers (Avery, Brooks and Rivera), each
+with 25 authored poses using the existing customer catalog and motion system.
+Only new visitor-audience admissions during the active carrier visit select
+them; warnings and other audiences keep the usual cast. Existing customers
+are not reskinned. Sailor appearances survive event expiry and reload until
+their real visits finish. There are no extra admissions, RNG draws or economic
+bonuses. Sources, exact prompts and reproducible packing are in the
+[art guide](../art/README.md#us-navy-visitors--28-november-2026);
+[verification](TESTING.md#navy-event-sailors--28-november-2026) covers the event,
+saves, accounting and all venue previews. This feature extends the v1.0.86
+baseline described in the historical audit below.
+
+
 ## Current release and sync audit — 28 November 2026
 
 The completed gameplay is published in [v1.0.86](https://github.com/Pattaya-After-Hours-Game/pattaya-after-hours/releases/tag/v1.0.86),

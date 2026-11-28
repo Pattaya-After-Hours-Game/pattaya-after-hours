@@ -1,12 +1,15 @@
 # Developer setup and handover
 
-The optional customer `appearance` field accepts `charcoal` and `shotgun` in
-schema 17. Only `economy.admit` assigns these to new ID-24/12-mod-48 visits,
-without RNG; absent fields keep legacy looks. Campaign validation accepts
-these two identities. `city.scene_people` reads actual visit phase, saved
-Chat deadline and active pool state for poses. Packing and provenance are in
-[the art guide](art/README.md); `charcoal_guest_check.gd` covers save preservation
-and read-only presentation. Outdoor walkers remain ambient traffic, not admissions.
+The optional schema-17 customer `appearance` field accepts `charcoal`, `shotgun`
+and the three IDs in `street_content.NAVY_GUESTS`. Only `economy.admit` assigns
+identities to new visits, without extra RNG; absent fields keep legacy looks.
+Active Navy-event visitor admissions use the sailor cast, while other new visits
+retain the ID-24/12-mod-48 Charcoal/Shotgun rules. Saved appearances persist after
+the event. Campaign validation explicitly whitelists these identities.
+`city.scene_people` reads actual visit phase, saved Chat deadline and active pool
+state for poses. Packing and provenance are in [the art guide](art/README.md);
+`charcoal_guest_check.gd` and `navy_guests_check.gd` cover save preservation and
+read-only presentation. Outdoor walkers remain ambient traffic, not admissions.
 
 Shotgun's click bonus is model-owned in `economy.shotgun`, routed through
 `street.action("shotgun", customer_id)`. City emits the click; main plays the

@@ -1,0 +1,27 @@
+{
+  "source": "art/sources/customer-usn-avery-sheet.png",
+  "tool": "built-in image_gen",
+  "generated_path": "/home/zak/.codex/generated_images/01a21cc5-f20d-7860-bcfd-71207567fff7/exec-841f3ceb-751a-42ff-b35d-e019731b0363.png",
+  "prompt": "Use case: stylized-concept.\nAsset type: production sprite sheet for Pattaya After Hours, a 2D cartoon nightlife business game.\nThe reference image is rendering-style and pose-layout guidance only, not an identity to copy.\nCreate EXACTLY 25 separate full-body poses of ONE consistent adult United States Navy sailor on shore leave, arranged in an evenly spaced 5-column by 5-row grid on genuine transparent alpha. Match the reference's polished hand-painted pixel-edged cartoon game art, dark crisp outlines, warm highlights, expressive friendly adult faces, slightly caricatured adult proportions. Keep uniforms bright readable white with cool grey shadows, navy-blue square sailor collar and dark neckerchief, white sailor cap, white long trousers and black shoes. No weapons, scenery, ground shadow, chairs, labels, letters, ship names, insignia text, watermark or border. Every figure and prop wholly inside its own equal cell with generous transparent gutters and outer padding. Same outfit, face, body size and lighting in every cell. Aim for a large square sheet.\nRead left to right:\nRow 1: side walk facing RIGHT left foot forward; side walk facing RIGHT right foot forward; front walk left foot forward; front walk right foot forward; standing relaxed three-quarter idle.\nRow 2: rear walk left foot forward; rear walk right foot forward; standing sipping golden beer from a clear glass; standing chatting open palm empty other hand; standing holding a pool cue vertically.\nRow 3: seated idle bent knees with feet visible (no furniture); seated sipping beer; seated chatting empty hands; standing rear watching with empty hands; standing rear watching with a visible beer glass low at side.\nRow 4: right-facing side walk left foot carrying a clear beer glass; right-facing side walk right foot carrying beer; front walk left foot carrying beer; front walk right foot carrying beer; rear walk left foot carrying beer.\nRow 5: rear walk right foot carrying beer; seated holding lowered beer glass; seated sipping beer; standing chatting with beer glass held low in other hand; seated chatting with lowered beer glass.\nTwo alternating walk poses must clearly exchange the leading leg. No cut-off hats, feet, elbows or cues. Seated poses are shorter, anatomically seated, not kneeling. Friendly customers enjoying shore leave, no combat.\nCharacter: Avery, an adult man in his early thirties, light warm skin, lean athletic build, short brown hair under a classic white Dixie-cup sailor cap, clean-shaven face, strong eyebrows and friendly easy grin. Classic loose white long-sleeved sailor jumper, navy collar and black neckerchief, white trousers, black shoes.",
+  "reference_roles": {
+    "style": "art/sources/customer-shotgun-sheet.png"
+  },
+  "generated_date": "2026-11-28",
+  "columns": [
+    0,
+    251,
+    502,
+    752,
+    1003,
+    1254
+  ],
+  "rows": [
+    0,
+    252,
+    507,
+    750,
+    993,
+    1254
+  ],
+  "preparation": "Original generated RGBA preserved. Authored transparent grid separators; standard customer packer alpha cutoff 160, nearest-neighbour resampling, shared walk-cycle scale and foot pivots."
+}

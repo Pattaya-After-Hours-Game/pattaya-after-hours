@@ -533,7 +533,7 @@ is not tied permanently to one venue type.
 | Event | Dramatic purpose |
 | --- | --- |
 | **Reopening Blackout** | Turn the first triumph into a preparation problem the player can recover from. |
-| **US Navy Carrier Visit** | A sudden rush tests stock, seating and service; last orders end in a hurry back to the ship. |
+| **US Navy Carrier Visit** | A sudden rush tests stock, seating and service. Avery, Brooks and Rivera are adult sailor visitor designs during active shore leave; last orders end in a hurry back to the ship. |
 | **Police Raid / Inspection** | The music stops and paperwork matters. Competence reduces disruption. |
 | **The Soi Becomes a Canal** | Pumps, raised stock and neighbourly help become more valuable than another neon sign. |
 | **Songkran** | Crowds and water bring opportunity and equipment trouble together. |

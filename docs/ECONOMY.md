@@ -1049,3 +1049,17 @@ saved paid price use their existing role’s listed contract fee. New hires and
 renewals save the actual fee; paid role-change supplements join that paid basis.
 Named staff retain skills/history in an archive and can be randomly rediscovered;
 renewing a retained expired worker never rolls. No migration cash is granted.
+
+## Navy visitors — 28 November 2026
+
+Active event 1 assigns new visitor-audience admissions one of three cosmetic
+sailor identities, cycling by customer ID without an extra RNG draw. The existing
+70% visitor audience weighting and 2.4× shared traffic multiplier remain unchanged.
+Warnings, other events, practice, opening guests and non-visitor audiences do not
+receive Navy identities. Admission still requires an open venue and capacity;
+orders, budgets, paid stock, tips, pool and service retain normal rules.
+
+Existing customers are never repainted. The optional saved `appearance` persists
+until the real visit ends, even after event expiry. Validation accepts the three
+explicit IDs; there is no migration reward, extra offline visitor or ambient
+sailor crowd. Animations only present the model's actual visit and drink state.
