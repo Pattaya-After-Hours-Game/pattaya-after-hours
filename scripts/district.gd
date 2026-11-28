@@ -165,7 +165,7 @@ func _draw() -> void:
 		var rect := site_rect(i)
 		rect.position *= 3
 		rect.size *= 3
-		draw_rect(rect,Color("#211621ee"))
+		draw_rect(rect,Color("#211b29"))
 		draw_rect(rect,item[3] if nearby==i else GOLD.darkened(.4),false,1)
 		draw_string(font,rect.position+Vector2(5,30),item[0],HORIZONTAL_ALIGNMENT_CENTER,rect.size.x-10,16,item[3])
 	StreetView.draw_traffic(self,activity_level(),clock)
@@ -175,7 +175,7 @@ func _draw() -> void:
 		for i in 90:
 			var p := Vector2(fposmod(i*67-clock*65,960),fposmod(i*i*19+clock*270,540))
 			draw_line(p,p+Vector2(-4,12),Color("#a2bfda70"))
-	draw_rect(Rect2(0,0,960,48),Color("#21161ff5"))
+	draw_rect(Rect2(0,0,960,48),Color("#211b29"))
 	draw_string(font,Vector2(15,29),"BAY DISTRICT",HORIZONTAL_ALIGNMENT_LEFT,-1,23,GOLD)
 	draw_string(font,Vector2(242,29),"WASD / tap to walk · E to enter",HORIZONTAL_ALIGNMENT_LEFT,-1,14,TEAL)
 	draw_string(font,Vector2(583,22),ACTIVITY_NAMES[current].to_upper(),HORIZONTAL_ALIGNMENT_LEFT,235,15,PINK)
@@ -183,5 +183,5 @@ func _draw() -> void:
 	draw_rect(Rect2(828,6,126,36),Color("#51333d"))
 	draw_string(font,Vector2(839,30),"BACK  [ESC]",HORIZONTAL_ALIGNMENT_LEFT,-1,16,GOLD)
 	if nearby>=0:
-		draw_rect(Rect2(12,484,700,40),Color("#21161ff0"))
+		draw_rect(Rect2(12,484,700,40),Color("#211b29"))
 		draw_string(font,Vector2(23,510),SITES[nearby][4]+"  [E]",HORIZONTAL_ALIGNMENT_LEFT,680,15,GOLD)

@@ -461,7 +461,7 @@ func centered(x: float,y: float,value: String,px: int,tint: Color) -> void:
 
 func draw_mobile_controls(neon: Color, gold: Color) -> void:
 	var hub := PAD.get_center()
-	var fill := Color("#21161fe0")
+	var fill := Color("#211b29")
 	var edge := gold.darkened(.45)
 	panel(Rect2(hub-Vector2.ONE*PAD_CELL/2,Vector2.ONE*PAD_CELL),fill,edge)
 	draw_circle(hub,5,edge)
@@ -472,7 +472,7 @@ func draw_mobile_controls(neon: Color, gold: Color) -> void:
 		panel(Rect2(center-Vector2.ONE*PAD_CELL/2,Vector2.ONE*PAD_CELL),Color("#4d3941") if active else fill,neon if active else edge)
 		centered(center.x,center.y+(0 if direction.y else 8),item[2],22,neon)
 		if direction.y:
-			centered(center.x,center.y+18,item[3],11,gold)
+			centered(center.x,center.y+18,item[3],12,gold)
 	for item in MOBILE_BUTTONS:
 		var rect: Rect2 = item[2]
 		var center := rect.get_center()
@@ -542,13 +542,13 @@ func _draw() -> void:
 	if impact_time > 0:
 		centered(480,194,impact_text,26,gold)
 	if flash>0: draw_rect(Rect2(0,68,960,388),Color(1,.6,.7,flash*.3))
-	panel(Rect2(0,0,960,72),Color("#21161ff8"))
+	panel(Rect2(0,0,960,72),Color("#211b29"))
 	Art.image(self,"portrait-mali",Rect2(10,8,54,54))
 	Art.image(self,"portrait-"+str(RIVALS[rival_index][0]).to_lower(),Rect2(896,8,54,54))
 	label_at(76,25,"MALI  ·  %d" % wins[0],18,neon)
 	label_at(575,25,"%d  ·  %s" % [wins[1],RIVALS[rival_index][0]],18,pink)
 	centered(480,35,"%02d" % ceili(time_left),30,gold)
-	centered(480,57,"ROUND %d" % (wins[0]+wins[1]+1),11,gold)
+	centered(480,57,"ROUND %d" % (wins[0]+wins[1]+1),12,gold)
 	for i in fighters.size():
 		var x := 76 if i==0 else 575
 		panel(Rect2(x,34,310,16),Color("#4b3040"))
@@ -558,11 +558,11 @@ func _draw() -> void:
 	if mobile_controls:
 		if not over:
 			draw_mobile_controls(neon,gold)
-			panel(Rect2(282,469,396,51),Color("#21161fe8"))
+			panel(Rect2(282,469,396,51),Color("#211b29"))
 			centered(480,490,"↓ + Punch: Uppercut · ↓ + Kick: Low kick",13,neon)
 			centered(480,510,"Jump + Kick: Fly kick · Forward + Kick: Roundhouse",12,neon)
 	else:
-		panel(Rect2(0,456,960,84),Color("#21161ff8"))
+		panel(Rect2(0,456,960,84),Color("#211b29"))
 		for item in BUTTONS:
 			var rect := Rect2(item[2],464,68,60)
 			panel(rect,Color("#4d3941") if pressed(item[0]) else Color("#30212c"),neon if pressed(item[0]) else gold.darkened(.45))
@@ -580,12 +580,12 @@ func _draw() -> void:
 	if countdown>0:
 		centered(480,270,"READY" if countdown>.4 else "FIGHT!",44,gold)
 	elif not over and (announced == "ULTIMATE TAKEDOWN!" or fighters[0].move == "ultimate"):
-		panel(Rect2(245,179,470,60),Color("#21161fe8"),neon)
+		panel(Rect2(245,179,470,60),Color("#211b29"),neon)
 		centered(480,222,"ULTIMATE TAKEDOWN!",35,gold)
 	elif next_round>0:
 		centered(480,270,announced,44,gold)
 	elif over:
-		panel(Rect2(240,208,480,160),Color("#21161ff5"))
+		panel(Rect2(240,208,480,160),Color("#211b29"))
 		centered(480,251,("TOYBOX CHAMPION" if circuit else "MALI WINS") if result else "CORNER CALLED IT",26,neon if result else pink)
 		panel(Rect2(345,281,270,82),Color("#49303a"))
 		centered(480,329,"CONTINUE",22,gold)

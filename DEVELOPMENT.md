@@ -1,5 +1,24 @@
 # Developer setup and handover
 
+## UI readability pass — 29 November 2026
+
+`main.button_box` supplies consistent menu padding; fixed HUD controls retain
+explicit rectangles through `at_button`. Flowing menu buttons grow to fit wrapped
+prices and shortfalls. Management and staff panels are opaque so the artwork
+and underlying HUD cannot reduce text contrast. Fridge cards use a product row
+and separate action row. `hud_cash` abbreviates only the header; `cash` and all
+model accounting remain exact. `show_update_detail` opens the full street message
+in the existing scrollable help panel, without saving or advancing the model.
+
+`tests/ui_layout_check.gd` covers drawer bounds, wrapped controls, contrast,
+large money values, full-update navigation/persistence and read-only state/RNG.
+`tests/preview_ui.gd` captures 53 states and writes `audit.json` with geometry
+findings. Run it through `tools/preview-art.sh`; use
+`PATTAYA_PREVIEW_RESOLUTION=844x390` for a short landscape phone window.
+The 960×540 logical canvas keeps its aspect ratio. Physical-device touch and
+safe-area behavior still require a device playtest.
+
+
 The optional schema-17 customer `appearance` field accepts `charcoal`, `shotgun`
 and the three IDs in `street_content.NAVY_GUESTS`. Only `economy.admit` assigns
 identities to new visits, without extra RNG; absent fields keep legacy looks.

@@ -1,5 +1,15 @@
 # Pattaya After Hours
 
+## Clearer menus on desktop and phones
+
+The interface now uses opaque plum panels, brighter secondary text, consistent
+button padding and clearer scrollbars. The fridge separates drink details from
+large Buy / Return / help controls. Street updates wrap to two lines; tap one
+to read the complete message. Large HUD balances use k/m/b abbreviations; Money &
+costs still shows the exact balance. The existing landscape layout and neon art
+remain. [Before and after](docs/ui-polish.png).
+
+
 ## Opening-week momentum and recruitment
 
 Day three brings **Pim’s Soundcheck** and day five **The Locals’ Warm-Up**,

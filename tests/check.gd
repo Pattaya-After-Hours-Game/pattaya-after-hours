@@ -113,6 +113,7 @@ func run() -> void:
 	test_risk()
 	test_windows_updates()
 	load("res://tests/boot_menu_check.gd").new().run(self)
+	await load("res://tests/ui_layout_check.gd").new().run_ui(self)
 	await load("res://tests/finance_check.gd").new().run_ui(self)
 	await load("res://tests/action_check.gd").new().run_ui(self)
 	await load("res://tests/celebration_check.gd").new().run_ui(self)

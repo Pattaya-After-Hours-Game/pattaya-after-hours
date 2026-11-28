@@ -16,10 +16,10 @@ const WindowsUpdates = preload("res://scripts/windows_updates.gd")
 const TEAL = Color("#71f9d2")
 const PINK = Color("#ff80b2")
 const GOLD = Color("#ffd083")
-const WHITE = Color("#f6e4f3")
-const MUTED = Color("#b8a9cb")
-const EDGE = Color("#79553e")
-const DARK = Color("#241820")
+const WHITE = Color("#f7eff5")
+const MUTED = Color("#c8bdd3")
+const EDGE = Color("#655266")
+const DARK = Color("#211b29")
 const EFFECT_LABELS = {
 	"cash":"Money","reserve":"Reserve","debt":"Debt","stock":"Stock","rep":"Reputation",
 	"trust":"Neighborhood trust","partner":"Anong trust","safety":"Safety","heat":"Heat",
@@ -176,6 +176,17 @@ func _ready() -> void:
 	interface_font.fallbacks = [preload("res://assets/DejaVuSans.ttf")]
 	theme = Theme.new()
 	theme.default_font = interface_font
+	# Opaque, readable tooltips and a visible touch/drag target for long menus.
+	theme.set_stylebox("panel","TooltipPanel",button_box(DARK,GOLD))
+	theme.set_color("font_color","TooltipLabel",WHITE)
+	theme.set_font_size("font_size","TooltipLabel",14)
+	theme.set_constant("line_spacing","Label",0)
+	var track := box(Color("#17131e"),Color("#17131e"),0)
+	track.content_margin_left = 7
+	track.content_margin_right = 7
+	theme.set_stylebox("scroll","VScrollBar",track)
+	for state in ["grabber","grabber_highlight","grabber_pressed"]:
+		theme.set_stylebox(state,"VScrollBar",box(Color("#a08ca7") if state=="grabber" else TEAL,Color.TRANSPARENT,0))
 	$BuildVersion.text = str(ProjectSettings.get_setting("application/config/version"))
 	resume_available = model.load_game()
 	var config := ConfigFile.new()
@@ -288,6 +299,15 @@ func box(fill: Color, border: Color, width: int = 1) -> StyleBoxFlat:
 	style.bg_color = fill
 	style.border_color = border
 	style.set_border_width_all(width)
+	style.set_corner_radius_all(6)
+	return style
+
+func button_box(fill: Color, border: Color) -> StyleBoxFlat:
+	var style := box(fill,border)
+	style.content_margin_left = 12
+	style.content_margin_right = 12
+	style.content_margin_top = 7
+	style.content_margin_bottom = 7
 	return style
 
 func pane(parent: Control, rect: Rect2, fill: Color, border: Color = EDGE) -> Panel:
@@ -313,17 +333,18 @@ func abs_text(parent: Control, rect: Rect2, value: String, px: int, tint: Color 
 func button(value: String, call: Callable, primary: bool = false) -> Button:
 	var b := Button.new()
 	b.text = value
-	b.custom_minimum_size.y = 40
+	b.custom_minimum_size.y = 44
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.add_theme_font_size_override("font_size",15)
 	b.add_theme_color_override("font_color",Color("#111d22") if primary else WHITE)
 	b.add_theme_color_override("font_hover_color",Color("#111d22") if primary else WHITE)
 	b.add_theme_color_override("font_pressed_color",Color("#111d22") if primary else TEAL)
+	b.add_theme_color_override("font_hover_pressed_color",Color("#111d22") if primary else TEAL)
 	b.add_theme_color_override("font_focus_color",Color("#111d22") if primary else WHITE)
-	b.add_theme_stylebox_override("normal",box(TEAL if primary else Color("#2e2028"),TEAL.darkened(.15) if primary else EDGE))
-	b.add_theme_stylebox_override("hover",box(Color("#b2ffe8") if primary else Color("#49303a"),PINK))
-	b.add_theme_stylebox_override("pressed",box(Color("#a0ead8") if primary else Color("#3f2954"),TEAL))
-	b.add_theme_stylebox_override("disabled",box(DARK,EDGE.darkened(.35)))
+	b.add_theme_stylebox_override("normal",button_box(TEAL if primary else Color("#2e2028"),TEAL.darkened(.15) if primary else EDGE))
+	b.add_theme_stylebox_override("hover",button_box(Color("#b2ffe8") if primary else Color("#49303a"),PINK))
+	b.add_theme_stylebox_override("pressed",button_box(Color("#a0ead8") if primary else Color("#3f2954"),TEAL))
+	b.add_theme_stylebox_override("disabled",button_box(DARK,EDGE.darkened(.35)))
 	b.add_theme_color_override("font_disabled_color",MUTED)
 	var focus := box(Color.TRANSPARENT,GOLD)
 	focus.draw_center = false
@@ -337,6 +358,16 @@ func button(value: String, call: Callable, primary: bool = false) -> Button:
 
 func at_button(parent: Control,rect: Rect2,value: String,call: Callable,primary: bool = false) -> Button:
 	var b := button(value,call,primary)
+	# Fixed HUD controls keep their exact hit rectangles; flowing menu rows
+	# instead grow to fit wrapped names, prices and purchase shortfalls.
+	b.custom_minimum_size = Vector2.ZERO
+	for state in ["normal","hover","pressed","disabled"]:
+		var frame := b.get_theme_stylebox(state).duplicate() as StyleBoxFlat
+		frame.content_margin_left = 6
+		frame.content_margin_right = 6
+		frame.content_margin_top = 3
+		frame.content_margin_bottom = 3
+		b.add_theme_stylebox_override(state,frame)
 	b.position = rect.position
 	b.size = rect.size
 	parent.add_child(b)
@@ -344,7 +375,7 @@ func at_button(parent: Control,rect: Rect2,value: String,call: Callable,primary:
 
 func tab_badge(index: int, kind: StatusBadge.Kind, action: Callable, count: int = 0) -> Button:
 	var badge := StatusBadge.new(kind,count)
-	badge.position = Vector2(56+index*62,478)
+	badge.position = Vector2(56+index*62,474)
 	badge.pressed.connect(func():
 		tone("click")
 		action.call())
@@ -474,7 +505,7 @@ func render(keep_scroll: bool = false) -> void:
 		city.accessibility_name = "Catch rats"
 		if not city.rat_caught.is_connected(catch_rat): city.rat_caught.connect(catch_rat)
 	# Full-width scene, with all live text rendered at the UI resolution.
-	pane(root_ui,Rect2(0,0,960,48),Color("#21161ff5"))
+	pane(root_ui,Rect2(0,0,960,48),DARK)
 	var venue_name := abs_text(root_ui,Rect2(14,4,154 if windows_updates != null else 216,24),model.street.selected().name,19,GOLD)
 	venue_name.name = "VenueName"
 	venue_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -540,7 +571,7 @@ func render(keep_scroll: bool = false) -> void:
 				thumb.size = Vector2(56,32)
 				thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				card.add_child(thumb)
-				abs_text(card,Rect2(2,34,58,18),"%d · %s %d" % [i+1,["BEER","HOST","GOGO"][int(b.type)],b.stage],10,Color("#241820") if i == model.s.street.selected else GOLD)
+				abs_text(card,Rect2(2,34,58,18),"%d · %s %d" % [i+1,["BEER","HOST","GOGO"][int(b.type)],b.stage],10,DARK if i == model.s.street.selected and not card.disabled else GOLD)
 			else:
 				card.text = "+\nLEASE"
 				card.add_theme_font_size_override("font_size",11)
@@ -550,15 +581,23 @@ func render(keep_scroll: bool = false) -> void:
 		if not message.is_empty(): return message
 		return "Serve → upgrade → hire → grow" if first_shift else str(model.s.log.front())
 	if not rats_active:
-		var note_y := 148 if show_street_event or show_party else 56
-		pane(root_ui,Rect2(14,note_y,540,27),Color("#21161fdd"))
-		var note := abs_text(root_ui,Rect2(20,note_y+3,530,22),update_text.call(),13,GOLD)
+		var note_y := 96 if show_street_event or show_party else 56
+		var notice := at_button(root_ui,Rect2(14,note_y,540,46),"",func() -> void:
+			show_update_detail(update_text.call()))
+		notice.name = "ReadStreetUpdate"
+		notice.tooltip_text = "Read the full street update"
+		notice.accessibility_name = "Read the full street update"
+		notice.add_theme_stylebox_override("normal",box(DARK,EDGE))
+		var note := abs_text(root_ui,Rect2(24,note_y+4,520,38),update_text.call(),13,WHITE)
 		note.name = "StreetUpdate"
-		note.clip_text = true
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		note.max_lines_visible = 2
+		note.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		note.tooltip_text = update_text.call()
 		live_labels.append([note,update_text])
-	pane(root_ui,Rect2(0,482,960,58),Color("#21161ff8"))
+	pane(root_ui,Rect2(0,478,960,62),DARK)
 	for index in TAB_NAMES.size():
-		var b := at_button(root_ui,Rect2(14+index*62,490,56,40),TAB_NAMES[index],toggle_drawer.bind(index),drawer_open and tab == index)
+		var b := at_button(root_ui,Rect2(14+index*62,486,56,44),TAB_NAMES[index],toggle_drawer.bind(index),drawer_open and tab == index)
 		b.add_theme_font_size_override("font_size",12)
 		b.disabled = model.s.phase != "plan" or practicing
 	if not practicing and model.s.phase=="plan":
@@ -580,7 +619,7 @@ func render(keep_scroll: bool = false) -> void:
 		upgrade_badge = tab_badge(0,StatusBadge.Kind.COUNT,open_upgrades)
 		upgrade_badge.name = "UpgradeBadge"
 		sync_upgrade_badge()
-	var walk := at_button(root_ui,Rect2(328,490,76,40),"Walk\ndistrict",walk_district)
+	var walk := at_button(root_ui,Rect2(328,486,76,44),"Walk\ndistrict",walk_district)
 	walk.add_theme_font_size_override("font_size",12)
 	walk.disabled = practicing or model.s.phase != "plan"
 	if not practicing:
@@ -601,7 +640,8 @@ func render(keep_scroll: bool = false) -> void:
 	drawer.size = Vector2(380,422)
 	drawer.clip_contents = true
 	root_ui.add_child(drawer)
-	pane(drawer,Rect2(0,0,380,422),Color("#241820f7"))
+	pane(drawer,Rect2(0,0,380,422),DARK)
+	pane(drawer,Rect2(14,42,352,1),EDGE,Color.TRANSPARENT)
 	var show_fridge: bool = fridge_open and not practicing and model.s.phase in ["plan","guided"]
 	var drawer_title: String = TAB_NAMES[tab].to_upper()
 	if tab==0 and not service_section.is_empty(): drawer_title = service_section.to_upper()
@@ -610,13 +650,13 @@ func render(keep_scroll: bool = false) -> void:
 	if tab==0 and upgrades_open: drawer_title = "UPGRADES"
 	if practicing or model.s.phase not in ["plan","guided"]: drawer_title = "SHIFT DESK"
 	if show_fridge: drawer_title = "FRIDGE"
-	abs_text(drawer,Rect2(16,5,290,30),drawer_title,16,GOLD)
+	abs_text(drawer,Rect2(16,5,286,30),drawer_title,16,GOLD)
 	if not practicing and model.s.phase in ["plan","guided"]:
-		drawer_close_button = at_button(drawer,Rect2(313,4,59,36),"×",close_drawer_layer)
+		drawer_close_button = at_button(drawer,Rect2(313,0,59,44),"×",close_drawer_layer)
 		update_drawer_navigation()
 	scroll = ScrollContainer.new()
-	scroll.position = Vector2(14,44)
-	scroll.size = Vector2(352,366)
+	scroll.position = Vector2(14,52)
+	scroll.size = Vector2(352,358)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.follow_focus = true
 	scroll.scroll_deadzone = 8
@@ -694,14 +734,14 @@ func render(keep_scroll: bool = false) -> void:
 			action = enter_fight.bind(false)
 	var live_service: bool = not practicing and model.s.phase in ["plan","guided"]
 	if not live_service and not practicing:
-		at_button(root_ui,Rect2(594,490,352,40),action_label,action,true)
+		at_button(root_ui,Rect2(594,486,352,44),action_label,action,true)
 	if live_service:
-		skip_to_open = at_button(root_ui,Rect2(504,490,352,40),"Skip to open",func() -> void: street_action("skip" if model.street.can_skip() else "open"),true)
+		skip_to_open = at_button(root_ui,Rect2(504,486,352,44),"Skip to open",func() -> void: street_action("skip" if model.street.can_skip() else "open"),true)
 		skip_to_open.tooltip_text = "Jump to the noon opening."
 	if live_service or practicing:
-		cooldown_button(Rect2(414,490,170,40),"Serve a drink","serve")
-		cooldown_button(Rect2(594,490,172,40),"Welcome customers","welcome")
-		cooldown_button(Rect2(776,490,170,40),"Have a chat","chat")
+		cooldown_button(Rect2(414,486,170,44),"Serve a drink","serve")
+		cooldown_button(Rect2(594,486,172,44),"Welcome customers","welcome")
+		cooldown_button(Rect2(776,486,170,44),"Have a chat","chat")
 		update_action_controls()
 	if live_service and rats_active:
 		pane(root_ui,Rect2(14,100,540,40),DARK,GOLD)
@@ -717,7 +757,11 @@ func render(keep_scroll: bool = false) -> void:
 		var leave := at_button(root_ui,Rect2(250,146,304,40),StreetContent.RAT_CLOSE,street_action.bind("close_for_rats"))
 		leave.tooltip_text = "End trading across your venues and reopen at the next noon with the rats gone."
 	elif live_service:
-		var demand_note := abs_text(root_ui,Rect2(14,100,540,42),"",14,GOLD)
+		var demand_y := 142 if show_street_event or show_party else 110
+		pane(root_ui,Rect2(14,demand_y,540,38),DARK)
+		var demand_note := abs_text(root_ui,Rect2(24,demand_y+3,520,32),"",14,GOLD)
+		demand_note.name = "BusinessGuidance"
+		demand_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		live_labels.append([demand_note,func() -> String:
 			var bar: Dictionary = model.street.selected()
 			var warning := ""
@@ -770,18 +814,20 @@ func metric(x: int,width: int,name_text: String,value: String,tint: Color) -> vo
 	if name_text=="TIME":
 		heading.clip_text = true
 		live_labels.append([heading,func() -> String: return "DAY %d" % model.s.day])
-	var label := abs_text(root_ui,Rect2(x,13 if name_text=="MONEY" and campaign_before_tutorial==null else 20,105,24),value,16 if name_text=="MONEY" else 18,tint)
+	var label := abs_text(root_ui,Rect2(x,13 if name_text=="MONEY" and campaign_before_tutorial==null else 20,width-4,24),value,16 if name_text in ["MONEY","TIME"] else 18,tint)
+	label.clip_text = true
+	if name_text=="MONEY": label.text = hud_cash(model.s.cash)
 	if name_text=="REPUTATION":
 		reputation_label = label
 		return
 	if name_text=="MONEY" and campaign_before_tutorial==null:
-		var rate := abs_text(root_ui,Rect2(x,33,105,14),"",10,TEAL)
+		var rate := abs_text(root_ui,Rect2(x,33,width-4,14),"",10,TEAL)
 		live_labels.append([rate,func() -> String: return "%s฿%.2f/s" % ["+" if model.s.street.net_per_second>=0 else "−",absf(model.s.street.net_per_second)]])
 		rate.text = live_labels.back()[1].call()
 	if campaign_before_tutorial == null:
 		live_labels.append([label,func() -> String:
 			match name_text:
-				"MONEY": return cash(model.s.cash) if model.s.cash < 100000 else "฿%.1fk" % (model.s.cash/1000.0)
+				"MONEY": return hud_cash(model.s.cash)
 				"STOCK": return str(model.street.selected().stock)
 				"SHIFT": return "D%03d" % model.s.day
 				"TIME": return model.street.clock_text()
@@ -850,9 +896,9 @@ func bartender_hud() -> void:
 	for i in bar.team.size():
 		if bar.team[i].role==0: roster.append(i)
 	var list_height := 40 if roster.is_empty() else mini(roster.size(),4)*62
-	var panel := pane(root_ui,Rect2(682,56,264,32+list_height+42),Color("#21161ff2"))
+	var panel := pane(root_ui,Rect2(682,56,264,32+list_height+42),DARK)
 	panel.name = "StaffIndicator"
-	var frame := box(Color("#21161ff2"),EDGE)
+	var frame := box(DARK,EDGE)
 	frame.set_corner_radius_all(8)
 	panel.add_theme_stylebox_override("panel",frame)
 	abs_text(panel,Rect2(12,5,178,22),"BARTENDERS",13,GOLD)
@@ -945,7 +991,7 @@ func bar_fine_hud() -> void:
 		if bar.team[i].role==1: hosts.append(i)
 	if hosts.is_empty(): return
 	var height := mini(hosts.size(),2)*84
-	var panel := pane(root_ui,Rect2(14,182,356,height+62),Color("#21161ff2"))
+	var panel := pane(root_ui,Rect2(14,182,356,height+62),DARK)
 	panel.name = "BarFineHUD"
 	abs_text(panel,Rect2(10,3,210,24),"GOOD COMPANY",14,GOLD)
 	var buzz := ColorRect.new()
@@ -1107,6 +1153,12 @@ func _input(event: InputEvent) -> void:
 	if (event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT or event is InputEventScreenTouch) and event.pressed:
 		if not Rect2(264,0,479,48).has_point(event.position): close_stat_tip()
 
+func hud_cash(amount: int) -> String:
+	if absi(amount)>=999950000: return "฿%.1fb" % (amount/1000000000.0)
+	if absi(amount)>=999950: return "฿%.1fm" % (amount/1000000.0)
+	if absi(amount)>=10000: return "฿%.1fk" % (amount/1000.0)
+	return cash(amount)
+
 func cash(amount: Variant) -> String:
 	return "%s฿%s" % ["−" if int(amount) < 0 else "",_group_digits(absi(int(amount)))]
 
@@ -1124,7 +1176,7 @@ func body(value: String,tint: Color = MUTED, px: int = 15) -> Label:
 	element.text = value
 	element.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	element.add_theme_color_override("font_color",tint)
-	element.add_theme_font_size_override("font_size",px)
+	element.add_theme_font_size_override("font_size",maxi(13,px))
 	column.add_child(element)
 	return element
 
@@ -1324,7 +1376,7 @@ func inline_detail(row: HBoxContainer, key: String, heading: String, detail: Cal
 		var expanded: Label = inline_help.get(key)
 		if is_instance_valid(expanded) and expanded.is_visible_in_tree():
 			scroll.ensure_control_visible(expanded))
-	info.custom_minimum_size.x = 38
+	info.custom_minimum_size.x = 44
 	info.tooltip_text = "About "+heading
 	row.add_child(info)
 	live_labels.append([copy,refresh])
@@ -1584,6 +1636,8 @@ func cooldown_button(rect: Rect2, label: String, id: String) -> void:
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	caption.add_theme_font_size_override("font_size",13)
+	caption.add_theme_constant_override("line_spacing",0)
+	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(caption)
 	action_controls.append([button,fill,caption,label,id])
@@ -1709,15 +1763,18 @@ func fridge_drink(bar: Dictionary, drink: int, needed: bool) -> void:
 	var card := PanelContainer.new()
 	card.name = "Drink_"+item.id
 	var frame := box(Color("#382830") if needed else Color("#2d2029"),GOLD if needed else EDGE)
-	frame.content_margin_left = 6
-	frame.content_margin_right = 6
+	frame.content_margin_left = 10
+	frame.content_margin_right = 10
 	frame.content_margin_top = 7
 	frame.content_margin_bottom = 7
 	card.add_theme_stylebox_override("panel",frame)
 	column.add_child(card)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation",8)
+	card.add_child(stack)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation",5)
-	card.add_child(row)
+	row.add_theme_constant_override("separation",10)
+	stack.add_child(row)
 	var icon := TextureRect.new()
 	icon.texture = UpgradeIcons.get_drink_icon(item.id)
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -1733,27 +1790,31 @@ func fridge_drink(bar: Dictionary, drink: int, needed: bool) -> void:
 	row.add_child(labels)
 	var drink_name := Label.new()
 	drink_name.text = item.name
-	drink_name.add_theme_font_size_override("font_size",14)
+	drink_name.add_theme_font_size_override("font_size",15)
+	drink_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	labels.add_child(drink_name)
 	var count := Label.new()
-	count.add_theme_font_size_override("font_size",12)
+	count.add_theme_font_size_override("font_size",13)
 	count.add_theme_color_override("font_color",GOLD if needed else MUTED)
 	labels.add_child(count)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation",6)
+	stack.add_child(actions)
 	var buy := button("",street_action.bind("buy_drink",drink),needed)
-	buy.custom_minimum_size.x = 86
-	buy.add_theme_font_size_override("font_size",12)
+	buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	buy.add_theme_font_size_override("font_size",13)
 	buy.add_theme_color_override("font_disabled_color",MUTED)
-	buy.add_theme_stylebox_override("disabled",box(Color("#231c25"),EDGE))
-	row.add_child(buy)
+	buy.add_theme_stylebox_override("disabled",button_box(Color("#231c25"),EDGE))
+	actions.add_child(buy)
 	var give_back := button("Return",street_action.bind("return_drink",drink))
-	give_back.custom_minimum_size.x = 48
-	give_back.add_theme_font_size_override("font_size",11)
+	give_back.custom_minimum_size.x = 72
+	give_back.add_theme_font_size_override("font_size",13)
 	give_back.tooltip_text = "Return up to 3 paid drinks for half their purchase cost"
-	row.add_child(give_back)
+	actions.add_child(give_back)
 	var info := button("?",func() -> void: show_service_help(item.name,fridge_drink_details(bar,drink)))
-	info.custom_minimum_size.x = 36
+	info.custom_minimum_size.x = 44
 	info.tooltip_text = "Show price, demand and margin for "+item.name
-	row.add_child(info)
+	actions.add_child(info)
 	var refresh := func() -> String:
 		var quote: Dictionary = eco.stock_offer(bar,false,drink)
 		var on_hand: int = eco.stock_of(bar,drink)
@@ -1822,7 +1883,7 @@ func next_goal_panel() -> void:
 		else:
 			var goal: Dictionary = model.street.next_goal()
 			show_service_help(goal.title,goal.detail))
-	info.custom_minimum_size = Vector2(36,30)
+	info.custom_minimum_size = Vector2(44,44)
 	info.tooltip_text = "Explain this goal"
 	goal_head.add_child(info)
 	live_body(func() -> String:
@@ -1970,7 +2031,7 @@ func sync_upgrade_badge(rebuild: bool = false) -> void:
 	upgrade_badge.text = str(ready.size())
 	upgrade_badge.tooltip_text = "%d upgrades ready at this venue" % ready.size()
 	if is_instance_valid(upgrades_entry):
-		upgrades_entry.text = "Upgrades" if ready.is_empty() else "Upgrades   ·   %d ready" % ready.size()
+		upgrades_entry.text = "Upgrades" if ready.is_empty() else "Upgrades\n%d ready" % ready.size()
 	if rebuild and drawer_open and upgrades_open and (changed or (budget_changed and not upgrades_ready_only)): render(true)
 
 func open_upgrades(ready_only: bool = false, focus: String = "") -> void:
@@ -2139,8 +2200,8 @@ func upgrade_card(offer: Dictionary) -> void:
 	purchase.custom_minimum_size.y = 50
 	purchase.add_theme_font_size_override("font_size",13)
 	purchase.add_theme_constant_override("h_separation",10)
-	purchase.add_theme_stylebox_override("normal",box(Color("#252b31"),TEAL.darkened(.45)))
-	purchase.add_theme_stylebox_override("disabled",box(DARK,EDGE.darkened(.35)))
+	purchase.add_theme_stylebox_override("normal",button_box(Color("#252b31"),TEAL.darkened(.45)))
+	purchase.add_theme_stylebox_override("disabled",button_box(DARK,EDGE.darkened(.35)))
 	purchase.add_theme_color_override("font_disabled_color",MUTED)
 	row.add_child(purchase)
 	watch_purchase(purchase,purchase.text,func() -> Dictionary: return status)
@@ -2186,7 +2247,7 @@ func service_tiles(left: String, left_icon: String, left_action: Callable, right
 	for item in [[left,left_icon,left_action],[right,right_icon,right_action]]:
 		var tile := button(item[0],item[2])
 		tile.icon = UpgradeIcons.get_icon(item[1])
-		tile.custom_minimum_size.y = 43
+		tile.custom_minimum_size.y = 54
 		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(tile)
 		buttons.append(tile)
@@ -2214,6 +2275,16 @@ func show_service_help(heading: String, detail: String) -> void:
 	copy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	copy.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	service_help_panel.create_tween().tween_property(service_help_panel,"position:x",14.0,.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+func show_update_detail(detail: String) -> void:
+	# Navigation only: opening a longer message never advances or saves the model.
+	drawer_open = true
+	tab = 0
+	service_section = ""
+	fridge_open = false
+	upgrades_open = false
+	render()
+	show_service_help("Street update",detail)
 
 func close_service_help() -> void:
 	if is_instance_valid(service_help_panel):
@@ -2251,7 +2322,7 @@ func service_option(label: String, action: Callable, icon: String, help: Callabl
 	choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(choice)
 	var info := button("?",func() -> void: show_service_help(label,help.call()))
-	info.custom_minimum_size.x = 38
+	info.custom_minimum_size.x = 44
 	info.tooltip_text = "Explain "+label
 	row.add_child(info)
 	return choice

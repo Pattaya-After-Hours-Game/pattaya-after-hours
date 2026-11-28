@@ -1,5 +1,15 @@
 # Running your first bar
 
+## Reading the menus
+
+Tap the two-line street update above the room to read its complete message.
+Use **Back** to close the explanation. The fridge puts each drink's stock count
+above its **Buy**, **Return** and **?** controls. Swipe or scroll long menus;
+Back stays pinned at the top. HUD money uses **k / m / b** for large balances;
+tap **MONEY** for the exact amount. These presentation changes do not alter
+prices, purchases or saved progress.
+
+
 Start the game from the repository with `godot --path .`, or run a packaged
 build. On the startup menu, choose **New Game** to open your first bar or
 **Resume** to continue your saved campaign. Starting another new game asks you

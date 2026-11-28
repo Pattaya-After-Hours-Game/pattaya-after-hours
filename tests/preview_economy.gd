@@ -16,7 +16,10 @@ func find_text(node: Node, text: String) -> Control:
 	return null
 
 func capture(app: Control, name_text: String, scroll_to: String = "", refresh: bool = true) -> void:
-	if not filter.is_empty() and not name_text.match(filter): return
+	if not filter.is_empty():
+		var matches := false
+		for pattern in filter.split(","): matches = matches or name_text.match(pattern)
+		if not matches: return
 	var targets := {"Train Bee":"Upgrade_audience_0","Cycle seating":"Upgrade_seating","Cycle music":"Upgrade_music","Regulars Club":"Upgrade_club","Better sound system":"Upgrade_music","Train Bartender":"Upgrade_training_0","YOUR ACTION UPGRADES":"Upgrade_pouring","SUPPLIER AGREEMENT":"Upgrade_supplier","MANAGEMENT":"Upgrade_manager"}
 	var upgrade_target: String = targets.get(scroll_to,"")
 	var was_open: bool = app.upgrades_open

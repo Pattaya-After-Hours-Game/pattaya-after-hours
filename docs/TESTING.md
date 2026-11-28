@@ -1,5 +1,38 @@
 # Testing and release checks
 
+## UI readability audit — 29 November 2026
+
+Audited the opening/resume/reset menus, all five management tabs, drawer tops
+and bottoms, Team hiring/roster/member/expired contracts, host settings, fridge
+and recovery, upgrades and renovation, help, finance, tours, reports, events,
+parties, night closure, practice/guided shifts, newspaper/supplier/offline
+popups, district destinations, Godzilla, Cart Jam, Bed Race and Toybox controls.
+The production art and economic model are unchanged.
+
+The new `tests/preview_ui.gd` produced 53 states each at 960×540, 1280×720 and
+844×390 landscape, with zero drawer horizontal-overflow or button-height
+findings. The existing economy preview added 99 targeted captures; street
+previews added 83 desktop and 61 phone event/tutorial/district/arcade captures.
+Inspected screenshot contact sheets and full-size problem states, iterating on
+contrast, wrapped messages, fixed control heights, money widths and disabled
+property labels. [Before/after fridge comparison](ui-polish.png).
+
+`ui_layout_check.gd` runs in the normal isolated suite. It checks read-only
+navigation and RNG, complete street-update reading across refreshes, drawer
+bounds, text-height/touch-target sizes, compact money through billions and
+4.5:1 contrast for menu states and disabled property labels. The full isolated
+`tools/test.sh` passed, including every pacing suite and all nine lease routes.
+The final gameplay/UI regression and focused UI audit passed again after the
+last visual fixes. All 17 newspaper variants were captured and inspected.
+Desktop `tools/release.sh` exports, archive integrity and all SHA-256 checks
+passed, including the Linux/AppImage smoke starts. The exported Linux game also
+completed a graphical title/intro recording with isolated save/config paths.
+Changed-document links and
+`git diff --check` pass. Phone captures
+exercise the existing aspect-preserving landscape viewport; they do not
+establish physical Android touch, display cutouts, audio or platform play.
+
+
 ## Navy-event sailors — 28 November 2026
 
 `tests/navy_guests_check.gd`, included in the normal suite, covers all three

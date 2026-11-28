@@ -1,5 +1,18 @@
 # Current implementation and release handoff
 
+## UI polish — 29 November 2026
+
+Built on the integrated Navy-visitor commit `b80b82e` in the isolated
+`codex/ui-polish` worktree. Improves text contrast, opaque management/staff
+panels, wrapping and spacing, fixed HUD control heights, large money readouts,
+fridge actions, full street-update reading, and district/Toybox overlays.
+The production artwork, economy, save schema and progression stay unchanged.
+The full isolated regression/pacing suite and final UI checks passed.
+See [verification](TESTING.md#ui-readability-audit--29-november-2026) and the
+[comparison](ui-polish.png). The main-push workflow publishes desktop archives,
+AppImage and the signed Android APK after its tests.
+
+
 ## Navy-event sailors — 28 November 2026
 
 Adds three fictional adult US Navy customers (Avery, Brooks and Rivera), each
