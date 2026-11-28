@@ -1,5 +1,31 @@
 # Current implementation and release handoff
 
+## Current release and sync audit — 28 November 2026
+
+The completed gameplay is published in [v1.0.86](https://github.com/Pattaya-After-Hours-Game/pattaya-after-hours/releases/tag/v1.0.86),
+from main commit `97eaacb320445af632613b56bf3d8f4cb6a7c343`, at
+11:16am Brisbane time on 28 November. Both the campaign-test workflow and
+[release workflow](https://github.com/Pattaya-After-Hours-Game/pattaya-after-hours/actions/runs/46091732641)
+passed. Published downloads include the signed Android APK, Windows and macOS
+archives, Linux archive/AppImage and SHA-256 checksums.
+
+After fetching origin, every existing local and remote branch tip is an ancestor
+of main. All seven secondary worktrees are clean, and there are no open pull
+requests or issues. Their old checkouts are retained as historical work; none
+contains an unmerged feature. The main checkout's personal `.codex-attachments/`
+directory is preserved and excluded from commits.
+
+The released scope includes the opening-week gatherings, random Gabby/Daisy
+recruitment, contract exits, discoverable staff talents, compact Team pages and
+persistent help panels, alongside the earlier shared-money, AFK, graphics,
+customer-motion and Toybox integrations. No new gameplay feature is underway.
+Research backlog entries remain proposals. Physical-device play and a human
+first-week replay remain unverified.
+
+Older entries below record their state at the time of writing. Their references
+to local changes, unfinished integration or publication pending do not override
+this audit. See [the current verification record](TESTING.md).
+
 ## Opening-week momentum and recruitment — 28 November 2026
 
 Current change is based on main `1b7bc68`, retaining the latest Team roster,

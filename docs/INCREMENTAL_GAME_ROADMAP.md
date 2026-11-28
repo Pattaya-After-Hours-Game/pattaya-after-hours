@@ -22,29 +22,28 @@ must not independently start two roadmap items.
 
 | Field | Current value |
 | --- | --- |
-| Active feature | Opening-week momentum and random recruitment with contract exits |
-| Status | IMPLEMENTED · local verification passed; release CI is the final handoff |
-| Implementer | Codex in shared main |
-| Reviewer / playtester | Automated regression, pacing and visual checks; device play pending |
+| Active feature | None; opening-week momentum and recruitment are complete |
+| Status | DONE · integrated and published in v1.0.86 |
+| Implementer | Codex in shared main; completed |
+| Reviewer / playtester | Automated regression, pacing, visual and release checks passed; device play pending |
 | Shared claim location | This table |
-| Working branch / chat / PR | main, synced through 1b7bc68 |
-| Scope and owned files | Economy/street/save/UI, recruitment and first-week balance tests, documentation; preserve latest Team and Toybox changes |
+| Working branch / chat / PR | main; gameplay commit 97eaacb, release v1.0.86 |
+| Scope and owned files | No active ownership claim; completed economy/street/save/UI and recruitment work is integrated |
 | Acceptance | Day-three/five opportunity without free sales; random named recruits; exact repeat-safe 80% unused-value refund; saved skills; unchanged expansion bounds |
-| Next handoff / blocker | Publish through main release workflow; device play remains unverified |
+| Next handoff / blocker | No integration or publication blocker; physical-device and human first-week play remain unverified |
 | Recommended next, when free | Await user direction |
 | Last updated | 2026-11-28 |
 
 An empty or stale table is **not evidence that the other contributor is idle**.
 Never overwrite an existing claim or abandon another contributor's unfinished work.
 
-### Explicit expansion-pricing follow-up
+### Completed expansion-pricing follow-up
 
-The user approved the Hostess Bar name and new lease ladder. Work is isolated in
-`codex/venue-pricing` at `/home/zak/projects/pattaya-venue-pricing`, based on main
-`654a60b`. The other shared checkout's host controls and bartender HUD are
-preserved, not replaced by this claim. Scope: type label, lease quote/settlement,
-visible rotating offers, expansion UI, tests and docs. Reconcile any newly
-committed upstream work and run combined tests before release.
+The Hostess Bar name and lease ladder are integrated into main and included in
+v1.0.86. The historical `codex/venue-pricing` tip `7c28019` is an ancestor of
+main; its worktree is clean. Lease quotes, rotating offers, expansion UI, host
+controls and bartender HUD were retained through combined verification. This
+is not an active feature claim. See [the sync audit](MERGE_HANDOFF.md).
 
 ### Claim, build, review, finish
 

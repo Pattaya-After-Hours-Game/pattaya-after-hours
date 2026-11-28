@@ -1,5 +1,31 @@
 # Testing and release checks
 
+## Release and sync audit — 28 November 2026
+
+Gameplay commit `97eaacb320445af632613b56bf3d8f4cb6a7c343` is integrated into
+main and published as [v1.0.86](https://github.com/Pattaya-After-Hours-Game/pattaya-after-hours/releases/tag/v1.0.86).
+The [campaign workflow](https://github.com/Pattaya-After-Hours-Game/pattaya-after-hours/actions/runs/46091732633)
+and [release workflow](https://github.com/Pattaya-After-Hours-Game/pattaya-after-hours/actions/runs/46091732641)
+both passed, including the full isolated suite and release export/signing checks.
+
+Downloaded all five published packages and verified every entry in
+`SHA256SUMS.txt`. The Linux, Windows and macOS ZIPs and Android APK also pass
+archive integrity checks. The APK reports version `1.0.86`, version code `87`,
+the existing `io.github.rknell.pattayaafterhours` package identity and the expected
+release certificate SHA-256
+`4a72524dbe76197f4c5122f0f99c6967f7c969ac978fcae37d48dbd6432827c0`.
+The downloaded Linux executable and AppImage both start successfully in headless
+mode using temporary save/config directories. Personal campaigns are untouched.
+
+All fetched branch tips are ancestors of main; every secondary worktree is
+clean and no pull request or issue is open. Earlier entries describing
+uncommitted recovery work, failed intermediate integration or unpublished source
+are historical, superseded by this combined release evidence.
+
+These checks do not establish physical Android/Windows/macOS play, touch/audio
+behavior or the enjoyment of a human first-week replay. Those remain unverified.
+No gameplay or production assets changed during this audit.
+
 ## Contracts pause while away — 27 November 2026
 
 All staff contracts now retain their remaining term during offline absence,
