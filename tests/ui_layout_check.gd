@@ -79,6 +79,11 @@ func run_ui(test: SceneTree) -> void:
 	test.check(contrast(app.MUTED,app.DARK)>=4.5,"Secondary copy has sufficient contrast on opaque panels")
 	app.close_drawer()
 	await test.process_frame
+	var rate: Label = app.root_ui.get_node("MoneyRate")
+	test.check(rate.position.y>=0 and rate.position.y+rate.size.y<=46,"Money-per-second text stays inside the header")
+	var afk: Button = app.root_ui.get_node("AfkToggle")
+	var last_property: Button = app.root_ui.get_node("Property7")
+	test.check(afk.visible and afk.position.y==last_property.position.y and afk.size.y==last_property.size.y and afk.position.x>=last_property.position.x+last_property.size.x,"AFK aligns with the lease row without overlapping a property")
 	for entry in app.action_controls:
 		var rect: Rect2 = entry[0].get_global_rect()
 		test.check(rect.end.y<=530 and rect.size.y>=44,"Owner action fits above version/footer with a full touch target")

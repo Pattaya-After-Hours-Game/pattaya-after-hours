@@ -625,8 +625,9 @@ func render(keep_scroll: bool = false) -> void:
 	if not practicing:
 		bartender_hud()
 		bar_fine_hud()
-		var afk := at_button(root_ui,Rect2(448,374,106,38),"AFK ON" if model.street.afk_enabled() else "AFK OFF",street_action.bind("afk"),model.street.afk_enabled())
+		var afk := at_button(root_ui,Rect2(550,421,106,55),"AFK ON" if model.street.afk_enabled() else "AFK OFF",street_action.bind("afk"),model.street.afk_enabled())
 		afk.name = "AfkToggle"
+		afk.visible = not drawer_open and model.s.phase=="plan"
 		afk.disabled = model.s.phase!="plan"
 		afk.tooltip_text = "Automatically pay for street incidents and renew existing staff when affordable. Details in Events."
 	if not practicing and int(model.s.street.night_prep.remaining)>0:
@@ -821,9 +822,12 @@ func metric(x: int,width: int,name_text: String,value: String,tint: Color) -> vo
 		reputation_label = label
 		return
 	if name_text=="MONEY" and campaign_before_tutorial==null:
-		var rate := abs_text(root_ui,Rect2(x,33,width-4,14),"",10,TEAL)
+		var rate := abs_text(root_ui,Rect2(x,31,width-4,14),"",10,TEAL)
+		rate.name = "MoneyRate"
 		live_labels.append([rate,func() -> String: return "%s฿%.2f/s" % ["+" if model.s.street.net_per_second>=0 else "−",absf(model.s.street.net_per_second)]])
 		rate.text = live_labels.back()[1].call()
+		# Resize after the smaller font is applied; the initial Label minimum is taller.
+		rate.size.y = 14
 	if campaign_before_tutorial == null:
 		live_labels.append([label,func() -> String:
 			match name_text:

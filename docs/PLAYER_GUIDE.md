@@ -40,7 +40,7 @@ them kiss with a floating heart.
 
 ## Leaving the game running
 
-Use **AFK OFF / AFK ON** above the property cards, or the AFK control at the top
+Use **AFK OFF / AFK ON** beside the property cards, or the AFK control at the top
 of **Events**. When on, affordable incident responses and expired existing
 staff contracts are purchased from shared money. Renewals retain training,
 service deadlines and the last duty setting, including an off-duty Nida.

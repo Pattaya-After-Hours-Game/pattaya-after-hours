@@ -276,7 +276,7 @@ space and more than two game hours remain before closing. Levels 2/3 save
 
 ## Leave the street running with AFK
 
-Tap **AFK OFF** above the property cards to enable it; **AFK ON** switches it
+Tap **AFK OFF** beside the property cards to enable it; **AFK ON** switches it
 back off. AFK pays affordable street-incident responses (including rats and
 Godzilla), renews existing staff at their normal contract prices, and keeps news
 and supplier-offer popups from pausing play. Training and duty settings stay.
