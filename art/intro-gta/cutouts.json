@@ -1,0 +1,34 @@
+[
+  {
+    "input": "art/intro-gta/results/anong-original/variant-1.png",
+    "source_sha256": "7caabb2abb79e188447ab0d7036e3362dd901552ea87eac389f89f158d9865da",
+    "output": "assets/art/title-anong.png",
+    "output_sha256": "2a51146dadbc8a2e74df595048a34544ed48a5b4fdc3ce3f21c84fdfb8448b7c",
+    "size": [
+      458,
+      1318
+    ],
+    "source_crop": [
+      365,
+      47,
+      823,
+      1365
+    ]
+  },
+  {
+    "input": "art/intro-gta/results/gabby-original/variant-1.png",
+    "source_sha256": "eefa193ffaa9bdcee6df4c4579aca223d406d737ad732c1a8f76932895199572",
+    "output": "assets/art/title-gabby.png",
+    "output_sha256": "9bb692b71176f5aa103f4905f9138b80af80c5918415b85a7b9330e98ed21787",
+    "size": [
+      731,
+      1320
+    ],
+    "source_crop": [
+      332,
+      43,
+      1063,
+      1363
+    ]
+  }
+]

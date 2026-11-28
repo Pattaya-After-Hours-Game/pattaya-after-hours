@@ -170,9 +170,10 @@ the affected screens when changing visuals, controls, audio, or mobile layout.
 ## Code map and gameplay
 
 `scripts/title_screen.gd` is a presentation-only opening diorama using the
-existing Blue Hour plate and Anong atlas. Main passes formatted save information
-and connects action signals; the title control has no campaign reference.
-`main.title_clock` advances the 2.6-second skippable intro while the boot-menu
+existing Blue Hour plate and title-only Anong/Gabby illustrations. Main passes
+formatted save information and connects action signals; the title control has no
+campaign reference.
+`main.title_clock` advances the 3.6-second skippable intro while the boot-menu
 branch returns before simulation, offline claims and autosaves. HUD rebuilds
 retain this clock so Sound and confirmation do not replay the intro.
 
@@ -251,6 +252,15 @@ and detail controls use pure offers; no UI read books or spends. Regression
 coverage is in `tests/tour_manager_check.gd`; previews use `tour-manager-*`.
 
 ## Saves and settings
+
+The bottom-right version button copies formatted JSON from `main.debug_report()`.
+The versioned report envelope contains build/engine/platform, UTC capture time,
+UI context and the complete campaign dictionary. `campaign.rng` is refreshed
+from the live generator on a deep copy, preserving 64-bit RNG state as a string.
+This reads in-memory state (including the loaded campaign on the boot menu),
+without checkpointing, migrating, forecasting, claiming offline time or writing
+files. Reports stay on the local clipboard until the player shares them.
+Practice and tuning contexts are marked. No save-schema or economy changes.
 
 On default Linux installations, campaign files live at:
 

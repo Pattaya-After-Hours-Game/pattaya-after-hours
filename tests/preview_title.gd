@@ -18,7 +18,7 @@ func run() -> void:
 	root.add_child(app)
 	app.set_process(false)
 	app.music.stop()
-	for frame in 37:
+	for frame in 47:
 		app.title_clock = frame*.1
 		app.title_screen.update_time(app.title_clock)
 		await capture(app,"title-intro-%02d" % frame)

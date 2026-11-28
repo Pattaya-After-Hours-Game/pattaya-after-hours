@@ -1,0 +1,4 @@
+# Session cookies and expiring private download links.
+private/
+# Downloaded archives duplicate the retained individual PNG originals.
+results/*/*.zip

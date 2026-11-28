@@ -159,6 +159,7 @@ var godzilla_clock: Label
 var windows_updates: WindowsUpdates
 var update_button: Button
 var updater_worker := false
+var debug_copy_timer: Timer
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -188,6 +189,17 @@ func _ready() -> void:
 	for state in ["grabber","grabber_highlight","grabber_pressed"]:
 		theme.set_stylebox(state,"VScrollBar",box(Color("#a08ca7") if state=="grabber" else TEAL,Color.TRANSPARENT,0))
 	$BuildVersion.text = str(ProjectSettings.get_setting("application/config/version"))
+	for state in ["normal","hover","pressed","focus"]:
+		$BuildVersion.add_theme_stylebox_override(state,StyleBoxEmpty.new())
+	$BuildVersion.add_theme_color_override("font_hover_color",TEAL)
+	$BuildVersion.pressed.connect(copy_debug_report)
+	$BuildVersion.set_process_input(false)
+	debug_copy_timer = Timer.new()
+	debug_copy_timer.one_shot = true
+	debug_copy_timer.wait_time = 3.0
+	debug_copy_timer.timeout.connect(func() -> void:
+		$BuildVersion.text = str(ProjectSettings.get_setting("application/config/version")))
+	add_child(debug_copy_timer)
 	resume_available = model.load_game()
 	var config := ConfigFile.new()
 	if config.load("user://settings.cfg") == OK: muted = config.get_value("audio","muted",false)
@@ -210,6 +222,38 @@ func _ready() -> void:
 	if windows_updates != null:
 		windows_updates.confirm_restart()
 		if DisplayServer.get_name() != "headless": windows_updates.check()
+
+func debug_report() -> String:
+	# Copy live state, including RNG since the last save, without checkpointing,
+	# advancing offline time, running forecasts or changing any model fields.
+	var campaign: Dictionary = model.s.duplicate(true)
+	campaign.rng = str(model.rng.state)
+	return JSON.stringify({
+		"report_format": 1,
+		"game_version": str(ProjectSettings.get_setting("application/config/version")),
+		"engine_version": Engine.get_version_info().string,
+		"platform": OS.get_name(),
+		"captured_at_utc": Time.get_datetime_string_from_system(true)+"Z",
+		"context": {
+			"boot_menu": boot_menu, "resume_available": resume_available,
+			"practice": campaign_before_tutorial!=null or bool(model.s.get("practice",false)),
+			"tuning": tuning_open, "tab": TAB_NAMES[tab],
+			"service_section": service_section, "drawer_open": drawer_open,
+			"upgrades_open": upgrades_open, "ready_only": upgrades_ready_only,
+			"fridge_open": fridge_open, "team_page": team_page, "team_member": team_member,
+			"district": is_instance_valid(district), "fight": is_instance_valid(fight),
+			"event_game": event_game, "offline_notice": offline_notice,
+		},
+		"campaign": campaign,
+	},"\t")
+
+func copy_debug_report() -> void:
+	if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+		DisplayServer.clipboard_set(debug_report())
+		$BuildVersion.text = "Copied debug JSON!"
+	else:
+		$BuildVersion.text = "Clipboard unavailable"
+	debug_copy_timer.start()
 
 func render_boot_menu() -> void:
 	title_screen = TitleScreen.new()
@@ -450,6 +494,9 @@ func render(keep_scroll: bool = false) -> void:
 	root_ui = Control.new()
 	root_ui.size = Vector2(960,540)
 	add_child(root_ui)
+	# GUI hit testing follows sibling order, not the version's drawing z-index.
+	move_child($BuildVersion,get_child_count()-1)
+	$BuildVersion.set_process_input(false)
 	# A HUD rebuild must not rebuild the live room: its routes and animation
 	# clocks belong to the visible scene, not to buttons or management panels.
 	if is_instance_valid(city): city.reparent(root_ui)
@@ -3318,6 +3365,8 @@ func enter_fight(practice: bool, circuit: bool = false) -> void:
 	root_ui.hide()
 	city.set_process(false)
 	add_child(fight)
+	move_child($BuildVersion,get_child_count()-1)
+	$BuildVersion.set_process_input(true)
 
 func leave_fight(won: bool) -> void:
 	if not is_instance_valid(fight): return
@@ -3345,11 +3394,14 @@ func walk_district() -> void:
 	root_ui.hide()
 	city.set_process(false)
 	add_child(district)
+	move_child($BuildVersion,get_child_count()-1)
+	$BuildVersion.set_process_input(true)
 
 func close_district() -> void:
 	remove_child(district)
 	district.queue_free()
 	district = null
+	$BuildVersion.set_process_input(false)
 	city.set_process(true)
 	root_ui.show()
 

@@ -6,6 +6,7 @@ dist/
 
 # Local visual research and downloaded source images
 /references/
+/.codex-attachments/
 
 # Local art reviews and superseded source iterations
 /art/rejected/

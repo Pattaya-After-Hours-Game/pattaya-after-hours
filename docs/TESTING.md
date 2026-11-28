@@ -1,5 +1,26 @@
 # Testing and release checks
 
+## Copyable debugging report — 29 November 2026
+
+`tests/debug_report_check.gd` exercises the version button and JSON export on
+the startup menu and in play, including multiple venues, upgrades, fractional
+timers, current RNG, practice identification and repeated copies. It verifies
+that campaign state, RNG, save and backup files remain unchanged, and that
+unavailable clipboards are reported honestly. It runs through `tools/test.sh`.
+
+`PATTAYA_PREVIEW_SCRIPT=tests/preview_debug_report.gd tools/preview-art.sh`
+tests actual viewport clicks and clipboard round trips, then captures the title,
+live bar, Upgrades, district and Toybox before/after copying. Overlay touch events
+also exercise the input interception needed above minigames. These passed at 960×540, 1280×720
+and 844×390; the captured confirmation fits the footer. The preview restores
+the previous clipboard and uses isolated save/config paths. Physical Android,
+Windows and macOS clipboard behavior remains unverified.
+
+The full isolated Godot 4.7.2 `tools/test.sh` passed, including every pacing and
+lease suite. After the overlay input fix, the final isolated import and complete
+gameplay/save/UI regression pass also passed. Local documentation links and
+`git diff --check` passed. Source changes are not a published release.
+
 ## Staff sprite refresh — 29 November 2026
 
 Verified the supplied 13 gameplay atlases: twelve four-pose staff sheets plus
@@ -290,6 +311,29 @@ PATTAYA_PREVIEW_FILTER='afk-*' PATTAYA_PREVIEW_SCRIPT=tests/preview_economy.gd t
 Device play remains unverified. Release publication is tracked by the workflow,
 not inferred from the local source or previews.
 
+## Illustrated title update — 29 November 2026
+
+The local GTA image-to-image generator processed the supplied `59.jpg` (Anong)
+and `58.jpg` (Gabby) privately, returning three variants each. All six downloaded
+PNGs and both ZIP archives were retained; source/result hashes and a repeatable
+cutout packer are in [the intro art record](../art/intro-gta/README.md).
+
+The revised 3.6-second opening uses two dedicated title textures with linear
+filtering, a slow Anong zoom and a soft lower portrait edge. Gameplay atlases are
+unchanged by this update. `tools/preview-art.sh` with `tests/preview_title.gd`
+produced 53 frames/states at each of 960×540 and 1280×720. Inspected the cast
+reveal, intermediate transition, fresh/saved menus, Sound/Muted, reset warning,
+long save summary and save-error text. Updated [menu](title-menu.png) and
+[animation](title-intro.gif) are captured from the engine.
+
+The combined checkout's complete `tools/test.sh` run passed on pinned Godot 4.7.2:
+core regressions plus every pacing suite reported zero failures. This includes
+mouse/touch/key skip protection, menu/RNG/save purity and Sound/confirmation
+continuity. The completed shared run also includes the concurrent staff-art
+alignment changes; the earlier duplicate intro run was interrupted after its
+core checks passed. `git diff --check` is clean. Physical device input and audio
+playback have not been retested.
+
 ## Animated title and splash — 27 November 2026
 
 The complete isolated `tools/test.sh` passed on pinned Godot 4.7.2 with zero
@@ -297,7 +341,7 @@ failures, including every pacing suite. A subsequent combined regression pass
 includes the concurrent AFK work and routed touch/key skip checks. The final
 transition-timing refinement also passed the focused boot-menu suite.
 
-`boot_menu_check.gd` covers the 2.6-second opening, mouse/touch/key skipping,
+`boot_menu_check.gd` covers the opening (originally 2.6 seconds), mouse/touch/key skipping,
 focused New Game or Resume, saved summary, Cancel-first reset confirmation and
 Sound without replaying the intro. The existing checks retain exact campaign,
 RNG, primary save and backup purity while the menu animates, plus corruption

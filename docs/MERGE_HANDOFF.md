@@ -1,5 +1,24 @@
 # Current implementation and release handoff
 
+## Illustrated opening and debug reports — 29 November 2026
+
+Integrated the remaining illustrated Anong/Gabby title sequence and version-click
+JSON debugging report on main, based on synced `8d6bf87`. Every secondary worktree
+is clean and its tip is already an ancestor of main; no feature branch remains
+to merge. Local attachments, private generation sessions and duplicate source
+archives are preserved outside source control.
+
+The opening remains skippable and presentation-only. The debugging report
+captures the current campaign and build without saving, advancing time or
+changing RNG. It remains accessible over the district and Toybox overlays.
+The combined isolated suite and final gameplay/save/UI regressions passed;
+clipboard previews passed at three sizes. See [debug verification](TESTING.md#copyable-debugging-report--29-november-2026)
+and [title verification](TESTING.md#illustrated-title-update--29-november-2026).
+The main-push workflow runs all tests, exports and verifies signed Android and
+desktop packages, then publishes downloads. Publication must be confirmed from
+the completed workflow and release, not inferred from this handoff.
+Physical-device play remains unverified.
+
 ## Staff sprite release — 29 November 2026
 
 The supplied gameplay outfit refresh covers Anong, Gabby, Dao, Mali, Fern, Nok,

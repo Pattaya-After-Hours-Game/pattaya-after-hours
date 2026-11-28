@@ -2,6 +2,12 @@
 
 ## Reading the menus
 
+To help debug a problem, tap the version number at the bottom right. **Copied
+debug JSON!** confirms the report is on your clipboard; paste it into your bug
+report with what went wrong. It includes your current progress, all venues and
+upgrades, staff, customers, stock and timers. This also works on the startup
+menu and leaves your progress and save files untouched.
+
 Tap the two-line street update above the room to read its complete message.
 Use **Back** to close the explanation. The fridge puts each drink's stock count
 above its **Buy**, **Return** and **?** controls. Swipe or scroll long menus;
@@ -16,7 +22,7 @@ build. On the startup menu, choose **New Game** to open your first bar or
 to confirm erasing the previous campaign, including its backup; **Cancel** keeps
 it. Resume is disabled when no readable save is available.
 
-The short animated welcome ends automatically after 2.6 seconds. Click, tap or
+The short animated welcome ends automatically after 3.6 seconds. Click, tap or
 press any key to skip it; that first input only skips, so it cannot start a game
 underneath. Resume leads when a save exists, with its day, money and venue count.
 Keyboard focus starts on the main action and on Cancel in the reset confirmation.

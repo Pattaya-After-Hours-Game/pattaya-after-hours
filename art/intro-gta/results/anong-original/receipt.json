@@ -1,0 +1,21 @@
+{
+  "job_id": "6f9f271d73f6e105a6c2ac69b8d29536",
+  "source": "../../inputs/anong-original.png",
+  "private": true,
+  "looks": [
+    "Original scene",
+    "Sunset coast",
+    "Neon street"
+  ],
+  "filenames": [
+    "exclusv-original-scene-20261129-002840-6f9f271d.png",
+    "exclusv-sunset-coast-20261129-002840-6f9f271d.png",
+    "exclusv-neon-street-20261129-002840-6f9f271d.png"
+  ],
+  "generator": "local GTA image-to-image API; server-managed settings",
+  "files": {
+    "variant-2.png": "b866477bd1b8f6e3796fae1b0cfa80a5959d112bfb2de656b2ae371e3421669f",
+    "variant-3.png": "35d3be0640e40f588f817f109792f0184cc92766906a0b654e278f1e398ebdf8",
+    "variant-1.png": "7caabb2abb79e188447ab0d7036e3362dd901552ea87eac389f89f158d9865da"
+  }
+}

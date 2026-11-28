@@ -1,8 +1,11 @@
 extends Control
 ## A title diorama, never a live venue. Receives display strings only.
 const Art = preload("res://scripts/art.gd")
-const INTRO_SECONDS = 2.6
-const TITLE_SETTLED = 2.1
+const ANONG = preload("res://assets/art/title-anong.png")
+const GABBY = preload("res://assets/art/title-gabby.png")
+const INTRO_SECONDS = 3.6
+const TITLE_SETTLED = 3.0
+const SETTLE_START = 1.6
 const INK = Color("#100f1c")
 const CREAM = Color("#fff0d4")
 const GOLD = Color("#ffcf83")
@@ -38,6 +41,8 @@ var bold: FontVariation
 func _ready() -> void:
 	size = Vector2(960,540)
 	clip_contents = true
+	# The opening uses full-resolution illustrations, independent of pixel atlases.
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bold = FontVariation.new()
 	bold.base_font = ThemeDB.fallback_font
@@ -172,7 +177,7 @@ func update_time(value: float) -> void:
 	var was_intro := is_intro()
 	clock = maxf(0,value)
 	if not is_instance_valid(logo): return
-	var settle := smoothstep(1.1,TITLE_SETTLED,clock) if not confirming else 1.0
+	var settle := smoothstep(SETTLE_START,TITLE_SETTLED,clock) if not confirming else 1.0
 	logo.position = Vector2(292,155).lerp(Vector2(56,65),settle)
 	logo.scale = Vector2.ONE*lerpf(1.05,1.0,settle)
 	# Two gentle tube warm-ups; no repeated flashing or strobing.
@@ -187,15 +192,15 @@ func update_time(value: float) -> void:
 func _draw() -> void:
 	if shade==null: return
 	draw_rect(Rect2(Vector2.ZERO,size),INK)
-	var reveal := smoothstep(.9,INTRO_SECONDS,clock)
-	# Existing production art forms a self-contained title diorama. It reads
+	var reveal := smoothstep(1.4,INTRO_SECONDS,clock)
+	# Title-only illustrations form a self-contained diorama. It reads
 	# no customers, clock, ownership or RNG from the campaign behind the menu.
 	Art.image(self,"beer-1",Rect2(140+6*sin(clock*.11),-12,960,570),Color(1,1,1,reveal*.86))
 	draw_texture_rect(shade,Rect2(Vector2.ZERO,size),false)
 	draw_rect(Rect2(0,0,960,540),Color(INK,1-reveal))
+	draw_cast()
 	if reveal>0:
-		draw_sign(reveal)
-		Art.frame(self,"anong-service",0,Vector2(796,434),1.5,false,Vector2.ZERO,Color(1,1,1,reveal),Vector2(1,1+.002*sin(clock*1.5)))
+		draw_string(bold,Vector2(624,51),"THE BLUE HOUR",HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color(MINT,reveal))
 		if not confirming:
 			var welcome_alpha := smoothstep(TITLE_SETTLED,INTRO_SECONDS,clock)
 			draw_style_box(style(Color(Color("#10131dec"),welcome_alpha*.93),Color(Color("#59505c"),welcome_alpha)),Rect2(603,417,334,96))
@@ -204,18 +209,34 @@ func _draw() -> void:
 	draw_line(Vector2(58,215),Vector2(58+430*rule_alpha,215),Color(MINT,rule_alpha*.65),1.5,true)
 	if is_intro(): draw_splash_glass(1-smoothstep(1.15,1.7,clock))
 
-func draw_sign(alpha: float) -> void:
-	var origin := Vector2(763,147)
-	var angle := sin(clock*.65)*.012
-	draw_line(Vector2(675,57),origin+Vector2(-90,-46),Color(GOLD,alpha*.45),2,true)
-	draw_line(Vector2(850,57),origin+Vector2(90,-46),Color(GOLD,alpha*.45),2,true)
-	draw_set_transform(origin,angle)
-	for width in [14,8,2]:
-		var border := style(Color(Color("#0d1723"),alpha) if width==2 else Color.TRANSPARENT,Color(MINT,alpha*(.7 if width==2 else .035)),width)
-		draw_style_box(border,Rect2(-124,-47,248,94))
-	draw_string(bold,Vector2(-94,-10),"THE BLUE HOUR",HORIZONTAL_ALIGNMENT_LEFT,-1,23,Color(CREAM,alpha))
-	draw_string(ThemeDB.fallback_font,Vector2(-75,20),"COLD BEER · BIG PLANS",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color(MINT,alpha))
-	draw_set_transform(Vector2.ZERO)
+func draw_cast() -> void:
+	var settle := smoothstep(SETTLE_START,TITLE_SETTLED,clock)
+	var guest_alpha := smoothstep(.1,.75,clock)*(1-smoothstep(SETTLE_START,2.4,clock))
+	var hero_alpha := smoothstep(.35,1.1,clock)
+	# Slow, continuous camera movement rather than cycling unrelated AI poses.
+	# Rebuilding Sound/confirmation preserves the same presentation clock.
+	portrait(GABBY,Vector2(145,112+12*(1-guest_alpha)),340,1,guest_alpha)
+	var hero_center := Vector2(lerpf(829,785,settle),lerpf(122,80,settle))
+	hero_center.y += sin(clock*.8)*.7*settle
+	for radius in [158,130,104]:
+		draw_circle(Vector2(789,236),radius,Color(GOLD,hero_alpha*.018))
+	portrait(ANONG,hero_center,lerpf(335,510,settle),lerpf(1,.67,settle),hero_alpha,.08*settle)
+
+func portrait(texture: Texture2D, top_center: Vector2, height: float, crop: float, alpha: float, feather: float = 0) -> void:
+	if alpha<=0: return
+	var width := height*texture.get_width()/texture.get_height()
+	var origin := top_center-Vector2(width*.5,0)
+	var solid := crop-feather
+	draw_texture_rect_region(texture,Rect2(origin,Vector2(width,height*solid)),
+		Rect2(Vector2.ZERO,Vector2(texture.get_width(),texture.get_height()*solid)),Color(1,1,1,alpha))
+	# The camera's lower edge dissolves into the room before the welcome card
+	# arrives, avoiding a hard crop through the legs during the transition.
+	if feather>0:
+		for band in 16:
+			var start := solid+feather*band/16.0
+			var opacity := 1-smoothstep(0,1,(band+.5)/16.0)
+			draw_texture_rect_region(texture,Rect2(origin+Vector2(0,height*start),Vector2(width,height*feather/16)),
+				Rect2(Vector2(0,texture.get_height()*start),Vector2(texture.get_width(),texture.get_height()*feather/16)),Color(1,1,1,alpha*opacity))
 
 func draw_splash_glass(alpha: float) -> void:
 	if alpha<=0: return

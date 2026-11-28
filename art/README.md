@@ -31,14 +31,18 @@ for purchased level-three beer-bar seating.
 
 ## Blue Hour opening and title — 27 November 2026
 
-The title reuses `beer-1.png` and Anong's original service atlas. Engine-drawn
-lettering, a pouring glass, bubbles and a single sparkle introduce the game;
-the title settles left as the room appears. A hanging Blue Hour sign sways gently
-and Anong breathes beside her welcome card. There are no flashing loops.
-The diorama is separate from the live room and does not imply purchased equipment
-or admitted customers. No production textures or generated source images change.
+The title reuses `beer-1.png` with dedicated full-resolution illustrations of
+Anong and Gabby, generated from the user's plain-background originals through
+the local GTA image-to-image API. [Sources, results and packing](intro-gta/README.md)
+retain all three variants per original and record the two selected cutouts.
+Engine-drawn lettering, a pouring glass, bubbles and a single sparkle introduce
+the cast; Gabby fades out as the title settles left and Anong moves closer beside
+her welcome card. The lower portrait edge softly dissolves into the room.
+There are no flashing or generated-pose loops. Gameplay atlases stay unchanged.
+The diorama is separate from the live room and does not imply purchased equipment,
+owned staff or admitted customers.
 
-The 2.6-second sequence is immediately skippable with mouse, touch or keyboard.
+The 3.6-second sequence is immediately skippable with mouse, touch or keyboard.
 Fresh/saved campaigns, disabled Resume, reset confirmation and save errors use
 native Godot controls. The existing Sound/Muted setting remains authoritative.
 Preview with `PATTAYA_PREVIEW_SCRIPT=tests/preview_title.gd tools/preview-art.sh`.

@@ -1,0 +1,72 @@
+extends SceneTree
+
+var output := OS.get_environment("PATTAYA_PREVIEW_DIR")
+var app: Control
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func capture(id: String) -> void:
+	await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(output.path_join(id+".png"))
+
+func run() -> void:
+	if output.is_empty() or not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+		push_error("Use tools/preview-art.sh with a graphical clipboard.")
+		quit(1)
+		return
+	DirAccess.make_dir_recursive_absolute(output)
+	app = load("res://main.tscn").instantiate()
+	root.add_child(app)
+	app.set_process(false)
+	app.muted = true
+	app.music.stop()
+	app.skip_title_intro()
+	var previous_clipboard := DisplayServer.clipboard_get()
+	for mode in ["menu","game","upgrades","district","fight"]:
+		app.boot_menu = mode=="menu"
+		app.show_tutorial_hint = false
+		if mode=="upgrades": app.open_upgrades()
+		else: app.render()
+		if mode=="district": app.walk_district()
+		if mode=="fight":
+			app.enter_fight(true)
+			app.fight.set_process(false)
+		app.debug_copy_timer.timeout.emit()
+		await capture(mode)
+		var state := JSON.stringify(app.model.s)
+		# Exercise viewport hit testing, not just the signal connection.
+		for pressed in [true,false]:
+			var event := InputEventMouseButton.new()
+			event.position = app.get_node("BuildVersion").get_global_rect().get_center()
+			event.button_index = MOUSE_BUTTON_LEFT
+			event.pressed = pressed
+			root.push_input(event,true)
+		await process_frame
+		var report: Variant = JSON.parse_string(DisplayServer.clipboard_get())
+		if not report is Dictionary or report.get("context",{}).get("boot_menu")!=app.boot_menu or app.get_node("BuildVersion").text!="Copied debug JSON!" or JSON.stringify(app.model.s)!=state:
+			push_error("Version click failed or mutated campaign in "+mode)
+			DisplayServer.clipboard_set(previous_clipboard)
+			quit(1)
+			return
+		await capture(mode+"-copied")
+		if mode in ["district","fight"]:
+			app.get_node("BuildVersion").text = "Touch check"
+			for pressed in [true,false]:
+				var touch := InputEventScreenTouch.new()
+				touch.position = app.get_node("BuildVersion").get_global_rect().get_center()
+				touch.pressed = pressed
+				root.push_input(touch,true)
+			if app.get_node("BuildVersion").text!="Copied debug JSON!" or JSON.stringify(app.model.s)!=state:
+				push_error("Overlay touch failed or mutated campaign in "+mode)
+				DisplayServer.clipboard_set(previous_clipboard)
+				quit(1)
+				return
+		if mode=="district": app.close_district()
+		if mode=="fight": app.leave_fight(false)
+	DisplayServer.clipboard_set(previous_clipboard)
+	app.queue_free()
+	await process_frame
+	print("PASS · version hit testing, clipboard JSON and read-only menu/game/upgrades/district/fight")
+	quit()

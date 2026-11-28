@@ -84,9 +84,15 @@ See [finance and growth](docs/design/FINANCE_AND_GROWTH.md) for the current rule
 
 ## Start playing
 
-The opening pours a little neon welcome, then settles into the Blue Hour title
-menu in 2.6 seconds. Click, tap or press a key to skip. **Resume** is highlighted
-when you have a saved street; otherwise **New Game** leads. The menu shows your
+For bug reports, click or tap the version number at the bottom right. It copies
+a formatted JSON snapshot of the current campaign, including progress, upgrades,
+staff, stock and timers, plus the build/platform and current screen. Paste it
+alongside a description of the problem. Copying does not save or change progress.
+
+The opening pairs illustrated Anong and Gabby with a little neon welcome, then
+settles into the Blue Hour title menu in 3.6 seconds. Click, tap or press a key to
+skip. **Resume** is highlighted when you have a saved street; otherwise **New Game**
+leads. The menu shows your
 saved day, shared money and venue count. Time and offline earnings wait until
 you choose to play. [See the opening animation](docs/title-intro.gif).
 

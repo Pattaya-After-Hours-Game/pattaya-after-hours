@@ -1,0 +1,21 @@
+{
+  "job_id": "048182923eaebd9c6ec34125cd6321ab",
+  "source": "../../inputs/gabby-original.png",
+  "private": true,
+  "looks": [
+    "Original scene",
+    "Sunset coast",
+    "Neon street"
+  ],
+  "filenames": [
+    "exclusv-original-scene-20261129-003033-04818292.png",
+    "exclusv-sunset-coast-20261129-003033-04818292.png",
+    "exclusv-neon-street-20261129-003033-04818292.png"
+  ],
+  "generator": "local GTA image-to-image API; server-managed settings",
+  "files": {
+    "variant-2.png": "fee66c8cd5af830c0a7f9ca1f535bdfd51126145777f3da9544720ed75e945e8",
+    "variant-3.png": "dc70f16637cba21e168ef35bfdeaeea696d598b9196f06ef64f1ff8af21ebcb8",
+    "variant-1.png": "eefa193ffaa9bdcee6df4c4579aca223d406d737ad732c1a8f76932895199572"
+  }
+}

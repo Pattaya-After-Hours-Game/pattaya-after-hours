@@ -1,0 +1,12 @@
+{
+  "source_directory": ".",
+  "anong-original.png": "59.jpg",
+  "gabby-original.png": "58.jpg",
+  "note": "PNG uploads are lossless decodes of the supplied JPEG originals. Atlas-derived inputs were an initial trial before the originals were located.",
+  "input_sha256": {
+    "58.jpg": "e6e0850297b4b1faa0bf6e8c5c329d281710790b09103c1e95b90d3cd4d3f6c2",
+    "59.jpg": "8526fe8d9cfa9610f11fb63679c3f7171ffb39e5309d4d6683dafe6ef63b2a54",
+    "anong-original.png": "a3893efdcf43c38baa85a9e9577465a3754136c8b350a6a92196611303336d35",
+    "gabby-original.png": "13f690b21acb731f92cae7af3e877911c884e9e93c0af09b90114515a67d1f06"
+  }
+}
