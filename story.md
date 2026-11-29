@@ -487,8 +487,19 @@ has repairs to make, but the business and story continue.
 
 The first festival finishes an arc, not the campaign. Venues keep trading,
 events return and the player can host the festival again. There is no forced
-one-year ending. New seasons and character stories belong within this continuing
-street; they should not reset away the value of established venues.
+one-year ending. The player can preserve this street indefinitely or deliberately
+archive it and start a new season. Paid personal training and discovered colleagues
+remain the lasting value of the journey; the preview names everything that resets.
+
+The next openings are Jade Lounge, Skyline Terrace and Grand Lotus: better
+ceilings, a rooftop view, then a room that makes Bo check the delivery invoice
+twice. The warm starter fridge still needs replacing. Later Grand Lotus
+collections add decorative honours while the season loop continues.
+
+Bo backs Local Legends and its pool league; Mali wants Postcard Nights; Pim wants
+Velvet Headliners. These implemented themes change the audience and offer optional
+business objectives, not personal quests. Anong's relaxed Next Big Thing keeps
+the ordinary mix. See [the season rules](docs/design/PRESTIGE_SEASONS.md).
 
 ### Current playable chapter gates
 

@@ -112,6 +112,11 @@ var service_animation := 0.0
 var tab := 0
 var guide := -1
 var team_page := ""
+var career_page := 0
+var career_role := 4
+var prestige_open := false
+var prestige_confirm := -1
+var prestige_theme := "locals"
 var team_member := -1
 var message := ""
 var scroll: ScrollContainer
@@ -464,6 +469,8 @@ func save_state() -> void:
 
 
 func change_tab(index: int) -> void:
+	prestige_open = false
+	prestige_confirm = -1
 	service_section = ""
 	tuning_open = false
 	upgrades_open = false
@@ -585,7 +592,7 @@ func render(keep_scroll: bool = false) -> void:
 	var venue_name := abs_text(root_ui,Rect2(14,4,154 if windows_updates != null else 216,24),model.street.selected().name,19,GOLD)
 	venue_name.name = "VenueName"
 	venue_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	var subtitle: String = "PRACTICE SHIFT" if practicing else model.weekday()
+	var subtitle: String = "PRACTICE SHIFT" if practicing else "Season %d · %s" % [model.s.career.season,model.weekday()] if model.s.career.season>1 else model.weekday()
 	if campaign_before_tuning != null: subtitle = "PLAYTEST · %d×" % tuning_speed
 	abs_text(root_ui,Rect2(14,27,170,16),subtitle,12,TEAL)
 	if windows_updates != null:
@@ -642,7 +649,7 @@ func render(keep_scroll: bool = false) -> void:
 				var b: Dictionary = model.s.street.bars[i]
 				var thumb := TextureRect.new()
 				thumb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-				thumb.texture = Art.venue(int(b.type),int(b.stage),City.fan_owned(b),City.screen_owned(b),City.fridge_tier(b))
+				thumb.texture = Art.venue(int(b.type),int(b.stage),City.fan_owned(b),City.screen_owned(b),City.fridge_tier(b),int(b.get("prestige_level",0)))
 				thumb.position = Vector2(3,3)
 				thumb.size = Vector2(56,32)
 				thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1619,8 +1626,100 @@ func update_lease_controls() -> void:
 		entry.reason.text = quote.reason
 		entry.reason.visible = not quote.enabled
 
+func open_prestige() -> void:
+	change_tab(3)
+	prestige_open = true
+	prestige_confirm = -1
+	render()
+
+func choose_season_theme(key: String) -> void:
+	prestige_theme = key
+	prestige_confirm = -1
+	render(true)
+
+func confirm_new_season(expected: int) -> void:
+	if campaign_before_tutorial!=null or campaign_before_tuning!=null or event_game>=0: return
+	var old_season := int(model.s.career.season)
+	message = model.start_next_season(prestige_theme,expected)
+	prestige_confirm = -1
+	if int(model.s.career.season)!=old_season:
+		prestige_open = false
+		service_section = "team"
+		team_page = "career"
+		career_page = 0
+		career_role = 4
+		tab = 0
+		drawer_open = true
+		news_issue = {}
+		seen_news = {}
+		supplier_special_open = false
+		offline_notice = 0
+		show_tutorial_hint = false
+	render()
+
+func prestige_panel() -> void:
+	var P = Campaign.Prestige
+	var career: Dictionary = model.s.career
+	var offer: Dictionary = P.quote(model.s)
+	title("Your next big opening",GOLD)
+	body("Season %d · %d Legacy Stars\n%s" % [career.season,career.stars,P.room_name(int(career.season))],TEAL,17)
+	var challenge: Dictionary = P.challenge(model.s)
+	body(challenge.name,GOLD,15)
+	for line in challenge.lines: body(line,WHITE,13)
+	if not challenge.lines.is_empty(): body("Objective complete · +1 star at prestige" if challenge.complete else "Finish both goals for +1 star at prestige.",TEAL,12)
+	body("NEXT FLAGSHIP · "+str(offer.room),GOLD,16)
+	var preview := TextureRect.new()
+	preview.texture = Art.texture("prestige-%d" % P.room(int(offer.next)))
+	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	preview.custom_minimum_size = Vector2(0,184)
+	column.add_child(preview)
+	body("New architecture and a different counter layout. Renovations still earn capacity and equipment. Later Grand Lotus collections add their own floor inlays and honours.",MUTED,13)
+	body("FAREWELL REWARD · %d Legacy Stars" % offer.stars,GOLD,15)
+	body("1 for the festival · +1 for eight stage-3 venues · +1 for your season objective. Repeating a festival cannot pay twice.",WHITE,13)
+	if not offer.enabled: body(offer.reason,PINK,14)
+	body("CHOOSE YOUR NEXT SEASON",GOLD,14)
+	for key in P.THEMES:
+		var theme: Dictionary = P.THEMES[key]
+		row_button(theme.name,choose_season_theme.bind(key),prestige_theme==key)
+		if prestige_theme==key:
+			body(theme.story,TEAL,13)
+			body("Audience: %d%% local · %d%% tourist · %d%% nightlife" % theme.mix,MUTED,12)
+			var next_objective: Dictionary = P.challenge({"career":{"season":offer.next,"theme":key,"stats":P.defaults().stats}})
+			body("Next season objective · +1 star\n"+"\n".join(next_objective.lines) if not next_objective.lines.is_empty() else "Relaxed season · no objective bonus.",TEAL,12)
+	body("KEEP · %d colleagues, discovered talents, all paid service / audience / host training, guide training, Legacy Stars and career records." % offer.staff,WHITE,14)
+	body("START FRESH · Day 1, one stage-1 flagship, %s and twelve drinks. Venues, equipment, old cash, unpaid tips, local reputation, visits and contracts reset. Returning crew need normal paid contracts and free positions." % cash(offer.cash),WHITE,14)
+	body("Your old street is archived before the new season is saved. AFK never starts a season for you.",MUTED,13)
+	if prestige_confirm==int(career.season):
+		body("Ready to leave this street? This starts a new run.",PINK,16)
+		var confirm := row_button("Archive street & start season %d" % offer.next,confirm_new_season.bind(prestige_confirm),true)
+		confirm.disabled = not offer.enabled or campaign_before_tuning!=null
+		row_button("Keep this street",func(): prestige_confirm = -1; render(true))
+	else:
+		var start := row_button("Review & start a new season",func(): prestige_confirm = int(career.season); render(true),true)
+		start.disabled = not offer.enabled or campaign_before_tuning!=null
+	body("LEGACY BENEFITS · bounded permanent upgrades",GOLD,14)
+	for key in P.PERKS:
+		var perk: Dictionary = P.PERKS[key]
+		var quote: Dictionary = P.perk_offer(model.s,key)
+		var buy := row_button("%s · %d/3 · %d stars" % [perk.name,quote.level,quote.price],func():
+			message = P.buy_perk(model.s,key)
+			commit(true))
+		buy.disabled = not quote.enabled or campaign_before_tuning!=null
+		body(perk.detail,MUTED,13)
+		if not quote.enabled: body(quote.reason,MUTED,12)
+	if not career.history.is_empty():
+		body("YOUR PREVIOUS STREETS",GOLD,14)
+		for previous in career.history:
+			body("Season %d · %s\n%d venues · %d drinks · day %d · %s\n%d Legacy Stars earned" % [previous.season,P.THEMES[previous.theme].name,previous.venues,previous.served,previous.day,cash(previous.cash),previous.stars],WHITE,13)
+
 func empire_panel() -> void:
+	if prestige_open:
+		prestige_panel()
+		return
 	title("One bar to the whole soi")
+	row_button("SEASONS · Legacy & a new flagship",open_prestige,model.s.street.festival)
+	body("Season %d · %s · %d Legacy Stars" % [model.s.career.season,Campaign.Prestige.room_name(model.s.career.season),model.s.career.stars],TEAL,13)
 	row_button("Money & costs",open_service_section.bind("finance"))
 	marketing_panel()
 	chapter_panel()
@@ -1987,6 +2086,7 @@ func next_goal_panel() -> void:
 			"Upgrade ·": return "View renovation  ›"
 			"SUPPLIER AGREEMENT": return "View supplier  ›"
 			"MANAGEMENT": return "View manager  ›"
+			"PRESTIGE": return "Preview next season  ›"
 		if str(goal.focus).begins_with("Buy "): return "Open Fridge  ›"
 		return "Open Events  ›" if goal.tab==1 else "Open Empire  ›" if goal.tab==3 else "Back to the bar  ›"
 	button.text = caption.call()
@@ -1999,6 +2099,9 @@ func show_next_goal() -> void:
 		return
 	var goal: Dictionary = model.street.next_goal()
 	model.s.street.selected = goal.venue
+	if goal.focus=="PRESTIGE":
+		open_prestige()
+		return
 	var upgrade_target: String = {"Upgrade ·":"Upgrade_renovate","SUPPLIER AGREEMENT":"Upgrade_supplier","MANAGEMENT":"Upgrade_manager"}.get(goal.focus,"")
 	if not upgrade_target.is_empty():
 		open_upgrades(false,upgrade_target)
@@ -2382,7 +2485,7 @@ func service_subview_open() -> bool:
 func update_drawer_navigation() -> void:
 	if not is_instance_valid(drawer_close_button): return
 	var help_open := is_instance_valid(service_help_panel)
-	var subview := service_subview_open()
+	var subview := service_subview_open() or prestige_open
 	var guide_detail := tab==2 and guide>=0
 	var team_detail := tab==0 and service_section=="team" and not team_page.is_empty()
 	drawer_close_button.text = "Back" if help_open or subview or guide_detail else "×"
@@ -2391,6 +2494,7 @@ func update_drawer_navigation() -> void:
 
 func close_drawer_layer() -> void:
 	if is_instance_valid(service_help_panel): close_service_help()
+	elif prestige_open: change_tab(3)
 	elif tab==0 and service_section=="team" and not team_page.is_empty(): open_service_section("team")
 	elif service_subview_open(): change_tab(0)
 	elif tab==2 and guide>=0: change_tab(2)
@@ -2473,6 +2577,9 @@ func service_reports(bar: Dictionary) -> void:
 func service_team(bar: Dictionary) -> void:
 	var eco = model.street.economy
 	match team_page:
+		"career":
+			career_roster_panel(bar)
+			return
 		"hire":
 			team_hiring(bar)
 			return
@@ -2485,6 +2592,8 @@ func service_team(bar: Dictionary) -> void:
 				team_member_panel(bar,team_member)
 				return
 	column.add_theme_constant_override("separation",5)
+	if not model.s.career.roster.is_empty():
+		row_button("Career roster · %d returning crew  ›" % model.s.career.roster.size(),open_team_page.bind("career"),true)
 	var floor_staff: int = eco.floor_staff(bar)
 	var limit: int = model.street.staff_limit(bar)
 	body("FLOOR STAFF · %d/%d" % [floor_staff,limit],GOLD,13)
@@ -2511,6 +2620,31 @@ func service_team(bar: Dictionary) -> void:
 		auto_button.tooltip_text = eco.auto_serve_status(bar)
 	if bar.type==1:
 		row_button("Host settings  ›",open_team_page.bind("hosts"))
+
+func career_roster_panel(bar: Dictionary) -> void:
+	var eco = model.street.economy
+	title("Your returning crew",GOLD)
+	body("Paid training stays with each person. Assign them here at the normal ten-day contract price; no random roll and no retraining bill.",WHITE,13)
+	var roles := OptionButton.new()
+	roles.name = "CareerRoleFilter"
+	roles.custom_minimum_size = Vector2(0,44)
+	roles.add_theme_font_size_override("font_size",15)
+	for role in [4,0,1,2,3]: roles.add_item("All roles" if role==4 else str(StreetContent.ROLE_NAMES[role]),role)
+	roles.select(0 if career_role==4 else career_role+1)
+	roles.item_selected.connect(func(index: int): career_role = roles.get_item_id(index); career_page = 0; render())
+	column.add_child(roles)
+	var entries: Array = model.s.career.roster.filter(func(p: Dictionary) -> bool: return career_role==4 or p.role==career_role)
+	career_page = clampi(career_page,0,maxi(0,(entries.size()-1)/8))
+	body("%d colleagues · page %d/%d" % [entries.size(),career_page+1,maxi(1,ceili(entries.size()/8.0))],TEAL,13)
+	for entry in entries.slice(career_page*8,career_page*8+8):
+		var label := "%s · %s\nService %d · Audience %d · Hosting %d\nContract %s" % [entry.name,StreetContent.ROLE_NAMES[int(entry.role)],entry.training,entry.audience_training,entry.host_training,cash(eco.contract_cost(int(entry.role)))]
+		var hire := row_button(label,street_action.bind("hire_career",int(entry.id)))
+		hire.name = "CareerHire_%d" % entry.id
+		watch_purchase(hire,label,eco.career_offer.bind(bar,int(entry.id)))
+		if entry.role==0: body("Serves every %ds when on duty." % eco.service_seconds(entry),MUTED,12)
+	if career_page>0: row_button("‹ Previous crew",func(): career_page -= 1; render())
+	if (career_page+1)*8<entries.size(): row_button("More crew ›",func(): career_page += 1; render())
+	if entries.is_empty(): body("No unassigned colleagues in this role. Your active team is in Team.",MUTED,14)
 
 func team_hiring(bar: Dictionary) -> void:
 	var eco = model.street.economy

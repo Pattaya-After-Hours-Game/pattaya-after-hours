@@ -1,0 +1,19 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-29",
+  "reference": "assets/art/beer-1.png",
+  "assets": [
+    {
+      "path": "assets/art/prestige-1.png",
+      "prompt": "Use case: stylized-concept. Asset: production background for 2D pixel-art Godot bar game, landscape 16:9 960x540 composition. Reference image only for pixel-art style, viewpoint, palette and gameplay scale; create a NEW more upmarket boutique cocktail lounge on a fictional Thai nightlife street. Empty room, no people, no text, no UI. Deep emerald velvet, warm walnut, brass trim, amber bottle shelving, decorative lattice ceiling. A new single long straight marble service counter spans x440..840 at y275..385 (relative to 960x540), with uninterrupted front to hide bartender legs. Open walkable foreground floor from x240..800 y360..540, tiled, no obstacles. Wall alcove x800..960 y160..416 left EMPTY for game-drawn fridge. Left street doorway remains x40..200 y50..475. Booth seating confined far back left x250..420 y290..350. No pool tables, no TV/screens, no fans, no fridge, no stools in walkable foreground; these are game-owned upgrades. Crisp detailed pixel art like reference, not photo, same perspective and scale. Entire canvas is the single room background, no borders."
+    },
+    {
+      "path": "assets/art/prestige-2.png",
+      "prompt": "Use case: stylized-concept. Asset: production 2D pixel-art Godot game room background, single landscape 16:9 960x540 composition. Use attached image ONLY as pixel-art style, viewpoint, character scale reference. Create a NEW upscale tropical ROOFTOP lounge above a fictional Thai nightlife city, more luxurious than a wood beer bar. Empty room with no people. Midnight sapphire velvet, champagne brass, polished pale terrazzo floor, open left balcony overlooking lit tropical skyline and sea, architectural pergola with soft pendant lights. A single broad freestanding oval island service bar spans x320..790 y270..370 in 960x540 coordinates: flat front sufficiently long to hide bartender legs and bottle display behind it, open area behind for staff. Left booth seating at x240..310 y290..350, right banquette x770..830 y330..360. Keep big clear walkable floor x240..800 y370..540. Empty wall alcove x800..960 y160..416 for game-drawn fridge. No stools in foreground. No text, labels, UI, people, pool tables, TV/screens, fans, or fridge. Detailed crisp handcrafted pixel-art matching reference, similar perspective. The composition must be clearly a different room layout, with elegant island counter, balcony and spacious floor. No photographic rendering."
+    },
+    {
+      "path": "assets/art/prestige-3.png",
+      "prompt": "Use case: stylized-concept. Production 2D pixel-art Godot game background, one empty luxurious Thai nightlife bar room, landscape 16:9 960x540 composition. Reference image is only pixel-art style, viewpoint and game scale. This is the GRAND PALACE flagship, visibly much more upmarket: ivory onyx, plum velvet, gold Thai art-deco arches, intricate restrained lotus ceiling chandeliers, a sweeping CURVED champagne-gold bar and generous glossy ivory marble floor, distant sea through left panoramic arch. New room layout, not recolor. Counter at x350..820 y265..365 relative 960x540, with solid curved front hiding bartender legs and clear standing workspace behind; ornate bottle shelves above. Small plum banquette far back left x240..325 y280..340. Empty right-hand alcove x800..960 y160..416 for game-drawn fridge. Large unobstructed floor x240..800 y370..540 for walking actual guests. No people, no text or numbers, no logos or UI. No TV/screens, fans, pool tables, or fridge; no chairs on open foreground floor. Crisp detailed pixel art, same perspective and scale as reference. Luxurious, warm, playful tropical night, not photorealistic."
+    }
+  ]
+}

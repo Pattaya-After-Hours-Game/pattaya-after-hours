@@ -2,6 +2,7 @@ extends RefCounted
 
 const Finance = preload("res://scripts/finance.gd")
 const C = preload("res://scripts/street_content.gd")
+const Prestige = preload("res://scripts/prestige.gd")
 const SHOTGUN_PATIENCE = 5
 const SHOTGUN_COOLDOWN = 30.0
 signal tour_arrived(guide_index: int, venue_name: String, guests: int)
@@ -13,6 +14,7 @@ var owner_recharge_scale := 1.0
 
 func _init(state: Dictionary, fresh: bool = false) -> void:
 	s = state
+	Prestige.ensure(s)
 	var st: Dictionary = s.street
 	st.merge({"celebration":{"day":0,"report":{},"last_report":{}}})
 	st.merge({"tip_night":-1})
@@ -446,7 +448,7 @@ func seats(bar: Dictionary) -> int:
 	return maxi(2,C.BASE_SEATS[int(bar.stage)-1]+int(bar.equipment.seating)*2-furniture+recovered)
 
 func stock_capacity(bar: Dictionary) -> int:
-	return 30 + int(bar.equipment.fridge)*40 + (int(bar.stage)-1)*20
+	return 30 + int(bar.equipment.fridge)*40 + (int(bar.stage)-1)*20 + Prestige.rank(s,"cellar")*12
 
 static func contracted(person: Dictionary, offset: int = 0) -> bool:
 	return int(person.get("contract_left",C.STAFF_CONTRACT_MINUTES))>offset
@@ -455,6 +457,7 @@ static func talent(person: Dictionary) -> Dictionary:
 	return C.STAFF_TALENTS.get(str(person.get("identity","")),{})
 
 static func staff_name(person: Dictionary, index: int = 0) -> String:
+	if person.has("legacy_name"): return str(person.legacy_name)
 	if not talent(person).is_empty(): return talent(person).name
 	if person.get("identity","")=="gabby": return "Gabby"
 	if person.role==1: return C.HOSTS[int(person.host)][0]
@@ -472,6 +475,7 @@ static func talent_description(person: Dictionary) -> String:
 	return "%s · %s\n%s. Tips count at closing." % [profile.rarity,profile.trait,stats]
 
 func talent_owned(identity: String) -> bool:
+	if Prestige.owns(s,identity): return true
 	for venue in s.street.bars:
 		for person in venue.team:
 			if person.get("identity","")==identity: return true
@@ -479,7 +483,7 @@ func talent_owned(identity: String) -> bool:
 
 func hiring_odds(role: int) -> Array:
 	var extra := "gabby" if role==0 else "daisy" if role==1 else ""
-	var available := not extra.is_empty() and (gabby_venue().is_empty() if role==0 else daisy_venue().is_empty())
+	var available := not extra.is_empty() and not Prestige.owns(s,extra) and (gabby_venue().is_empty() if role==0 else daisy_venue().is_empty())
 	var choices := [{"identity":"","name":"Regular crew","rarity":"Common","chance":60 if available else 70}]
 	if available: choices.append({"identity":extra,"name":"Gabby" if role==0 else "Daisy","rarity":"Common","chance":10})
 	for identity in C.STAFF_TALENTS:
@@ -533,6 +537,37 @@ func hire_staff(bar: Dictionary, role: int, identity: String = "", random_recrui
 		var stats := "%ds service · +฿%d tips/drink" % [service_seconds(person),profile.tip] if role==0 else "%.1f× appeal · +฿%d drink tips" % [profile.appeal,profile.tip]
 		result = "%s hired · %s! %s. Ten days · ฿%d." % [profile.name,profile.rarity,stats,offer.price]
 	return result
+
+func career_offer(bar: Dictionary, id: int) -> Dictionary:
+	var entry := {}
+	for candidate in s.career.roster:
+		if int(candidate.id)==id: entry = candidate
+	if entry.is_empty(): return {"enabled":false,"reason":"This colleague is already assigned.","price":0,"required":0}
+	var offer := hire_offer(bar,int(entry.role))
+	if int(entry.role)==1 and bar.team.any(func(p: Dictionary) -> bool: return p.role==1 and p.host==entry.host):
+		offer.enabled = false
+		offer.reason = "This host already has a place at this venue."
+	return offer
+
+func hire_career(bar: Dictionary, id: int) -> String:
+	var offer := career_offer(bar,id)
+	if not offer.enabled: return offer.reason
+	var index := -1
+	for i in s.career.roster.size():
+		if int(s.career.roster[i].id)==id: index = i
+	if index<0: return "This colleague is already assigned."
+	var entry: Dictionary = s.career.roster[index]
+	var person := {"role":int(entry.role),"on":true,"host":int(entry.host),"training":int(entry.training),"audience_training":int(entry.audience_training),"host_training":int(entry.host_training),"host_return":0.0,"service_clock":0,"contract_left":C.STAFF_CONTRACT_MINUTES,"contract_paid":int(offer.price),"legacy_id":id,"legacy_name":str(entry.name),"career_sales":int(entry.sales)}
+	if not entry.identity.is_empty() and entry.identity!="daisy": person.identity = entry.identity
+	Finance.change(s,-int(offer.price),"Returning crew contract",str(bar.name))
+	s.weekly.costs += int(offer.price)
+	s.street.get("former_staff",{}).erase(str(entry.identity))
+	s.career.roster.remove_at(index)
+	ensure_staff_service(person)
+	bar.team.append(person)
+	bar.crew = bar.team.size()
+	commit_orders(bar)
+	return "%s returns · training retained · ten days · ฿%d." % [entry.name,offer.price]
 
 func dancer_tip(bar: Dictionary) -> int:
 	if bar.type!=2 or not int(s.street.seconds) in range(40,80): return 0
@@ -665,6 +700,7 @@ func end_contract(bar: Dictionary, index: int, expected: Dictionary = {}) -> Str
 			if person.has(key): saved[key] = person[key]
 		s.street.former_staff[identity] = saved
 	if identity=="gabby": bar.gabby_tip_ceiling = maxi(int(bar.get("gabby_tip_ceiling",0)),int(person.get("drinks_served",0))*C.GABBY_TIP_PER_DRINK)
+	if int(s.career.season)>1: Prestige.remember(s.career,person,name_text)
 	bar.team.remove_at(index)
 	var away := []
 	for slot in bar.away: away.append(int(slot)-1 if slot>index else int(slot))
@@ -676,7 +712,7 @@ func end_contract(bar: Dictionary, index: int, expected: Dictionary = {}) -> Str
 	bar.crew = bar.team.size()
 	Finance.change(s,int(offer.refund),"Unused contract refund (20% fee)",str(bar.name))
 	s.weekly.costs -= int(offer.refund)
-	return "%s's contract ended. ฿%d refunded after the 20%% unused-value fee. The next hire is random." % [name_text,offer.refund]
+	return "%s's contract ended. ฿%d refunded after the 20%% unused-value fee. %s" % [name_text,offer.refund,"They are available in your Career roster." if int(s.career.season)>1 else "The next hire is random."]
 
 func rehire_offer(bar: Dictionary, index: int) -> Dictionary:
 	if index<0 or index>=bar.team.size(): return {"enabled":false,"reason":"Unknown team member.","price":0,"reserve":0,"required":0}
@@ -830,7 +866,7 @@ func base_traffic(replacement: Dictionary = {}) -> float:
 		if bar.type==0: frontage = maxi(frontage,int(bar.equipment.sign))
 	var marketing := 0.0
 	for i in int(s.street.get("marketing_level",0)): marketing += C.MARKETING_TRAFFIC[i]
-	return C.TRAFFIC_PER_MINUTE+C.FRONTAGE_TRAFFIC*maxi(0,frontage-1)+marketing
+	return C.TRAFFIC_PER_MINUTE+C.FRONTAGE_TRAFFIC*maxi(0,frontage-1)+marketing+Prestige.rank(s,"reach")
 
 func local_event(bar: Dictionary, id: int) -> bool:
 	return event_id()==id and bar.name==s.street.bars[int(s.street.event.venue)].name
@@ -903,7 +939,7 @@ func attraction(bar: Dictionary, offline: bool = false, audience: int = -1, minu
 func audience_weights(offline: bool = false) -> Array:
 	if not offline and event_id()==1: return [15,70,15]
 	if not offline and event_id()==6: return [70,20,10]
-	return [40,35,25]
+	return Prestige.THEMES[str(s.career.theme)].mix
 
 func sales_mix(bar: Dictionary, offline: bool) -> Array[float]:
 	var mix := drink_popularity(bar,offline)
@@ -1217,6 +1253,7 @@ func serve(bar: Dictionary, count: int = 1, manual: bool = false) -> int:
 		var quote := int(customer.lager_quote) if substituted else int(customer.quoted)
 		if substituted: record_stock_miss(bar,int(customer.drink))
 		income(bar,quote)
+		if bar.type==2: Prestige.count(s,"gogo")
 		var commission := 0
 		if promoter_bonus(bar)>0 or customer.get("commission_visit",false) or customer.get("commission_order",false):
 			commission = commission_charge(bar,quote)
@@ -1378,6 +1415,7 @@ func depart(bar: Dictionary, customer: Dictionary) -> void:
 		bar.completed += 1
 		bar.shift.completed += 1
 		bar.happy += 1
+		if int(customer.get("audience",0)) in [0,1]: Prestige.count(s,"locals" if int(customer.get("audience",0))==0 else "tourists")
 		bar.shift.happy += 1
 		party_add(bar,"happy")
 		if int(bar.happy)%10 == 0: s.rep = mini(100,int(s.rep)+1+int(bar.equipment.fridge))
@@ -1426,6 +1464,7 @@ func pool_tick(bar: Dictionary) -> void:
 		bar.games.append({"table":table,"players":ids,"remaining":C.POOL_SECONDS,"fee":fee})
 		bar.pool_games += 1
 		bar.pool_income += fee
+		if fee>0: Prestige.count(s,"pool")
 		party_add(bar,"pool_income",fee)
 		bar.shift.pool_income += fee
 		income(bar,fee,"Pool game")
@@ -1535,6 +1574,7 @@ func role_change_required_cash(bar: Dictionary, index: int) -> int:
 
 func action(bar: Dictionary, id: String, index: int) -> String:
 	match id:
+		"hire_career": return hire_career(bar,index)
 		"regulars_club":
 			var offer := club_offer(bar)
 			if not offer.enabled: return offer.reason
@@ -2220,6 +2260,7 @@ func serve_hosted(bar: Dictionary, manual: bool = false) -> int:
 		bar.shift.consumed_stock += consumed
 		management_bonus(bar,quote-(consignment_cost if consignment_cost>0 else consumed))
 		bar.shift.hosted_drinks += 1
+		Prestige.count(s,"hosted")
 		bar.shift.hosted_income += quote
 		if round.matched: bar.shift.hosted_matches += 1
 		bar.sold += 1

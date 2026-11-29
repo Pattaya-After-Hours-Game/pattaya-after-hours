@@ -1,5 +1,18 @@
 # Customer economy
 
+## Prestige seasons — 29 November 2026
+
+User-authorised optional seasons are defined in [Prestige seasons](design/PRESTIGE_SEASONS.md).
+Festival completion unlocks a confirmed reset to day one, one stage-one flagship,
+twelve drinks and ฿1,500 (+฿750 per already-owned Opening fund rank). First campaigns
+still start at ฿228. All paid personal training persists in a roster requiring
+normal paid contracts and compatible positions. Three bounded benefits spend
+one/two/three stars per rank; they never create free orders or stocked inventory.
+Audience themes and real-transaction objectives make returning runs different.
+No automatic reset, retroactive stars, offline-estimate objective progress or
+revaluation of existing stock. Full AFK catch-up follows normal season rules.
+
+
 The charcoal-suited supplied-reference guest uses ordinary admission, budgets,
 orders, paid stock, service and pool rules. His optional saved appearance is
 assigned only to new visits without RNG; existing visits keep their old looks.

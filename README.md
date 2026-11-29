@@ -1,5 +1,17 @@
 # Pattaya After Hours
 
+## Prestige: your next big opening
+
+After the street festival, **Empire → Seasons** offers an optional fresh start.
+Keep your trained staff in a career roster, earn Legacy Stars and choose a new
+audience theme. Rehire colleagues at normal contract prices, with all their paid
+training intact. The flagship moves through Jade Lounge, Skyline Terrace and
+Grand Lotus, with later numbered luxury collections. The existing street can
+keep trading for as long as you like; AFK never resets it.
+See [season rules and rewards](docs/design/PRESTIGE_SEASONS.md) and the
+[player guide](docs/PLAYER_GUIDE.md#starting-another-season).
+
+
 ## Updated staff sprites
 
 Anong, Gabby, Dao, Mali, Fern, Nok, Jin, Pim, Copper, Platinum, Ruby and Rose

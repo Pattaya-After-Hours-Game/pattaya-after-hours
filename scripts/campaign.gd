@@ -6,6 +6,8 @@ const C = preload("res://scripts/content.gd")
 const SAVE = "user://campaign.json"
 const BACKUP = "user://campaign.backup"
 const Street = preload("res://scripts/street.gd")
+const Prestige = preload("res://scripts/prestige.gd")
+const PRESTIGE_BACKUP = "user://pre-prestige.json"
 const TOUR_MANAGER_COSTS = [2000,4000,8000]
 const TOUR_TRAINING_COSTS = [800,1600]
 const HOURS = ["Early close", "Standard", "Late close"]
@@ -22,6 +24,7 @@ const COMMITMENTS = ["reserve","debt","security","exit"]
 var s: Dictionary
 var street: RefCounted
 var rng := RandomNumberGenerator.new()
+var is_sandbox := false
 
 func _init(seed_value: int = 0, practice: bool = false) -> void:
 	if seed_value == 0:
@@ -43,6 +46,7 @@ func _init(seed_value: int = 0, practice: bool = false) -> void:
 		_add_staff(i)
 	_reset_week()
 	_forecast()
+	Prestige.ensure(s)
 	street = Street.new(s,not practice)
 	street.checkpoint_requested.connect(save_checkpoint)
 	street.tour_manager_requested.connect(tour_manager_tick)
@@ -50,6 +54,7 @@ func _init(seed_value: int = 0, practice: bool = false) -> void:
 
 func tuning_copy() -> RefCounted:
 	var copy := new()
+	copy.is_sandbox = true
 	copy.s = s.duplicate(true)
 	copy.rng.state = rng.state
 	copy.street = Street.new(copy.s)
@@ -720,6 +725,52 @@ func save_checkpoint() -> void:
 	if error!=OK:
 		street.record("Save failed (%d). Keep the game open and retry saving." % error)
 
+func start_next_season(theme: String, expected_season: int) -> String:
+	if is_sandbox: return "Return to your real campaign before starting a season."
+	var offer := Prestige.quote(s)
+	if expected_season!=int(s.career.season): return "That season has already ended."
+	if not offer.enabled: return offer.reason
+	if not Prestige.THEMES.has(theme): return "Choose a season theme."
+	var next_career := Prestige.gather(s)
+	next_career.history.push_front({"season":int(s.career.season),"theme":str(s.career.theme),"day":int(s.day),"cash":int(s.cash),"stars":int(offer.stars),"venues":s.street.bars.size(),"served":int(s.street.served)})
+	if next_career.history.size()>20: next_career.history.resize(20)
+	next_career.stars += offer.stars
+	next_career.earned += offer.stars
+	next_career.season += 1
+	next_career.theme = theme
+	next_career.stats = Prestige.defaults().stats
+	# Build the replacement independently. A failed save leaves the live run
+	# and RNG untouched; rewards and the new run commit in the same save file.
+	var next = new(maxi(1,posmod(int(s.street.economy_seed)+int(next_career.season)*104729,2147483646)))
+	next.s.career = next_career
+	next.s.cash = Prestige.starting_cash(next_career)
+	next.s.street.bars[0].prestige_level = int(next_career.season)-1
+	next.s.street.bars[0].name = Prestige.room_name(int(next_career.season))
+	next.s.street.afk = s.street.afk
+	while next.s.staff.size()<s.staff.size(): next._add_staff(next.s.staff.size())
+	for i in s.staff.size():
+		for key in ["skill","guide","tour_training","tour_route"]:
+			if s.staff[i].has(key): next.s.staff[i][key] = s.staff[i][key]
+	next.street.record("SEASON %d · %s · %s" % [next_career.season,Prestige.room_name(next_career.season),Prestige.THEMES[theme].name])
+	next.street.record(Prestige.THEMES[theme].story)
+	var archive: Dictionary = s.duplicate(true)
+	archive.rng = str(rng.state)
+	var file := FileAccess.open(PRESTIGE_BACKUP+".tmp",FileAccess.WRITE)
+	if file==null: return "Could not archive this street. Your season is unchanged."
+	file.store_string(JSON.stringify(archive))
+	file.flush()
+	var error := file.get_error()
+	file.close()
+	if error!=OK or DirAccess.rename_absolute(PRESTIGE_BACKUP+".tmp",PRESTIGE_BACKUP)!=OK:
+		return "Could not archive this street. Your season is unchanged."
+	if next.save_game()!=OK: return "Could not save the new season. Your current street is unchanged."
+	s = next.s
+	rng.state = next.rng.state
+	street = Street.new(s)
+	street.checkpoint_requested.connect(save_checkpoint)
+	street.tour_manager_requested.connect(tour_manager_tick)
+	return "Season %d opened · %s. Your trained crew is waiting in Team → Career roster." % [s.career.season,Prestige.room_name(s.career.season)]
+
 func save_game(replace_campaign: bool = false) -> int:
 	s.street.last_seen = maxi(int(s.street.last_seen),int(Time.get_unix_time_from_system()))
 	s.rng = str(rng.state)
@@ -771,6 +822,7 @@ func _read(path: String) -> Variant:
 		if parsed.version >= 2:
 			if not parsed.get("street") is Dictionary: return null
 			var data: Dictionary = parsed.street
+			if parsed.has("career") and (not data.get("bars") is Array or not Prestige.valid(parsed.career,data.bars)): return null
 			if data.has("former_staff"):
 				if not data.former_staff is Dictionary or data.former_staff.size()>10: return null
 				for identity in data.former_staff:
@@ -820,6 +872,7 @@ func _read(path: String) -> Variant:
 			if int(data.chapter) < 0 or int(data.chapter) >= Street.C.CHAPTERS.size(): return null
 			for bar in data.bars:
 				if not bar is Dictionary: return null
+				if bar.has("prestige_level") and (not parsed.has("career") or not Prestige.integer(bar.prestige_level,1,int(parsed.career.season)-1)): return null
 				for key in ["type","stage","name","crew","stock","restock","manager","away","closed"]:
 					if not bar.has(key): return null
 				if not int(bar.type) in [0,1,2] or not int(bar.stage) in [1,2,3]: return null
@@ -890,6 +943,7 @@ func _read(path: String) -> Variant:
 					if bar.shift.has(key) and not bar.shift[key] is Dictionary: return null
 				for person in bar.team:
 					if not person is Dictionary or not person.has("role") or not person.has("on") or not person.has("host"): return null
+					if not parsed.has("career") and (person.has("legacy_id") or person.has("legacy_name") or person.has("career_sales")): return null
 					if person.has("identity"):
 						if not person.identity is String: return null
 						if person.identity=="gabby":
@@ -1101,6 +1155,7 @@ func load_game() -> bool:
 	if parsed == null: parsed = _read(BACKUP)
 	if parsed == null: return false
 	s = _restore_numbers(parsed)
+	Prestige.ensure(s)
 	if int(s.version)<3 and s.phase in ["incident","fight","report","godzilla"] and not s.night.get("street_boss",false): s.legacy_shift = true
 	rng.state = int(str(s.rng))
 	street = Street.new(s)

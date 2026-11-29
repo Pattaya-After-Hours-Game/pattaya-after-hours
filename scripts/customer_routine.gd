@@ -7,6 +7,10 @@ const SEAT_GAP = 12.0
 static var seated_shapes := {}
 
 static func seats(bar: Dictionary) -> Array[Vector2]:
+	if int(bar.get("prestige_level",0))>0:
+		# Only the actual illustrated banquette supplies seated poses; overflow
+		# remains real standing visitors, bounded by model capacity.
+		return [Vector2(250,344),Vector2(287,344),Vector2(324,344)]
 	# Cushion positions follow the production room plates. On tall bar stools
 	# shoes can sit behind the property dock, like the stool legs themselves.
 	var xs: Array
@@ -34,10 +38,13 @@ static func pool_foot(bar: Dictionary, guest: Dictionary, fallback: Vector2) -> 
 	if guest.get("playing",false):
 		for game in bar.get("games",[]):
 			var player: int = game.players.find(guest.id)
-			if player>=0: return Vector2(250+int(game.get("table",0))*200+player*205,355+int(game.get("table",0))*12)
+			if player>=0: return Vector2(250+int(game.get("table",0))*200+player*205,(388 if int(bar.get("prestige_level",0))>0 else 355)+int(game.get("table",0))*12)
 	return fallback
 
 static func bar_foot(bar: Dictionary, position: int) -> Vector2:
+	if int(bar.get("prestige_level",0))>0:
+		var counter := Art.prestige_counter(int(bar.prestige_level))
+		return Vector2(counter.position.x+70+(position%6)*55,maxf(350,counter.end.y+16)+(position/6)*14)
 	# Front places stand on the public side of the illustrated counter. Overflow
 	# is a visual line of real pending orders, never an extra admission queue.
 	var points: Array = [Vector2(705,366),Vector2(770,366),Vector2(825,366)] if int(bar.type)==0 and int(bar.stage)==1 else [Vector2(745,366),Vector2(805,366)] if int(bar.type)==0 else [Vector2(720,366),Vector2(775,366),Vector2(825,366)]
@@ -46,6 +53,7 @@ static func bar_foot(bar: Dictionary, position: int) -> Vector2:
 	return Vector2(635-(n%6)*61,maxi(344,364-(n/6)*5))
 
 static func watch_foot(bar: Dictionary, position: int) -> Vector2:
+	if int(bar.get("prestige_level",0))>0: return Vector2(275+position*65,350)
 	var screen := Art.screen_region(int(bar.type),int(bar.stage))
 	return Vector2(clampf(screen.get_center().x+position*62-30,270,790),357)
 

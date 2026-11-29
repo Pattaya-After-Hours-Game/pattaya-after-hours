@@ -145,11 +145,13 @@ func _draw() -> void:
 	var kind := int(bar.type)
 	var stage := int(bar.stage)
 	var tier := fridge_tier(bar) if not bars.is_empty() else -1
-	var backdrop := Art.venue(kind,stage,fan_owned(bar),screen_owned(bar),tier)
+	var prestige := int(bar.get("prestige_level",0))
+	var backdrop := Art.venue(kind,stage,fan_owned(bar),screen_owned(bar),tier,prestige)
 	# Exterior and its traffic sit UNDER the original room's exact-pixel shell.
-	_draw_street(kind,stage)
-	var shell := Art.room_shell(backdrop,kind,stage)
+	if prestige==0: _draw_street(kind,stage)
+	var shell := backdrop if prestige>0 else Art.room_shell(backdrop,kind,stage)
 	if shell: draw_texture_rect(shell,Rect2(0,0,960,540),false)
+	if prestige>0: _draw_prestige_finish(prestige,stage)
 	if tier>=0: _draw_fridge_stock(tier,int(bar.stock))
 	if celebrating: _draw_celebration()
 	var closed := not Economy.trading(bar,int(street_state.get("minute",720)))
@@ -158,24 +160,28 @@ func _draw() -> void:
 	var people := scene_people(bar)
 	for person in people:
 		if person.behind_bar: _draw_person(person)
+	if prestige>0:
+		var counter := Art.prestige_counter(prestige)
+		Art.frame(self,"anong-service",3 if service_flash>0 and not closed else 0,Vector2(counter.position.x+32,counter.end.y-12),person_scale(counter.end.y-12))
 	# Reuse the bar fronts from the same production plate to hide staff legs.
 	# Customers are drawn afterwards, on the public side of the counter.
 	if backdrop:
-		for region in counter_regions(kind,stage):
+		var fronts: Array = [Art.prestige_counter(prestige)] if prestige>0 else counter_regions(kind,stage)
+		for region in fronts:
 			draw_texture_rect_region(backdrop,region,region)
-	if kind==0 and bar.get("equipment",{}).get("seating",0)>=3: _draw_compact_layout()
+	if prestige==0 and kind==0 and bar.get("equipment",{}).get("seating",0)>=3: _draw_compact_layout()
 	# Tables and people share the depth order. The original illustrated table
 	# remains visible (but labelled not open) when it is not owned.
 	var floor_items := people.filter(func(person: Dictionary) -> bool: return not person.behind_bar)
 	if kind==0:
 		var table_count := int(bar.get("equipment",{}).get("pool",0))
-		if stage>1: table_count = maxi(1,table_count)
+		if stage>1 and prestige==0: table_count = maxi(1,table_count)
 		for table in table_count:
-			floor_items.append({"table":table,"foot":pool_rect(table).end})
+			floor_items.append({"table":table,"foot":pool_rect(table,prestige).end})
 	floor_items.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return a.foot.y<b.foot.y)
 	for item in floor_items:
 		if item.has("table"):
-			draw_texture_rect_region(Art.venue(0,2),pool_rect(item.table),Rect2(270,274,165,78))
+			draw_texture_rect_region(Art.venue(0,2),pool_rect(item.table,prestige),Rect2(270,274,165,78))
 		else:
 			_draw_person(item)
 	# Markers are drawn after the people so a nearer guest cannot hide an order.
@@ -209,13 +215,13 @@ func _draw() -> void:
 	if bar.has("games") and bar.equipment.pool>0:
 		# Status is model-owned; the artwork never creates a pool fee.
 		for i in int(bar.equipment.pool):
-			var p := pool_rect(i).position+Vector2(5,37)
+			var p := pool_rect(i,prestige).position+Vector2(5,37)
 			draw_style_box(_sign_box(),Rect2(p,Vector2(145,23)))
 			var label := "POOL / CLOSED" if closed else "POOL / ฿50"
 			for game in bar.games:
 				if int(game.get("table",0))==i: label = "%ds / %s" % [game.remaining,"FREE" if game.fee==0 else "PAID"]
 			draw_string(font,p+Vector2(7,17),label,HORIZONTAL_ALIGNMENT_LEFT,135,13,GOLD)
-	if kind==0 and stage>1 and bar.has("equipment") and bar.equipment.pool==0:
+	if prestige==0 and kind==0 and stage>1 and bar.has("equipment") and bar.equipment.pool==0:
 		draw_style_box(_sign_box(),Rect2(300,306,155,31))
 		draw_string(font,Vector2(307,327),"POOL / NOT OPEN",HORIZONTAL_ALIGNMENT_LEFT,145,14,GOLD)
 	if bar.get("equipment",{}).get("music",0)>0:
@@ -223,9 +229,9 @@ func _draw() -> void:
 		draw_string(font,Vector2(681,132),"MUSIC / "+("OFF" if closed else "PLAYING"),HORIZONTAL_ALIGNMENT_LEFT,130,12,TEAL)
 	# Anong remains available at the service position even before the first hire.
 	var idle := 0 if service_flash <= 0 or closed else 3
-	Art.frame(self,"anong-service",idle,Vector2(817,418),person_scale(418),false,Vector2.ZERO,Color.WHITE,Vector2(1,1+.005*sin(clock*2)))
+	if prestige==0: Art.frame(self,"anong-service",idle,Vector2(817,418),person_scale(418),false,Vector2.ZERO,Color.WHITE,Vector2(1,1+.005*sin(clock*2)))
 	# Leave the cabinet and its lower drawer visible beside Anong.
-	Art.image(self,"counter",Rect2(650,344,198 if tier>=0 else 310,92))
+	if prestige==0: Art.image(self,"counter",Rect2(650,344,198 if tier>=0 else 310,92))
 	if tier==4 and fridge_install_flash>0: _draw_fridge_frost()
 	if bar.get("bed_trophy",false):
 		draw_rect(Rect2(697,104,35,25),Color("#2b242d"))
@@ -258,6 +264,19 @@ func _draw() -> void:
 		var state := 3 if godzilla == "asleep" else 2 if shot_flash > .1 else 1 if arrival_time > 1.0 else int(arrival_time*4)%2
 		Art.frame(self,"monster",state,Vector2(400-maxf(0,1-arrival_time)*500,460),1.2,false,Vector2(320,320),Color.WHITE,Vector2(1,1+.012*sin(clock*(1.5 if state==3 else 3))))
 		if shot_flash > .1: draw_circle(Vector2(445,255),9*shot_flash,Color(1,.8,.3,shot_flash*.6))
+
+func _draw_prestige_finish(level: int, stage: int) -> void:
+	# Architectural inlays and numbered honours are cosmetic, never equipment
+	# or extra customers. Collections continue after the three authored shells.
+	var colours := [Color("#c79c55"),Color("#d8d2bb"),Color("#bd8c6a"),Color("#b7b5c8")]
+	var trim: Color = colours[posmod(level-1,colours.size())]
+	var inset := 10.0*posmod(level-1,4)
+	for i in mini(8,stage+level/3):
+		var y := 422.0+i*12
+		draw_line(Vector2(240+inset,y),Vector2(790-inset,y),Color(trim,.28),1.5)
+		if level>3: draw_line(Vector2(250+i*63,409),Vector2(290+i*63,525),Color(trim,.18),1)
+	draw_style_box(_sign_box(),Rect2(245,19,330,28))
+	draw_string(font,Vector2(257,39),"%s · SEASON %d" % [preload("res://scripts/prestige.gd").room_name(level+1).to_upper(),level+1],HORIZONTAL_ALIGNMENT_LEFT,310,13,trim)
 
 func _draw_celebration() -> void:
 	# Temporary bunting, with no decorative customers or replacement room plate.
@@ -306,7 +325,8 @@ static func screen_owned(bar: Dictionary) -> bool:
 static func order_color(seconds_left: int) -> Color:
 	return ORDER_URGENT if seconds_left<=Content.CHAT_THRESHOLD else GOLD
 
-static func pool_rect(table: int) -> Rect2:
+static func pool_rect(table: int, prestige: int = 0) -> Rect2:
+	if prestige>0: return Rect2(250+table*200,307+table*12,165,78)
 	return Rect2(270+table*200,274+table*12,165,78)
 
 # All adult silhouettes are packed to 180px at rest. Use one perspective
@@ -412,7 +432,10 @@ func scene_people(bar: Dictionary) -> Array:
 			state = "dance"
 		elif role == 0:
 			# Service positions follow each venue's illustrated counters.
-			if kind==0:
+			if int(bar.get("prestige_level",0))>0:
+				var counter := Art.prestige_counter(int(bar.prestige_level))
+				foot = Vector2(counter.position.x+90+(bartender_index%6)*(counter.size.x-120)/5,counter.end.y-12)
+			elif kind==0:
 				var stations: Array = [280,360,440,520,705,785] if stage==1 else [475,540,605,670,735,800]
 				foot = Vector2(stations[bartender_index%6],340)
 			else:

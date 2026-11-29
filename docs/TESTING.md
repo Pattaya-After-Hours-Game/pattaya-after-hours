@@ -1793,3 +1793,42 @@ PATTAYA_PREVIEW_SCRIPT=tests/preview_economy.gd PATTAYA_PREVIEW_FILTER='first-we
 Inspect Team's random-hiring page, live contract refund, and Soundcheck banner
 and event details. A build and these desktop captures are not an Android device
 playtest. See [the measured comparison](design/FIRST_WEEK_AND_RECRUITMENT.md).
+
+## Prestige seasons — 29 November 2026
+
+`tools/test.sh` passed with zero Godot errors: incident/save/UI/gameplay checks
+and all economy, promoter, automation, celebration, club, profit-cycle,
+opening-week and lease pacing suites. Final theme-objective preview text was
+also checked through the focused prestige model/UI suite after that full run.
+The later main CI repeats all checks against the published commit.
+
+`tests/prestige_check.gd` covers first-run invariants, festival/interactive/AFK
+reset gates, pure quotes, failed archive and main-save writes, whole-roster and
+all training retention, normal paid rehire, unique talents, stale confirmations,
+contract exit/renewal, bounded perks, theme audience mixes, actual objective
+accounting, repeated seasons, migration and malformed saves. UI checks exercise
+preview → Review → Cancel/Confirm → career hire and a correctly bound perk.
+
+An isolated copy of the uploaded day-13 campaign completed its festival via
+normal AFK ticks and opened season two with two stars. All 52 roster entries and
+paid training matched before/after, with valid archive, reload and paid rehire.
+A matched ten-minute automated training comparison served 74 drinks with a
+returning level-six bartender versus 28 untrained; full details and limitations
+are in [the design](design/PRESTIGE_SEASONS.md#verification).
+
+`tests/preview_prestige.gd`, run through `tools/preview-art.sh`, captured and
+visually checked the preview, confirmation, returning roster, benefits and
+starter/developed rooms for prestige levels 1/2/3/6. Both the normal 960×540
+canvas and a short 844×390 requested window were exercised with aspect preservation.
+Purchased fridge/fan/screen/pool variants and actual staff/customer positions
+were inspected. All three new room assets have manifest dimensions and hashes.
+
+A debug Android APK exported successfully and ran in an isolated Android 16/API36
+emulator. Touch input opened Empire → Seasons, scrolled the reset preview,
+confirmed the new season and rehired a trained bartender. Saved season=2,
+stars=2, bench=51 and assigned=1 remained valid after backgrounding, force-stop,
+relaunch, Resume and AFK catch-up. The independent archive retained all eight
+old venues and all 52 old staff. No personal campaign or source attachment was
+modified. The emulator logged no script/runtime errors; one cached-shader
+recompile warning occurred at startup. Physical-device touch/performance and
+full multi-season pacing remain unverified; exports alone are not device tests.

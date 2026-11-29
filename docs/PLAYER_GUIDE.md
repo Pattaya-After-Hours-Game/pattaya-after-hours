@@ -921,3 +921,38 @@ finish their commitments first. The next hire is random and costs the full
 contract price. Named workers keep training if rediscovered; renewing an expired
 worker still keeps that person without a roll. Nida uses her existing off-duty
 and renewal controls. AFK never replaces staff whose contracts you ended.
+
+## Starting another season
+
+Complete the After Hours Street Festival, then open **Empire → Seasons**. You can
+keep playing your existing street indefinitely. A new season requires Review and
+a second **Archive street & start season** confirmation; AFK never presses it.
+
+You keep every colleague's paid service, audience and hosting training, named
+talents, guide training, Legacy Stars and career records. Old cash, unpaid tips,
+venues, equipment, local reputation, visits and contracts reset. The preview
+shows the exact new fund: ฿1,500 plus previously purchased Opening fund ranks,
+one stage-one flagship and twelve drinks on day one. Your previous street is
+archived before the new season is saved.
+
+In **Team → Career roster**, choose a role and rehire your trained colleagues.
+Bartenders/promoters cost ฿1,200, hosts/dancers ฿4,500 for ten days. Usual position
+and venue-type requirements apply. Their training works immediately; it does not
+need purchasing again. Unassigned staff have no wages or ticking contracts.
+Ending a floor contract in a later season puts that person back in this roster.
+
+Earn one Legacy Star for the festival, one extra for eight stage-three venues,
+and one extra for completing both of your theme's optional goals. Stars arrive
+only when you start the next season. Spend them in Seasons on Opening fund,
+Cellar planning or Word of mouth. Each has three ranks, costing 1/2/3 stars.
+Storage buys no stock; additional traffic still needs seats and service.
+
+Choose Local Legends for regulars and paid pool, Postcard Nights for tourists and
+gogo trade, or Velvet Headliners for hosted rounds and shows. The Next Big Thing
+keeps the usual audience without an objective bonus. Goals count real completed
+visits and sales, including full AFK catch-up, and have no daily deadline.
+
+Your flagship opens as **Jade Lounge**, then **Skyline Terrace**, then **Grand
+Lotus**. Each has different architecture and counter positions. Later Grand
+Lotus collections add decorative finishes and numbered honours. You still buy
+and renovate the business inside the room. See [full season rules](design/PRESTIGE_SEASONS.md).

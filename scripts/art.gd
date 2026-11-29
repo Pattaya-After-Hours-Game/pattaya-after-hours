@@ -70,7 +70,8 @@ static func screen_region(kind: int, stage: int) -> Rect2i:
 		return Rect2i(421,193,96,61) if stage==1 else Rect2i(397,193,114,64)
 	return Rect2i(300,147,96,61)
 
-static func venue(kind: int, stage: int, has_fan: bool = true, has_screen: bool = false, fridge_tier: int = -1) -> Texture2D:
+static func venue(kind: int, stage: int, has_fan: bool = true, has_screen: bool = false, fridge_tier: int = -1, prestige: int = 0) -> Texture2D:
+	if prestige>0: return prestige_venue(prestige,has_fan,has_screen,fridge_tier)
 	kind = clampi(kind,0,2)
 	stage = clampi(stage,1,3)
 	var id := "%s-%d" % [TYPES[kind],stage]
@@ -107,6 +108,31 @@ static func venue(kind: int, stage: int, has_fan: bool = true, has_screen: bool 
 			plate.blend_rect(cabinet,Rect2i(Vector2i(fridge_tier*FRIDGE_CELL.x,0),FRIDGE_CELL),FRIDGE_ORIGIN)
 		textures[key] = ImageTexture.create_from_image(plate)
 	return textures[key]
+
+static func prestige_venue(level: int, has_fan: bool, has_screen: bool, fridge_tier: int) -> Texture2D:
+	var id := "prestige-%d" % clampi(level,1,3)
+	var key := "%s#%s#%s#%d" % [id,has_fan,has_screen,fridge_tier]
+	if not textures.has(key):
+		var plate: Image = texture(id).get_image().duplicate()
+		plate.convert(Image.FORMAT_RGBA8)
+		plate.resize(960,540,Image.INTERPOLATE_LANCZOS)
+		if has_fan:
+			var fan: Image = texture("wall-fan").get_image().duplicate()
+			fan.convert(Image.FORMAT_RGBA8)
+			plate.blend_rect(fan,Rect2i(Vector2i.ZERO,fan.get_size()),Vector2i(458,78))
+		if has_screen:
+			var tv := texture("beer-2").get_image().get_region(screen_region(0,2))
+			tv.convert(Image.FORMAT_RGBA8)
+			tv.resize(85,51,Image.INTERPOLATE_NEAREST)
+			plate.blit_rect(tv,Rect2i(Vector2i.ZERO,tv.get_size()),Vector2i(251,174))
+		if fridge_tier>=0:
+			var cabinet := texture("blue-hour-fridges").get_image()
+			plate.blend_rect(cabinet,Rect2i(Vector2i(fridge_tier*FRIDGE_CELL.x,0),FRIDGE_CELL),FRIDGE_ORIGIN)
+		textures[key] = ImageTexture.create_from_image(plate)
+	return textures[key]
+
+static func prestige_counter(level: int) -> Rect2:
+	return [Rect2(398,270,405,85),Rect2(324,240,440,74),Rect2(328,232,465,84)][clampi(level,1,3)-1]
 
 static func frontage(kind: int, stage: int) -> Texture2D:
 	return texture("frontage-%s-%d" % [TYPES[clampi(kind,0,2)],clampi(stage,1,3)])

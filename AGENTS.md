@@ -333,3 +333,19 @@ unseen events. Startup menus wait for Resume; practice and explicit interactive
 decisions remain paused. Catch-up is incremental and checkpointed; saved pending
 seconds must never replay after reload or repeated mobile resume notifications.
 Validate optional schema-17 afk_catchup/afk_report fields without migration gifts.
+
+## Prestige seasons — 29 November 2026
+
+User-authorised IF-08 is an optional festival-gated reset. See
+[season rules](docs/design/PRESTIGE_SEASONS.md). Preserve all paid personal training
+and the whole roster, including bench and expired staff; returning contracts cost
+normal prices and require compatible positions. Bench talents remain unique.
+New seasons start at day one with one stage-one flagship, twelve drinks and
+฿1,500 plus already-owned Opening fund ranks. First campaigns remain ฿228.
+Award 1–3 Legacy Stars atomically with each new season, never on repeat festivals.
+Three perks cap at three ranks; real objectives never count projections/free sales.
+`prestige.gd` owns pure quotes/career data; Campaign archives, saves an independent
+candidate, then swaps state only on success. AFK never resets a season. Validate
+optional schema-17 career, legacy person and flagship layout fields with no
+migration rewards. Premium architecture is cosmetic; owned equipment, actual
+customers, orders, paid costs and stage gates remain authoritative.

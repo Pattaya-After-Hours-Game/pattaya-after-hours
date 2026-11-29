@@ -300,7 +300,7 @@ func action(id: String, index: int = 0) -> String:
 			if s.phase!="plan" or s.get("practice",false): return "Return to the live street to change AFK mode."
 			s.street.afk = not afk_enabled()
 			result = "AFK on: affordable incidents and existing contracts are automatic. Purchased service and deliveries still do the trading." if afk_enabled() else "AFK off: incident responses and renewals are manual again."
-		"serve","regulars_club","stock","buy_drink","return_drink","hire","hire_gabby","hire_daisy","end_contract","welcome","chat","action_upgrade","equipment","promotion","rota","role","open","close_and_count","recovery","host_drink","auto_host_drinks","bar_fine","train_host","auto_bar_fine","clean","emergency_stock","rehire","train_staff","train_audience","auto_serve":
+		"serve","regulars_club","stock","buy_drink","return_drink","hire","hire_career","hire_gabby","hire_daisy","end_contract","welcome","chat","action_upgrade","equipment","promotion","rota","role","open","close_and_count","recovery","host_drink","auto_host_drinks","bar_fine","train_host","auto_bar_fine","clean","emergency_stock","rehire","train_staff","train_audience","auto_serve":
 			result = economy.action(bar,id,index)
 		"late":
 			if bar.late_open:
@@ -441,11 +441,11 @@ func next_goal() -> Dictionary:
 			detail = "Keep orders moving and stock ready. Happy departures can earn your first regular. Anong: A second visit beats a five-star promise."
 			focus = "TEAM & PAYROLL"
 		elif first.stage<2:
-			title = "Renovate the Blue Hour"
+			title = "Renovate the "+str(first.name)
 			summary = "Save for the renovation price."
 			detail = goal_cash(upgrade_cost(first),economy.operating_rate(first)*2)+" Local milestones earn loyalty, not building permission."
 			cash_target = upgrade_cost(first)
-			cash_goal = "Blue Hour renovation"
+			cash_goal = str(first.name)+" renovation"
 			focus = "Upgrade ·"
 		elif s.street.events_survived==0:
 			title = "Get through the reopening"
@@ -504,6 +504,12 @@ func next_goal() -> Dictionary:
 		title = "Host the street festival"
 		summary = "%d / 3 venue types at stage 3" % developed.count(true)
 		detail = "Stage-three venues: beer %d/1 · Soi %d/1 · gogo %d/1. Then arrange the After Hours Street Festival in Events. The guest list includes something from the bay." % [int(developed[0]),int(developed[1]),int(developed[2])]
+	elif s.street.festival:
+		title = "Your next big opening"
+		summary = "A new flagship · trained crew stay with you"
+		detail = "Anong: We made this street. Fancy doing it somewhere with nicer ceilings? Preview a new season in Empire, or keep trading here as long as you like."
+		focus = "PRESTIGE"
+		tab = 3
 	return {"title":title,"summary":summary,"detail":detail,"focus":focus,"tab":tab,"venue":0,"cash_target":cash_target,"cash_goal":cash_goal}
 
 func supplier_deal_tick() -> void:

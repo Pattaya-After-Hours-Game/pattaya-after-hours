@@ -1,5 +1,24 @@
 # Blue Hour production art
 
+## Prestige flagship rooms — 29 November 2026
+
+`assets/art/prestige-1.png` through `prestige-3.png` are new built-in ImageGen
+reference-guided room backgrounds: emerald Jade Lounge, rooftop Skyline Terrace
+and ivory/gold Grand Lotus. Exact prompts, mode and style reference are committed
+in [the recipe](recipes/prestige-rooms.json); dimensions and SHA-256 values are in
+the runtime manifest. The reference was the original beer-bar room, not a change
+to any existing production asset.
+
+`Art.prestige_venue` normalises the authored image to 960×540, then composites only
+owned fans, screens and fridge tiers. Pool tables are separate owned props.
+`Art.prestige_counter` and customer routines match the three counter layouts;
+staff legs are occluded by the corresponding original counter front. No people,
+orders or gameplay equipment are baked into the new plates. Later collections
+add cosmetic floor inlays and numbered honours; these never affect the model.
+Run `PATTAYA_PREVIEW_SCRIPT=tests/preview_prestige.gd tools/preview-art.sh` for
+starter/developed scenes and the season confirmation/crew UI.
+
+
 ## Discoverable bar staff collection — 27 November 2026
 
 [Staff pack v1](staff-pack-v1/README.md) contains eight new original adult

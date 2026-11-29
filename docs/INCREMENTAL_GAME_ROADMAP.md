@@ -22,17 +22,17 @@ must not independently start two roadmap items.
 
 | Field | Current value |
 | --- | --- |
-| Active feature | None; opening-week momentum and recruitment are complete |
-| Status | DONE · integrated and published in v1.0.86 |
-| Implementer | Codex in shared main; completed |
-| Reviewer / playtester | Automated regression, pacing, visual and release checks passed; device play pending |
+| Active feature | IF-08 · Prestige seasons and upmarket flagship layouts |
+| Status | DONE · locally verified; publication tracked by main CI |
+| Implementer | Codex in shared main |
+| Reviewer / playtester | Model, save, pacing and visual checks; Android smoke test |
 | Shared claim location | This table |
-| Working branch / chat / PR | main; gameplay commit 97eaacb, release v1.0.86 |
-| Scope and owned files | No active ownership claim; completed economy/street/save/UI and recruitment work is integrated |
-| Acceptance | Day-three/five opportunity without free sales; random named recruits; exact repeat-safe 80% unused-value refund; saved skills; unchanged expansion bounds |
-| Next handoff / blocker | No integration or publication blocker; physical-device and human first-week play remain unverified |
-| Recommended next, when free | Await user direction |
-| Last updated | 2026-11-28 |
+| Working branch / chat / PR | main, based on published v1.0.94 / 089d0ab |
+| Scope and owned files | Prestige model, staff carryover, save validation, season UI, room art/layouts, tests and docs |
+| Acceptance | Voluntary repeat-safe seasons; paid training retained; bounded permanent rewards; visibly more upmarket rooms; real orders/stock/costs; first-run balance unchanged |
+| Next handoff / blocker | Main release workflow must publish; no implementation blocker |
+| Recommended next, when free | Collect player feedback on season themes and returning-crew pacing |
+| Last updated | 2026-11-29 |
 
 An empty or stale table is **not evidence that the other contributor is idle**.
 Never overwrite an existing claim or abandon another contributor's unfinished work.
@@ -146,7 +146,7 @@ until the shared active-feature table is reconciled.
 | 5 / IF-05 | Milestone celebrations | QUEUED | Strengthen existing story/art payoffs without changing the economy |
 | 6 / IF-06 | One venue specialization | QUEUED | Add a real choice after the base economy is understood |
 | 7 / IF-07 | Event preparation clarity | QUEUED | Make preparation benefits and interruptions easier to judge |
-| 8 / IF-08 | Optional new-season prototype | DEFERRED | Only if post-festival players want a replay loop; depends on pacing evidence |
+| 8 / IF-08 | Prestige seasons and upmarket layouts | DONE | Full trained roster, optional objectives, bounded perks and three luxury flagship rooms; see the season design |
 
 Reorder based on observed player problems, documenting the reason. Do not start
 the entire queue. Each item is a separate feature, review, and integration step.
@@ -280,17 +280,17 @@ charges once, unavailable actions explain why, and missed events remain recovera
 No event runs during offline time. **Touchpoints:** event rules/content, event UI,
 existing event and monster tests.
 
-### IF-08 — Optional new-season prototype (deferred)
+### IF-08 — Prestige seasons and upmarket flagship layouts
 
-Only explore after players reach the festival and ask for more progression.
-First compare a non-reset mastery path with a voluntary new-season reset on paper.
-If testing a reset, define exactly what stays, what is lost, and what permanent
-benefit is earned; preview that result and use an isolated prototype save.
+The user reached eight stage-three venues and explicitly requested full
+implementation on 29 November 2026, including retained staff training and a more
+upmarket layout after prestige. This supersedes the earlier deferred-prototype
+restriction for IF-08. See [the implemented design](design/PRESTIGE_SEASONS.md).
 
-**Acceptance before production:** evidence of demand; a demonstrably different or
-faster second run; no repeated reset reward exploit; migration, backup/recovery,
-and explicit confirmation. Never silently wipe the existing street. No production
-reset implementation is authorized merely by this roadmap entry.
+Acceptance covers a voluntary explicit reset, all paid personal training retained,
+a demonstrably different/faster return, bounded permanent rewards, no repeated
+reward exploit, compatible saves, archive/failure recovery and phone-readable UI.
+This authorisation does not permit unrelated prestige layers or backlog features.
 
 ## Measurement and shipping discipline
 

@@ -1,5 +1,21 @@
 # Current implementation and release handoff
 
+## Prestige seasons — 29 November 2026
+
+IF-08 is the user-authorised follow-up to published v1.0.94 / `089d0ab`.
+Optional festival-gated seasons preserve the full trained roster, give bounded
+Legacy Star benefits, introduce four audience themes and real-service objectives,
+and move the flagship through three increasingly luxurious authored rooms.
+Later collections retain the Grand Lotus shell with new decorative finishes.
+The existing campaign remains playable until the player explicitly confirms a
+reset; archive/save failures keep the live run intact. AFK never starts a season.
+
+The supplied endgame report retained all 52 staff and training through a real
+festival, reset, save and reload in isolation. See
+[design](design/PRESTIGE_SEASONS.md) and [verification](TESTING.md#prestige-seasons--29-november-2026).
+Main's release workflow must finish before public downloads contain this feature.
+
+
 ## Background AFK continuation — 29 November 2026
 
 User requested the full AFK game while a phone is minimised, superseding the

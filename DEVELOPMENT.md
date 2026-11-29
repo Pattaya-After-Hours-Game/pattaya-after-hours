@@ -1,5 +1,22 @@
 # Developer setup and handover
 
+## Prestige implementation — 29 November 2026
+
+`prestige.gd` supplies pure career quotes, collection, objectives and bounded star
+purchases. `campaign.start_next_season(theme, expected_season)` archives the old
+street, saves an independent candidate, then swaps the live model only on success.
+The expected-season argument rejects stale confirmation callbacks. Optional
+schema-17 career/roster/history fields validate without giving old saves rewards.
+Returning hires bind stable career IDs, cost normal contracts and preserve paid
+training; bench identities are excluded from new random discoveries.
+
+`user://pre-prestige.json` is the dedicated previous-street recovery archive,
+protected from debug exports. Normal autosaves do not overwrite it. Fixtures must
+use the isolated test harness, never a personal campaign. See
+[the design and schema](docs/design/PRESTIGE_SEASONS.md) and
+[verification](docs/TESTING.md#prestige-seasons--29-november-2026).
+
+
 ## UI readability pass — 29 November 2026
 
 `main.button_box` supplies consistent menu padding; fixed HUD controls retain

@@ -43,7 +43,7 @@ func native_selected(accepted: bool, paths: PackedStringArray, _filter: int) -> 
 func save_report(path: String) -> void:
 	if not active: return
 	# Exporting a report must not overwrite the player's campaign or settings.
-	for protected in ["user://campaign.json","user://campaign.backup","user://settings.cfg"]:
+	for protected in ["user://campaign.json","user://campaign.backup","user://pre-prestige.json","user://settings.cfg"]:
 		if ProjectSettings.globalize_path(path).simplify_path().to_lower()==ProjectSettings.globalize_path(protected).simplify_path().to_lower():
 			finish("Save failed","Choose a report file outside the game's save files. Tap the version to retry.")
 			return

@@ -1598,5 +1598,29 @@
       1344
     ],
     "sha256": "102d58e5bed9c5a81841cc0e7e98ffbe8e0f5b6d7bf084ce4c340e680aec618a"
+  },
+  "prestige-1": {
+    "file": "res://assets/art/prestige-1.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "1f606d75c24813565015bcf4af49868f12df0465645cbc35654ca498eca53c06"
+  },
+  "prestige-2": {
+    "file": "res://assets/art/prestige-2.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "cebc624038c8c3bb648a2f700111835cdfe77f9472933de370c4ede5d3210a91"
+  },
+  "prestige-3": {
+    "file": "res://assets/art/prestige-3.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "69bafb7057e9f3e755754399afe83de11123572fe81937d3d234b55d3944a986"
   }
 }
