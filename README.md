@@ -84,10 +84,11 @@ See [finance and growth](docs/design/FINANCE_AND_GROWTH.md) for the current rule
 
 ## Start playing
 
-For bug reports, click or tap the version number at the bottom right. It copies
-a formatted JSON snapshot of the current campaign, including progress, upgrades,
-staff, stock and timers, plus the build/platform and current screen. Paste it
-alongside a description of the problem. Copying does not save or change progress.
+For bug reports, click or tap the version number at the bottom right, choose where
+to save the dated **.json** report, then attach that file alongside a description
+of the problem. It includes current progress, upgrades, staff, stock and timers,
+plus the build/platform and current screen. The game pauses while choosing a
+location; exporting does not change progress or overwrite campaign saves.
 
 The opening pairs illustrated Anong and Gabby with a little neon welcome, then
 settles into the Blue Hour title menu in 3.6 seconds. Click, tap or press a key to

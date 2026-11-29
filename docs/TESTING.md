@@ -1,5 +1,35 @@
 # Testing and release checks
 
+## Downloadable debugging report — 29 November 2026
+
+The version button now exports a dated `.json` file rather than copying text.
+`debug_report_check.gd` covers complete file round trips, fixed capture-time
+snapshots, repeated clicks/callbacks, cancellation, write errors, protected
+campaign/settings paths, and both Android pause/resume callback orders. Export
+preserves model state, RNG, campaign saves and prior pause state.
+
+The updated `preview_debug_report.gd` drives version clicks and the filesystem
+picker's Save button on the menu, live bar, Upgrades, district and Toybox; it
+parses each resulting file and checks that gameplay resumes. Overlay touch and
+Cancel also run through the real controls. Desktop and short landscape previews
+passed at 960×540 and 844×390.
+
+Built a debug APK using the pinned 4.7.2 templates and tested it in a fresh Android
+16/API-36 emulator. The real system picker saved both menu and live-campaign
+reports to Downloads; files were pulled back and parsed (8,516 and 9,498 bytes).
+The native document URI remained intact, with no additional storage permission.
+The menu export created no campaign save; the live save remained byte-identical
+through an extended picker pause. Android Back cancelled a subsequent export
+without creating a third file. The emulator's software GLES renderer exceeded
+its shader uniform limit, so these checks used its host-GPU renderer. Physical
+Android hardware and native Windows/macOS pickers remain unverified.
+
+The isolated gameplay/save/UI check passed. Every suite in the local full wrapper
+reported zero failures, including all pacing and lease routes; the wrapper ended
+with SIGTERM after the final lease summary. Release CI repeats the complete
+wrapper and must pass before publication. Documentation links and diff checks
+are also checked before pushing.
+
 ## Copyable debugging report — 29 November 2026
 
 `tests/debug_report_check.gd` exercises the version button and JSON export on

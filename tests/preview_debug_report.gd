@@ -12,8 +12,8 @@ func capture(id: String) -> void:
 	root.get_texture().get_image().save_png(output.path_join(id+".png"))
 
 func run() -> void:
-	if output.is_empty() or not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
-		push_error("Use tools/preview-art.sh with a graphical clipboard.")
+	if output.is_empty() or DisplayServer.get_name()=="headless":
+		push_error("Use tools/preview-art.sh with a graphical display.")
 		quit(1)
 		return
 	DirAccess.make_dir_recursive_absolute(output)
@@ -23,7 +23,7 @@ func run() -> void:
 	app.muted = true
 	app.music.stop()
 	app.skip_title_intro()
-	var previous_clipboard := DisplayServer.clipboard_get()
+	app.debug_exporter.prefer_native = false # Deterministic in-engine picker previews.
 	for mode in ["menu","game","upgrades","district","fight"]:
 		app.boot_menu = mode=="menu"
 		app.show_tutorial_hint = false
@@ -33,7 +33,7 @@ func run() -> void:
 		if mode=="fight":
 			app.enter_fight(true)
 			app.fight.set_process(false)
-		app.debug_copy_timer.timeout.emit()
+		app.debug_notice_timer.timeout.emit()
 		await capture(mode)
 		var state := JSON.stringify(app.model.s)
 		# Exercise viewport hit testing, not just the signal connection.
@@ -44,29 +44,36 @@ func run() -> void:
 			event.pressed = pressed
 			root.push_input(event,true)
 		await process_frame
-		var report: Variant = JSON.parse_string(DisplayServer.clipboard_get())
-		if not report is Dictionary or report.get("context",{}).get("boot_menu")!=app.boot_menu or app.get_node("BuildVersion").text!="Copied debug JSON!" or JSON.stringify(app.model.s)!=state:
-			push_error("Version click failed or mutated campaign in "+mode)
-			DisplayServer.clipboard_set(previous_clipboard)
+		if not app.debug_exporter.active or not paused:
+			push_error("Version click did not open a paused export in "+mode)
 			quit(1)
 			return
-		await capture(mode+"-copied")
+		var path := output.path_join(mode+"-report.json")
+		app.debug_exporter.dialog.current_path = path
+		await capture(mode+"-picker")
+		# Use the actual Save button and FileDialog's path handling.
+		app.debug_exporter.dialog.get_ok_button().pressed.emit()
+		await process_frame
+		var report: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if not report is Dictionary or report.get("context",{}).get("boot_menu")!=app.boot_menu or app.get_node("BuildVersion").text!="Report saved!" or JSON.stringify(app.model.s)!=state or paused:
+			push_error("File export failed or mutated campaign in "+mode)
+			quit(1)
+			return
+		await capture(mode+"-saved")
 		if mode in ["district","fight"]:
-			app.get_node("BuildVersion").text = "Touch check"
 			for pressed in [true,false]:
 				var touch := InputEventScreenTouch.new()
 				touch.position = app.get_node("BuildVersion").get_global_rect().get_center()
 				touch.pressed = pressed
 				root.push_input(touch,true)
-			if app.get_node("BuildVersion").text!="Copied debug JSON!" or JSON.stringify(app.model.s)!=state:
+			if not app.debug_exporter.active or JSON.stringify(app.model.s)!=state:
 				push_error("Overlay touch failed or mutated campaign in "+mode)
-				DisplayServer.clipboard_set(previous_clipboard)
 				quit(1)
 				return
+			app.debug_exporter.dialog.get_cancel_button().pressed.emit()
 		if mode=="district": app.close_district()
 		if mode=="fight": app.leave_fight(false)
-	DisplayServer.clipboard_set(previous_clipboard)
 	app.queue_free()
 	await process_frame
-	print("PASS · version hit testing, clipboard JSON and read-only menu/game/upgrades/district/fight")
+	print("PASS · version hit testing, saved JSON and read-only menu/game/upgrades/district/fight")
 	quit()

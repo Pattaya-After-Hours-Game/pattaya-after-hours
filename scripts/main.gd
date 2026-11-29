@@ -7,6 +7,7 @@ const Local = preload("res://scripts/local_events.gd")
 const BedRaceCourse = preload("res://scripts/bed_race_course.gd")
 const City = preload("res://scripts/city.gd")
 const TitleScreen = preload("res://scripts/title_screen.gd")
+const DebugExport = preload("res://scripts/debug_export.gd")
 const District = preload("res://scripts/district.gd")
 const Art = preload("res://scripts/art.gd")
 const Fight = preload("res://scripts/fight.gd")
@@ -159,7 +160,9 @@ var godzilla_clock: Label
 var windows_updates: WindowsUpdates
 var update_button: Button
 var updater_worker := false
-var debug_copy_timer: Timer
+var debug_exporter: DebugExport
+var debug_notice_timer: Timer
+var debug_picker_resume := false
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -192,14 +195,22 @@ func _ready() -> void:
 	for state in ["normal","hover","pressed","focus"]:
 		$BuildVersion.add_theme_stylebox_override(state,StyleBoxEmpty.new())
 	$BuildVersion.add_theme_color_override("font_hover_color",TEAL)
-	$BuildVersion.pressed.connect(copy_debug_report)
+	$BuildVersion.pressed.connect(export_debug_report)
 	$BuildVersion.set_process_input(false)
-	debug_copy_timer = Timer.new()
-	debug_copy_timer.one_shot = true
-	debug_copy_timer.wait_time = 3.0
-	debug_copy_timer.timeout.connect(func() -> void:
-		$BuildVersion.text = str(ProjectSettings.get_setting("application/config/version")))
-	add_child(debug_copy_timer)
+	debug_notice_timer = Timer.new()
+	debug_notice_timer.one_shot = true
+	debug_notice_timer.wait_time = 5.0
+	debug_notice_timer.timeout.connect(func() -> void:
+		$BuildVersion.text = str(ProjectSettings.get_setting("application/config/version"))
+		$BuildVersion.tooltip_text = "Save debugging report (.json)")
+	add_child(debug_notice_timer)
+	debug_exporter = DebugExport.new()
+	debug_exporter.process_mode = Node.PROCESS_MODE_ALWAYS
+	debug_exporter.finished.connect(func(caption: String,detail: String) -> void:
+		$BuildVersion.text = caption
+		$BuildVersion.tooltip_text = detail
+		debug_notice_timer.start())
+	add_child(debug_exporter)
 	resume_available = model.load_game()
 	var config := ConfigFile.new()
 	if config.load("user://settings.cfg") == OK: muted = config.get_value("audio","muted",false)
@@ -247,13 +258,11 @@ func debug_report() -> String:
 		"campaign": campaign,
 	},"\t")
 
-func copy_debug_report() -> void:
-	if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
-		DisplayServer.clipboard_set(debug_report())
-		$BuildVersion.text = "Copied debug JSON!"
-	else:
-		$BuildVersion.text = "Clipboard unavailable"
-	debug_copy_timer.start()
+func export_debug_report() -> void:
+	if debug_exporter.active: return
+	debug_notice_timer.stop()
+	var timestamp := Time.get_datetime_string_from_system(true).replace(":","-")
+	debug_exporter.begin(debug_report(),"pattaya-debug-day-%d-%s.json" % [model.s.day,timestamp])
 
 func render_boot_menu() -> void:
 	title_screen = TitleScreen.new()
@@ -444,6 +453,7 @@ func set_sound() -> void:
 	render(true)
 
 func save_state() -> void:
+	if is_instance_valid(debug_exporter) and debug_exporter.active: return
 	if boot_menu or campaign_before_tutorial != null or campaign_before_tuning != null: return
 	show_tutorial_hint = false
 	var error: int = model.save_game()
@@ -3236,6 +3246,7 @@ func street_ui_state() -> Array:
 
 func _process(delta: float) -> void:
 	if updater_worker: return
+	if is_instance_valid(debug_exporter) and debug_exporter.active: return
 	if boot_menu:
 		title_clock += maxf(0,delta)
 		if is_instance_valid(title_screen): title_screen.update_time(title_clock)
@@ -3408,6 +3419,15 @@ func close_district() -> void:
 
 func _notification(what: int) -> void:
 	if updater_worker: return
+	# Android's system picker can pause/resume the activity. That round trip
+	# must not save the campaign or claim offline earnings, in either callback order.
+	if what==NOTIFICATION_APPLICATION_PAUSED:
+		debug_picker_resume = is_instance_valid(debug_exporter) and debug_exporter.active
+		if debug_picker_resume: return
+	if what==NOTIFICATION_APPLICATION_RESUMED and (debug_picker_resume or (is_instance_valid(debug_exporter) and debug_exporter.active)):
+		debug_picker_resume = false
+		return
+	if what==NOTIFICATION_WM_GO_BACK_REQUEST and is_instance_valid(debug_exporter) and debug_exporter.active: return
 	if boot_menu:
 		if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 			if is_instance_valid(title_screen) and title_screen.is_intro(): skip_title_intro()

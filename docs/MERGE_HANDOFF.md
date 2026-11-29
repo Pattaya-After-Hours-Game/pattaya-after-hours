@@ -1,5 +1,15 @@
 # Current implementation and release handoff
 
+## Debug report files — 29 November 2026
+
+On top of published `v1.0.92`, version taps now open a Save dialog for a complete,
+dated JSON report. Native Android document URIs reach FileAccess unchanged; the
+desktop fallback uses a filesystem picker. Cancel, errors and successful exports
+restore gameplay without changing campaign saves or triggering offline claims.
+See [file export verification](TESTING.md#downloadable-debugging-report--29-november-2026).
+This supersedes the clipboard behaviour described in the historical entry below.
+Publication is confirmed separately by the main release workflow.
+
 ## Illustrated opening and debug reports — 29 November 2026
 
 Integrated the remaining illustrated Anong/Gabby title sequence and version-click

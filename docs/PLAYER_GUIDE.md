@@ -2,11 +2,13 @@
 
 ## Reading the menus
 
-To help debug a problem, tap the version number at the bottom right. **Copied
-debug JSON!** confirms the report is on your clipboard; paste it into your bug
-report with what went wrong. It includes your current progress, all venues and
-upgrades, staff, customers, stock and timers. This also works on the startup
-menu and leaves your progress and save files untouched.
+To help debug a problem, tap the version number at the bottom right. Choose a
+location such as **Downloads**, then save the suggested **pattaya-debug-…json**
+file. **Report saved!** confirms it is ready to attach here or to a bug report.
+It includes your current progress, all venues and upgrades, staff, customers,
+stock and timers. The game pauses while the save picker is open; cancelling
+resumes it without exporting. This also works on the startup menu, district and
+Toybox, leaving your progress and campaign saves untouched.
 
 Tap the two-line street update above the room to read its complete message.
 Use **Back** to close the explanation. The fridge puts each drink's stock count

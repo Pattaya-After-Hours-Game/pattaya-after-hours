@@ -253,13 +253,22 @@ coverage is in `tests/tour_manager_check.gd`; previews use `tour-manager-*`.
 
 ## Saves and settings
 
-The bottom-right version button copies formatted JSON from `main.debug_report()`.
+The bottom-right version button exports formatted JSON from `main.debug_report()`.
 The versioned report envelope contains build/engine/platform, UTC capture time,
 UI context and the complete campaign dictionary. `campaign.rng` is refreshed
 from the live generator on a deep copy, preserving 64-bit RNG state as a string.
 This reads in-memory state (including the loaded campaign on the boot menu),
-without checkpointing, migrating, forecasting, claiming offline time or writing
-files. Reports stay on the local clipboard until the player shares them.
+without checkpointing, migrating, forecasting or claiming offline time.
+`debug_export.gd` captures that string once, pauses the scene tree and opens a
+native Save dialog, with an in-engine filesystem picker fallback on desktop.
+It writes only the chosen report and restores the prior pause state on success,
+cancellation or failure. The filename includes the game day and UTC timestamp.
+Android uses `DisplayServer.file_dialog_show` and passes its `content://` result
+directly to `FileAccess`, without appending extensions to document IDs. This is
+the pinned engine's [Storage Access Framework contract](https://raw.githubusercontent.com/godotengine/godot/4.7.2-stable/doc/classes/DisplayServer.xml).
+No additional Android storage permission or plugin is needed. Picker-related
+activity pause/resume notifications skip saves and offline claims in either
+callback order. Campaign, backup and settings destinations are rejected.
 Practice and tuning contexts are marked. No save-schema or economy changes.
 
 On default Linux installations, campaign files live at:
