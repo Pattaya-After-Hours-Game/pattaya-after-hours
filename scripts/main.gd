@@ -10,6 +10,7 @@ const TitleScreen = preload("res://scripts/title_screen.gd")
 const DebugExport = preload("res://scripts/debug_export.gd")
 const District = preload("res://scripts/district.gd")
 const Art = preload("res://scripts/art.gd")
+const BuffaloDerby = preload("res://scripts/buffalo/derby.gd")
 const Fight = preload("res://scripts/fight.gd")
 const UpgradeIcons = preload("res://scripts/upgrade_icons.gd")
 const StatusBadge = preload("res://scripts/status_badge.gd")
@@ -124,6 +125,7 @@ var column: VBoxContainer
 var city: Control
 var root_ui: Control
 var fight: Control
+var buffalo_derby: BuffaloDerby
 var district: Control
 var music: AudioStreamPlayer
 var order_sound: AudioStreamPlayer
@@ -352,7 +354,7 @@ func start_new_game() -> void:
 
 func _update_available() -> void:
 	if is_instance_valid(update_button): update_button.show()
-	if model.s.phase == "plan" and campaign_before_tutorial == null and not is_instance_valid(district) and not is_instance_valid(fight):
+	if model.s.phase == "plan" and campaign_before_tutorial == null and not is_instance_valid(district) and not is_instance_valid(fight) and not is_instance_valid(buffalo_derby):
 		windows_updates.ask()
 
 func box(fill: Color, border: Color, width: int = 1) -> StyleBoxFlat:
@@ -448,7 +450,7 @@ func tone(kind: String) -> void:
 	sfx.stream = sfx_streams[kind]
 	sfx.play()
 
-func set_sound() -> void:
+func set_sound(refresh: bool = true) -> void:
 	muted = not muted
 	if muted:
 		music.stop()
@@ -458,7 +460,7 @@ func set_sound() -> void:
 	var config := ConfigFile.new()
 	config.set_value("audio","muted",muted)
 	config.save("user://settings.cfg")
-	render(true)
+	if refresh: render(true)
 
 func save_state() -> void:
 	if is_instance_valid(debug_exporter) and debug_exporter.active: return
@@ -1212,6 +1214,7 @@ func close_stat_tip() -> void:
 	stat_tip_key = ""
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(buffalo_derby): return
 	if not boot_menu and model.street.catching_up():
 		get_viewport().set_input_as_handled()
 		return
@@ -1532,6 +1535,9 @@ func events_panel() -> void:
 	promotion_report(bar)
 	body("TOYBOX ARCADE",GOLD,12)
 	row_pair("Quick spar",enter_fight.bind(true),"Run the circuit",enter_fight.bind(true,true))
+	if campaign_before_tuning == null:
+		var derby := row_button("Buffalo Derby · Bet shared cash",enter_buffalo_derby)
+		derby.name = "BuffaloDerbyEntry"
 
 func promotion_report(bar: Dictionary) -> void:
 	if bar.promo_report.is_empty(): return
@@ -3437,7 +3443,7 @@ func process_catchup(delta: float) -> void:
 		save_seconds = 0.0
 
 func _process(delta: float) -> void:
-	if updater_worker: return
+	if updater_worker or is_instance_valid(buffalo_derby): return
 	if application_suspended: return
 	if is_instance_valid(debug_exporter) and debug_exporter.active: return
 	if boot_menu:
@@ -3559,6 +3565,30 @@ func restart() -> void:
 		return
 	start_new_game()
 
+func enter_buffalo_derby() -> void:
+	if boot_menu or model.s.phase != "plan" or campaign_before_tutorial != null or campaign_before_tuning != null:
+		return
+	if is_instance_valid(buffalo_derby) or is_instance_valid(fight) or is_instance_valid(district) or model.street.catching_up():
+		return
+	if event_game >= 0 or not news_issue.is_empty() or supplier_special_open or offline_notice > 0:
+		return
+	buffalo_derby = BuffaloDerby.new()
+	buffalo_derby.size = Vector2(960,540)
+	buffalo_derby.host = self
+	buffalo_derby.dismissed.connect(leave_buffalo_derby)
+	root_ui.hide()
+	$BuildVersion.hide()
+	city.set_process(false)
+	order_sound.stop()
+	add_child(buffalo_derby)
+
+func leave_buffalo_derby() -> void:
+	remove_child(buffalo_derby)
+	buffalo_derby.queue_free()
+	buffalo_derby = null
+	$BuildVersion.show()
+	render(true)
+
 func enter_fight(practice: bool, circuit: bool = false) -> void:
 	if is_instance_valid(fight): return
 	training = practice
@@ -3632,6 +3662,12 @@ func _notification(what: int) -> void:
 			if is_instance_valid(title_screen) and title_screen.is_intro(): skip_title_intro()
 			elif new_game_confirmation: cancel_new_game()
 		return
+	if is_instance_valid(buffalo_derby):
+		if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+			buffalo_derby.back()
+		elif what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST:
+			buffalo_derby.save_visit()
+		return
 	if (what == NOTIFICATION_APPLICATION_PAUSED and not was_suspended) or (what == NOTIFICATION_WM_CLOSE_REQUEST and not application_suspended):
 		if campaign_before_tutorial == null: save_state()
 	if what == NOTIFICATION_APPLICATION_RESUMED and was_suspended and campaign_before_tutorial == null and campaign_before_tuning == null:
@@ -3651,6 +3687,7 @@ func _notification(what: int) -> void:
 			close_drawer_layer()
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if is_instance_valid(buffalo_derby): return
 	if not boot_menu and model.street.catching_up(): return
 	if boot_menu:
 		if event.is_action_pressed("ui_cancel") and new_game_confirmation:

@@ -1,0 +1,19 @@
+{
+  "generator": "Built-in ImageGen",
+  "references": [
+    "assets/art/bed-race-beach.png"
+  ],
+  "packing": "tools/prepare_buffalo_art.py",
+  "assets": [
+    {
+      "source": "art/sources/buffalo-track.png",
+      "runtime": "assets/art/buffalo-track.png",
+      "prompt": "Create a wide 3:1 production game background, original painted high-detail pixel art like the supplied Pattaya After Hours beach race plate. Thai water buffalo festival near Chonburi and Pattaya at dusk. View broadside completely horizontal, no vanishing points. Top 42% richly detailed pink-purple twilight with silhouettes of palms, low Thai pavilion roofs, lantern strings, festival spectators behind a continuous bamboo rail, glowing cyan and amber accents. Bottom 58% ONLY empty flat horizontal deep plum warm red-brown dirt race track, subtle textured dirt, with no diagonal lines, no objects, no people, absolutely no animals. Game will overlay six parallel horizontal lanes and moving sprites in bottom 58%. Colors metal blue, magenta and amber. No letters, banners with writing, UI, border, or logos. Landscape, fill entire frame. Background for a polished retro arcade minigame."
+    },
+    {
+      "source": "art/sources/buffalo-runners.png",
+      "runtime": "assets/art/buffalo-runners.png",
+      "prompt": "Production 2D high-detail pixel art game sprite atlas on genuinely transparent background. Exact 3 columns by 2 rows of six distinct poses of the SAME slate-black Thai swamp water buffalo with wide swept crescent horns and the SAME adult Thai rider in light cream shirt and dark shorts leaning forward bareback. Always full profile facing RIGHT, small ivory highlights, magenta amber rim lights, strong navy shadows, crisp hand-placed pixel clusters like 32-bit pixel arcade game. Every cell entirely isolated, generous transparent margins. Align body height/scale for all cells, full animal always visible and centered independently in each cell. Top row left: standing at gate, center: gallop front legs extended, right: gallop legs gathered. Bottom row left: gallop hind legs extended, center: gallop landing, right: safely splashing to a stop with head high. No other objects or props, no text, no shadows outside silhouettes, no visible grid. This is six poses of one character for a Thai festival arcade game, not a collage."
+    }
+  ]
+}

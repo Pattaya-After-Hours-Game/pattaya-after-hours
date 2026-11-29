@@ -644,3 +644,12 @@ off-screen treatment remain.
 Toybox fights now give Mali a launching uppercut, low sweep and travelling flying
 kick alongside punches, roundhouses and Burst. These remain optional arcade
 contests with the existing cast and circuit rewards.
+
+
+## Festival trackside
+
+Toybox runs the Buffalo Derby under lanterns at a fictional Chonburi fairground.
+Anong keeps one set of books for the bar and your trackside wagers. Bo tries to
+keep the dirt down and spends the evening explaining why the sprinkler has its
+own betting odds. The track is open for an optional visit beside the arcade
+fights. The festival chapter and your venues can continue without it.

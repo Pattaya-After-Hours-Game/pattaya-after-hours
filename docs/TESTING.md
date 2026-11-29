@@ -1832,3 +1832,21 @@ old venues and all 52 old staff. No personal campaign or source attachment was
 modified. The emulator logged no script/runtime errors; one cached-shader
 recompile warning occurred at startup. Physical-device touch/performance and
 full multi-season pacing remain unverified; exports alone are not device tests.
+
+## Buffalo Derby
+
+`tests/buffalo_check.gd` uses isolated saves. It exercises six-runner fields,
+local ticket sharing, Win/Place/Show and combination returns, automatic stake
+allocation, form simulation, real payouts and void refunds. It forces save
+failures at both booking and settlement, compares a deterministic mid-race
+reload, and checks that repeated settlement leaves the balance alone. The live
+Events entry test checks the shared cash and verifies that the street pauses
+under the track. Derby transactions stay outside the net trading sample.
+
+The complete Godot 4.7.2 `tools/test.sh` suite passed, including all pacing runs.
+The art preview captured 11 states each at 960×540 and 1280×720. Review covered
+the arcade entry, lobby, ticket card, racing form, auto controls, live race,
+pause, results, records and the shared cash history after payout. Linux,
+Windows and macOS release exports succeeded, and the Android debug APK passed
+signature verification. An isolated playthrough from the exported Linux pack
+booked and completed a ticket through the normal Events entry. Windows, macOS and Android device play remain unverified.

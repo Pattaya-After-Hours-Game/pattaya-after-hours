@@ -383,6 +383,11 @@ mining investments are not progression gates.
 
 ![Toybox with the finished fighter artwork](docs/toybox.png)
 
+**Buffalo Derby** is beside the Toybox fights. Back one of six water buffaloes
+with shared bar cash. Classic offers Win, Place and Show, while Form adds racing
+ratings, recent results and combination bets. Play alone or with up to six local
+ticket holders, or run a series automatically. [See the racing rules and controls](docs/PLAYER_GUIDE.md#buffalo-derby).
+
 ## Controls and saving
 
 | Where | Controls |

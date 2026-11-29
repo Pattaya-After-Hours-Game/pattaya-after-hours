@@ -1097,3 +1097,20 @@ Existing customers are never repainted. The optional saved `appearance` persists
 until the real visit ends, even after event expiry. Validation accepts the three
 explicit IDs; there is no migration reward, extra offline visitor or ambient
 sailor crowd. Animations only present the model's actual visit and drink state.
+
+
+## Buffalo Derby
+
+The Derby is an optional Toybox arcade minigame. Whole-baht stakes, payouts and
+void refunds use the single shared campaign balance and appear in Money & costs.
+Ticket holders do not have separate accounts. These entries are outside trading
+samples, customer/manager margins, tips, venue reports and healthy-service totals.
+The game does not lend money or protect a share of the balance from a wager.
+There is no minimum spend for visiting the track. The street clock pauses there,
+and AFK, offline claims and practice shifts never place a wager or finish a race.
+
+The campaign saves stake debits and paid race state together, then saves any
+return and settled state together. A paused race can resume after the street has
+traded. Failed saves cannot post a partial debit or payout. Season previews ask
+the player to finish a paid race before the cash reset. Derby records carry over
+to the next season without changing the new season's opening cash.

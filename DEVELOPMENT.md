@@ -757,3 +757,19 @@ after she leaves, never an earning source. Archived skills/counters are integers
 service deadlines retain fractions. Saves receive no free staff, tips or money.
 Tests use `tests/recruit_fixture.gd` to select a deterministic random draw through
 the real paid hiring action; production UI cannot directly hire named floor staff.
+
+
+## Buffalo Derby
+
+The race model, public odds, form and automatic strategies live in
+[`scripts/buffalo`](scripts/buffalo). The model adapts the MIT-licensed local
+Race the Nags Godot implementation. See the bundled
+[Race the Nags notice](assets/Race-the-Nags-LICENSE.txt).
+
+The optional schema-17 `buffalo_derby` field carries the current visit, two modes'
+records and presentation choice. The session saves stakes and settlement through
+the normal campaign checkpoint and cashbook. Money-changing saves roll back on
+error, including the snapshot and cashbook. The race's independent RNG state
+and fractional elapsed time survive reload. Model history generation uses a
+third, isolated simulation. Use `PATTAYA_PREVIEW_SCRIPT=tests/preview_buffalo.gd
+tools/preview-art.sh` for the full-screen UI and finance preview.

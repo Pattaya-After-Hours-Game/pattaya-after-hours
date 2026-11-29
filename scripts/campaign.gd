@@ -6,6 +6,7 @@ const C = preload("res://scripts/content.gd")
 const SAVE = "user://campaign.json"
 const BACKUP = "user://campaign.backup"
 const Street = preload("res://scripts/street.gd")
+const BuffaloSession = preload("res://scripts/buffalo/session.gd")
 const Prestige = preload("res://scripts/prestige.gd")
 const PRESTIGE_BACKUP = "user://pre-prestige.json"
 const TOUR_MANAGER_COSTS = [2000,4000,8000]
@@ -747,6 +748,7 @@ func start_next_season(theme: String, expected_season: int) -> String:
 	next.s.street.bars[0].prestige_level = int(next_career.season)-1
 	next.s.street.bars[0].name = Prestige.room_name(int(next_career.season))
 	next.s.street.afk = s.street.afk
+	if s.has("buffalo_derby"): next.s.buffalo_derby = s.buffalo_derby.duplicate(true)
 	while next.s.staff.size()<s.staff.size(): next._add_staff(next.s.staff.size())
 	for i in s.staff.size():
 		for key in ["skill","guide","tour_training","tour_route"]:
@@ -777,7 +779,7 @@ func save_game(replace_campaign: bool = false) -> int:
 	var temporary := SAVE + ".tmp"
 	var file := FileAccess.open(temporary, FileAccess.WRITE)
 	if file == null: return FileAccess.get_open_error()
-	file.store_string(JSON.stringify(s))
+	file.store_string(JSON.stringify(s, "", true, s.has("buffalo_derby")))
 	file.flush()
 	var error := file.get_error()
 	file.close()
@@ -819,6 +821,7 @@ func _read(path: String) -> Variant:
 	if parsed is Dictionary and int(parsed.get("version",0)) in [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] and parsed.has("staff") and parsed.has("phase"):
 		for key in ["cash","level","venue","day","weekly","night","log","rng"]:
 			if not parsed.has(key): return null
+		if parsed.has("buffalo_derby") and not BuffaloSession.valid(parsed.buffalo_derby): return null
 		if parsed.version >= 2:
 			if not parsed.get("street") is Dictionary: return null
 			var data: Dictionary = parsed.street
@@ -1177,5 +1180,6 @@ func _restore_numbers(value: Variant, field: String = "") -> Variant:
 		TYPE_ARRAY:
 			for i in value.size(): value[i] = _restore_numbers(value[i])
 		TYPE_DICTIONARY:
-			for key in value: value[key] = _restore_numbers(value[key],str(key))
+			for key in value:
+				if key != "buffalo_derby": value[key] = _restore_numbers(value[key],str(key))
 	return value

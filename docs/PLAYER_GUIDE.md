@@ -711,6 +711,44 @@ that round. You get one use per spar or circuit.
 
 </details>
 
+## Buffalo Derby
+
+Open **Buffalo Derby** beside Toybox sparring. Name one to six local ticket
+holders, pick **Classic** or **Form**, and open the race card. Every race has
+six buffaloes and fixed quotes from 2:1 to 20:1.
+
+Choose a buffalo, the kind of ticket and a stake from ฿2 to ฿1,000. Set a stake
+to 0 to sit out. All tickets draw from the bar's shared cash when the gates open,
+so the combined stake must fit the available balance. The return includes your
+stake on a winning ticket and goes straight into shared cash.
+
+| Ticket | Required finish | Total return |
+| --- | --- | --- |
+| Win | First | Stake × odds |
+| Place | First or second | Stake plus 20–25% of stake × (odds − 1) |
+| Show | First, second or third | Stake plus 10–15% of stake × (odds − 1) |
+
+Form adds ratings, recent finishes, Quinella, Exacta, Trifecta and Box Trifecta.
+Quinella picks the first two in either order and pays the product of their odds
+times the stake, divided by two. Exacta and Trifecta require the top two or
+three in exact order and pay the full product times the stake. Box Trifecta
+takes the top three in any order and divides that return by six. Returns round
+to the nearest baht. Four withdrawals void a race and refund the paid stakes.
+
+**Auto racing** lets you set a strategy, ticket type, race count and stake. A
+zero auto stake uses about 10% of each ticket holder's share of the available
+cash, subject to the usual ticket limits. **Stop auto** finishes the booked
+race and stops future stakes. The street pauses while the track is open. **Save
+& exit** stops auto racing and saves any paid ticket in place. Reopen the Derby
+and choose **Resume race** to watch it finish. AFK and offline play place no bets.
+
+Space starts or advances a race, Esc pauses or closes a panel, F1 opens Help,
+F8 saves and F10 toggles Sound. On touch, use the on-screen controls. **Records**
+has stable totals and separate Classic and Form scoreboards. **Build recent
+form** runs practice races without spending bar cash. See **Money & costs** for
+actual stakes, payouts and refunds. Finish an open paid race before starting a
+new prestige season.
+
 ## Twelve places and Nida outside
 
 Stage-one beer bars offer three seating purchases: ฿400, ฿800 and **Compact layout · ฿1,200**.

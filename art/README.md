@@ -652,3 +652,13 @@ PATTAYA_PREVIEW_SCRIPT=tests/preview_navy_guests.gd tools/preview-art.sh
 Only real new visitor admissions during the active Navy event select this cast.
 Saved guests retain their identity after expiry; ordinary street walkers stay
 unchanged. [In-game preview](../docs/navy-visitors.png).
+
+## Buffalo Derby
+
+The track plate and six-pose buffalo atlas are original Pattaya production
+assets. The built-in ImageGen prompts and source-to-runtime paths are recorded
+in [the art recipe](recipes/buffalo-derby.json). Rebuild with
+`python3 tools/prepare_buffalo_art.py`. The packer removes the generated neutral
+matte and aligns the nose and ground anchors so riders stay in their lanes.
+The track draws gate and finish lines, ticket highlights, race numbers and
+withdrawals from the race state. Presentation changes never reroll odds or races.

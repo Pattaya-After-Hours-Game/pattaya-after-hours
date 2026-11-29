@@ -63,6 +63,7 @@ static func quote(s: Dictionary) -> Dictionary:
 	elif not s.street.get("afk_catchup",{}).is_empty(): reason = "Finish catching up first."
 	elif not s.street.festival: reason = "Complete the After Hours Street Festival first."
 	elif not s.street.event.is_empty(): reason = "Finish the current street event first."
+	elif s.get("buffalo_derby",{}).get("visit",{}).get("phase")=="RACING": reason = "Finish the paid Buffalo Derby race first."
 	elif crew.roster.size()>MAX_ROSTER: reason = "The career roster is full."
 	var next := int(s.career.season)+1
 	return {"enabled":reason.is_empty(),"reason":reason,"season":int(s.career.season),"next":next,"stars":reward(s),"cash":starting_cash(s.career),"room":room_name(next),"staff":crew.roster.size()}
