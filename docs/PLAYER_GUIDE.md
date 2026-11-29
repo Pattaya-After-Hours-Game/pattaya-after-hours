@@ -75,9 +75,14 @@ that you closed or that ran out of cash. Set up sustainable staff and delivery
 automation before leaving it running.
 
 Turn AFK off any time during normal street play. The setting is saved, defaults
-off for existing and new campaigns, and never runs on the startup menu, during
-the isolated tutorial, or in offline estimates. Deliberately entering a guided
-shift or a minigame still requires your input.
+off for existing and new campaigns. When you return from a minimised or closed
+game with AFK on, a progress screen catches up to eight hours of the full street:
+days, real trading, nightly tips and cleanup, contracts and automatic incidents.
+It uses your existing automation and can spend your shared balance on normal
+costs and renewals. You receive no additional manager estimate for that time.
+Progress saves along the way and resumes after an interruption. The startup
+menu waits for Resume; practice, guided decisions and minigames still require
+your input.
 
 ## Money & costs
 
@@ -551,12 +556,13 @@ return to the roster and **Hire floor staff** to see available contracts.
 When a contract expires, the person stops working and stops drawing wages.
 Their roster entry stays available.
 **Rehire** costs ฿1,200 for bartenders (฿4,500 for hosts/dancers) for another ten days and keeps their training. Rehiring is
-manual unless you enable AFK mode, which pays affordable renewals during live play. Existing saves retain their hires and apply
+manual unless you enable AFK mode, which pays affordable renewals during live play and background catch-up. Existing saves retain their hires and apply
 previous venue-wide training to those people; new hires start untrained.
 
 One game day is 24 real minutes before skips. Closed hours, off-duty time and
-skipped nights during play still use the contract. Time away pauses every staff
-contract, including Nida’s, along with the live calendar. At
+skipped nights during play still use the contract. With AFK off, time away pauses every staff
+contract, including Nida’s, along with the live calendar. AFK catch-up ages and
+renews them as in live play. At
 normal hours with overnight skips, ten trading days are about 130 real minutes.
 The manager appointment and supplier agreement remain permanent purchases.
 
@@ -651,6 +657,9 @@ rota. Event closures must finish before recovery can begin.
 
 ## Away from the street
 
+With **AFK on**, returning catches up the full street as described above, including
+the calendar and automatic incidents. **AFK off** retains the following estimate.
+
 Enabled, viable managed venues can earn an estimated net amount for up to eight
 real hours away. Only projected noon–1am windows count, at the game's clock
 speed; late permissions do not extend offline hours. The calculation includes
@@ -723,7 +732,7 @@ orders or offline sales. Previously paid commission remains historical; unpaid
 commitments and fractional carry are cancelled without a cash refund. At expiry,
 rehire the same person for ฿1,200. Find **Rehire Nida** directly under Frontage
 promoter. The control shows exactly how much of her contract fee is missing. If her contract is active but
-she is off duty, use her rota instead. Closed/skipped/offline time counts toward her term.
+she is off duty, use her rota instead. Closed/skipped play and AFK catch-up count toward her term; AFK-off absence pauses it.
 
 At venue stage two, train Nida or a dancer for ฿800; stage three unlocks a second
 ฿1,600 tier. These improve audience appeal, never bartender speed. Skills stay

@@ -1,5 +1,22 @@
 # Current implementation and release handoff
 
+## Background AFK continuation — 29 November 2026
+
+User requested the full AFK game while a phone is minimised, superseding the
+previous AFK-offline exclusion. Returning with AFK enabled now catches up at most
+eight hours through ordinary model steps, including days, trading, contracts,
+incidents, tips and nightly cleanup. It does not also pay the manager estimate.
+AFK-off retains its old conservative projection and paused calendar/contracts.
+Menus wait for Resume and explicit minigames/decisions remain paused.
+
+Optional schema-17 pending work and actual catch-up reports preserve interrupted
+progress. The UI yields between batches, shows progress and checkpoints; repeated
+Android pause/resume notifications cannot drop or duplicate elapsed time. No
+retroactive change to already-claimed time, balance, purchases or saved deadlines.
+See [verification](TESTING.md#afk-background-continuation--29-november-2026).
+Main's release workflow must pass and publish before this is in public downloads.
+
+
 ## Debug report files — 29 November 2026
 
 On top of published `v1.0.92`, version taps now open a Save dialog for a complete,

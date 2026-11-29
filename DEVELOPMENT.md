@@ -222,7 +222,7 @@ activity, daylight, all nine venue openings and animated traffic.
 Keep mouse, keyboard, touch, scrolling, and Android back behavior in mind
 when changing interface code.
 
-## AFK live-play mode
+## AFK live play and background catch-up
 
 `scripts/street.gd` owns optional schema-17 `street.afk`, pure `afk_status`,
 normal-action purchases in `afk_tick`, rat recovery and the assisted monster
@@ -231,7 +231,19 @@ expiry so AFK rehire restores the rota. `campaign._read` validates both optional
 fields; loading grants nothing. No save-version bump is needed for these
 additive fields. `main.gd` presents the toggle, explanation and tutorial copy,
 and suppresses notices without creating transactions. Startup/update workers
-still return before all live work; offline estimates do not call AFK.
+still return before all live work. `street.claim_offline` routes normal AFK plan
+state through `advance(1)` rather than `economy.offline`. The eight-hour cap
+applies to the whole pending catch-up. `main` requests deferred work, handles
+it in eight-millisecond frame budgets and saves every two seconds plus ordinary
+checkpoints. Android pause suppresses foreground processing; duplicate resume
+notifications cannot claim elapsed foreground time.
+
+Optional schema-17 `street.afk_catchup` stores total/remaining seconds and starting
+cash/day; `street.afk_report` records actual elapsed seconds, start/end day and
+net balance change. Validation rejects malformed fields. A consumed second is
+recorded before its tick can emit a checkpoint. Menu loading is read-only; Resume
+or Android return starts work. Explicit minigames/decisions and practice exclude
+AFK catch-up. AFK-off retains the existing bounded manager estimate.
 
 `tests/afk_check.gd` covers incident fees, recovery, rat progress, Godzilla and
 festival outcomes, all preparation gates, existing staff renewal, save validation,

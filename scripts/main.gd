@@ -68,6 +68,9 @@ var stat_tip: Control
 var stat_tip_key := ""
 var show_tutorial_hint := false
 var offline_notice := 0
+var application_suspended := false
+var catchup_label: Label
+var catchup_meter: ProgressBar
 var drawer_open := false
 var service_section := ""
 var service_help_panel: Panel
@@ -259,7 +262,7 @@ func debug_report() -> String:
 	},"\t")
 
 func export_debug_report() -> void:
-	if debug_exporter.active: return
+	if debug_exporter.active or (not boot_menu and model.street.catching_up()): return
 	debug_notice_timer.stop()
 	var timestamp := Time.get_datetime_string_from_system(true).replace(":","-")
 	debug_exporter.begin(debug_report(),"pattaya-debug-day-%d-%s.json" % [model.s.day,timestamp])
@@ -301,7 +304,7 @@ func resume_game() -> void:
 	boot_menu = false
 	new_game_confirmation = false
 	message = ""
-	offline_notice = model.street.claim_offline(int(Time.get_unix_time_from_system()))
+	claim_away_time(int(Time.get_unix_time_from_system()))
 	save_state()
 	render()
 	if model.s.phase == "fight": enter_fight(false)
@@ -522,6 +525,22 @@ func render(keep_scroll: bool = false) -> void:
 		duo_reaction.clear()
 		render_boot_menu()
 		return
+	if model.street.catching_up():
+		if is_instance_valid(city):
+			city.hide()
+			city.set_process(false)
+		if is_instance_valid(district): district.hide()
+		pane(root_ui,Rect2(0,0,960,540),DARK)
+		var panel := pane(root_ui,Rect2(130,150,700,230),Color("#302334"))
+		abs_text(panel,Rect2(24,16,652,46),"Anong is catching up your street…",27,GOLD)
+		abs_text(panel,Rect2(24,66,652,54),"Days, trading, staff renewals and incidents continue.\nUp to eight hours away, using your existing automation.",17,WHITE)
+		catchup_label = abs_text(panel,Rect2(24,122,652,42),"",20,TEAL)
+		catchup_meter = ProgressBar.new()
+		catchup_meter.position = Vector2(24,180)
+		catchup_meter.size = Vector2(652,24)
+		panel.add_child(catchup_meter)
+		update_catchup_progress()
+		return
 	var practicing := campaign_before_tutorial != null
 	var rats_active: bool = not practicing and not model.street.rat_targets().is_empty()
 	pane(root_ui,Rect2(0,0,960,540),Color("#170f18"))
@@ -686,7 +705,7 @@ func render(keep_scroll: bool = false) -> void:
 		afk.name = "AfkToggle"
 		afk.visible = not drawer_open and model.s.phase=="plan"
 		afk.disabled = model.s.phase!="plan"
-		afk.tooltip_text = "Automatically pay for street incidents and renew existing staff when affordable. Details in Events."
+		afk.tooltip_text = "Automatically handle affordable incidents and staff renewals, including up to eight hours away on return. Details in Events."
 	if not practicing and int(model.s.street.night_prep.remaining)>0:
 		var stay := at_button(root_ui,Rect2(14,330,430,68),"",street_action.bind("stay"),true)
 		stay.name = "NightPrepCancel"
@@ -1186,6 +1205,9 @@ func close_stat_tip() -> void:
 	stat_tip_key = ""
 
 func _input(event: InputEvent) -> void:
+	if not boot_menu and model.street.catching_up():
+		get_viewport().set_input_as_handled()
+		return
 	if boot_menu and is_instance_valid(title_screen) and title_screen.is_intro():
 		var skip: bool = (event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed) or (event is InputEventScreenTouch and event.pressed) or (event is InputEventKey and event.pressed and not event.echo)
 		if skip:
@@ -1475,7 +1497,7 @@ func events_panel() -> void:
 	row_button("Turn AFK off" if model.street.afk_enabled() else "Turn AFK on",street_action.bind("afk"),model.street.afk_enabled())
 	live_body(model.street.afk_status,TEAL,13)
 	event_detail(body("About AFK mode",GOLD,13),"AFK mode",func() -> String:
-		return "While the live street runs, AFK pays the listed incident response and renews existing staff when affordable, retaining their rota and training. News and supplier specials do not interrupt.\n\nBo's ฿120 patrol also catches the last rats. If the patrol is unaffordable, AFK closes for the day and leaves the cleanup to Bo. Godzilla costs ฿450 (festival ฿1,200); paid preparation settles at the event's normal end without tapping prizes or repair closure. Unpaid Godzilla keeps its setback.\n\nYour purchased staff, service and deliveries still run the bar. AFK buys no upgrades, venues, promotions or supplier specials and does not play optional minigames. It does nothing on the startup menu or offline. Turn it off any time on the live street.")
+		return "While the live street runs, AFK pays the listed incident response and renews existing staff when affordable, retaining their rota and training. News and supplier specials do not interrupt.\n\nBo's ฿120 patrol also catches the last rats. If the patrol is unaffordable, AFK closes for the day and leaves the cleanup to Bo. Godzilla costs ฿450 (festival ฿1,200); paid preparation settles at the event's normal end without tapping prizes or repair closure. Unpaid Godzilla keeps its setback.\n\nYour purchased staff, service and deliveries still run the bar. AFK buys no upgrades, venues, promotions or supplier specials and does not play optional minigames. When you return with AFK on, up to eight hours away run through the same days, trading, renewals and incidents. This replaces the separate manager estimate and can spend your existing money. The startup menu waits for Resume; explicit minigames and decisions remain paused. Turn it off any time on the live street.")
 	street_event_panel()
 	celebration_panel(true)
 	var bar: Dictionary = model.street.selected()
@@ -3244,12 +3266,52 @@ func street_ui_state() -> Array:
 		for person in venue.team: state.append([model.street.economy.contracted(person),person.on,person.role])
 	return state
 
+func claim_away_time(now: int) -> void:
+	var allow_afk := event_game<0 and not is_instance_valid(fight) and campaign_before_tutorial==null and campaign_before_tuning==null
+	offline_notice = model.street.claim_offline(now,true,allow_afk)
+	if model.street.catching_up():
+		news_issue = {}
+		supplier_special_open = false
+		offline_notice = 0
+		render()
+
+func update_catchup_progress() -> void:
+	var pending: Dictionary = model.s.street.afk_catchup
+	if pending.is_empty(): return
+	if is_instance_valid(catchup_label):
+		catchup_label.text = "Day %d · %s · %s" % [model.s.day,model.street.clock_text(),cash(model.s.cash)]
+	if is_instance_valid(catchup_meter):
+		catchup_meter.value = 100.0*(int(pending.seconds)-int(pending.remaining))/maxi(1,int(pending.seconds))
+
+func process_catchup(delta: float) -> void:
+	# Keep Android responsive even for eight hours and a fully built street.
+	var deadline := Time.get_ticks_usec()+8000
+	while model.street.catching_up() and Time.get_ticks_usec()<deadline:
+		model.street.catchup_step(1)
+	update_catchup_progress()
+	save_seconds += delta
+	if not model.street.catching_up():
+		message = "AFK caught up · day %d → %d · money change %s" % [model.s.street.afk_report.start_day,model.s.day,cash(model.s.street.afk_report.net)]
+		save_state()
+		save_seconds = 0.0
+		render()
+		if is_instance_valid(district):
+			root_ui.hide()
+			district.show()
+	elif save_seconds>=2.0:
+		save_state()
+		save_seconds = 0.0
+
 func _process(delta: float) -> void:
 	if updater_worker: return
+	if application_suspended: return
 	if is_instance_valid(debug_exporter) and debug_exporter.active: return
 	if boot_menu:
 		title_clock += maxf(0,delta)
 		if is_instance_valid(title_screen): title_screen.update_time(title_clock)
+		return
+	if model.street.catching_up():
+		process_catchup(delta)
 		return
 	scene_clock += delta
 	service_animation = maxf(0,service_animation-delta)
@@ -3427,19 +3489,23 @@ func _notification(what: int) -> void:
 	if what==NOTIFICATION_APPLICATION_RESUMED and (debug_picker_resume or (is_instance_valid(debug_exporter) and debug_exporter.active)):
 		debug_picker_resume = false
 		return
+	var was_suspended := application_suspended
+	if what==NOTIFICATION_APPLICATION_PAUSED: application_suspended = true
+	if what==NOTIFICATION_APPLICATION_RESUMED: application_suspended = false
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST and is_instance_valid(debug_exporter) and debug_exporter.active: return
 	if boot_menu:
 		if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 			if is_instance_valid(title_screen) and title_screen.is_intro(): skip_title_intro()
 			elif new_game_confirmation: cancel_new_game()
 		return
-	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST:
+	if (what == NOTIFICATION_APPLICATION_PAUSED and not was_suspended) or (what == NOTIFICATION_WM_CLOSE_REQUEST and not application_suspended):
 		if campaign_before_tutorial == null: save_state()
-	if what == NOTIFICATION_APPLICATION_RESUMED and campaign_before_tutorial == null and campaign_before_tuning == null:
-		offline_notice = model.street.claim_offline(int(Time.get_unix_time_from_system()))
+	if what == NOTIFICATION_APPLICATION_RESUMED and was_suspended and campaign_before_tutorial == null and campaign_before_tuning == null:
+		claim_away_time(int(Time.get_unix_time_from_system()))
 		save_state()
 		refresh_street = true
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if model.street.catching_up(): return
 		if event_game>=0: end_event_game(false)
 		elif not news_issue.is_empty(): close_news(false)
 		elif supplier_special_open: close_supplier_special()
@@ -3451,6 +3517,7 @@ func _notification(what: int) -> void:
 			close_drawer_layer()
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if not boot_menu and model.street.catching_up(): return
 	if boot_menu:
 		if event.is_action_pressed("ui_cancel") and new_game_confirmation:
 			get_viewport().set_input_as_handled()

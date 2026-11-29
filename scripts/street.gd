@@ -12,6 +12,7 @@ var finance: RefCounted
 signal tour_manager_requested
 signal checkpoint_requested
 var raid_checkpoint := false
+var catchup_checkpoint := false
 var night_prep_visible := true
 var tour_update := ""
 var tour_update_until := 0
@@ -49,6 +50,7 @@ func _init(state: Dictionary, fresh: bool = false) -> void:
 	if not s.street.has("night_prep"): s.street.night_prep = {"night":-1,"remaining":0,"cancelled":false}
 	if not s.street.has("expired_tours"): s.street.expired_tours = {}
 	if not s.street.has("afk"): s.street.afk = false
+	if not s.street.has("afk_catchup"): s.street.afk_catchup = {}
 	s.street.merge({"tour_manager":0,"tour_manager_on":false})
 	var event: Dictionary = s.street.event
 	if event.get("id",-1)==C.RAT_PLAGUE and event.phase=="active":
@@ -721,7 +723,7 @@ func night_prep_tick() -> void:
 	if prep.remaining==0:
 		action("skip")
 		record("Clean-up finished. It's noon: a new opening, with the same stock and team.")
-		checkpoint_requested.emit()
+		request_checkpoint()
 
 func night_prep_text() -> String:
 	var tips := 0
@@ -795,7 +797,7 @@ func tick_heat() -> void:
 			s.heat = maxi(0,int(s.heat)-1)
 			s.street.cool_seconds = 0
 
-# Foreground only: the clock shares the live economy's decision/pause rules.
+# Live and AFK catch-up share the economy's decision/pause rules.
 # Accumulate fractional foreground time without changing the fixed economy step.
 func advance(delta: float) -> void:
 	var remaining := clampf(delta,0.0,60.0)
@@ -874,9 +876,54 @@ func tick(seconds: int) -> void:
 		check_chapters()
 		if raid_checkpoint:
 			raid_checkpoint = false
-			checkpoint_requested.emit()
+			request_checkpoint()
 
-func claim_offline(now: int) -> int:
+func request_checkpoint() -> void:
+	if catching_up(): catchup_checkpoint = true
+	else: checkpoint_requested.emit()
+
+func catching_up() -> bool:
+	return not s.street.afk_catchup.is_empty()
+
+func catchup_step(seconds: int = 60) -> void:
+	if not catching_up(): return
+	var pending: Dictionary = s.street.afk_catchup
+	var previous_visibility := night_prep_visible
+	night_prep_visible = true
+	for _second in mini(clampi(seconds,0,60),int(pending.remaining)):
+		if not afk_enabled() or s.phase!="plan": break
+		# Checkpoints emitted by a tick include its consumed second, so a saved
+		# partial catch-up can resume without replaying sales or renewals.
+		pending.remaining -= 1
+		advance(1.0)
+		if not s.street.supplier_deal.is_empty(): s.street.supplier_deal.seen = true
+		if catchup_checkpoint:
+			catchup_checkpoint = false
+			checkpoint_requested.emit()
+	night_prep_visible = previous_visibility
+	if pending.remaining==0 or not afk_enabled() or s.phase!="plan":
+		var report := {"seconds":int(pending.seconds)-int(pending.remaining),"start_day":int(pending.day),"end_day":int(s.day),"net":int(s.cash)-int(pending.cash)}
+		s.street.afk_report = report
+		s.street.afk_catchup = {}
+		record("Welcome back · AFK ran %dm %ds, day %d → %d. Shared money changed by ฿%d after trading, costs and renewals." % [report.seconds/60,report.seconds%60,report.start_day,report.end_day,report.net])
+
+func claim_offline(now: int, deferred: bool = false, allow_afk: bool = true) -> int:
+	if afk_enabled() and s.phase=="plan" and allow_afk:
+		var gap := maxi(0,now-int(s.street.last_seen))
+		s.street.last_seen = maxi(now,int(s.street.last_seen))
+		if gap>0:
+			if not catching_up():
+				s.street.afk_catchup = {"seconds":0,"remaining":0,"cash":int(s.cash),"day":int(s.day)}
+			var pending: Dictionary = s.street.afk_catchup
+			var added := mini(gap,OFFLINE_CAP-int(pending.seconds))
+			pending.seconds += added
+			pending.remaining += added
+			# The same absence must never also pay the manager projection.
+			s.street.offline = 0
+			s.street.offline_report = {}
+		if not deferred:
+			while catching_up(): catchup_step()
+		return 0
 	var earnings: int = economy.offline(now,OFFLINE_CAP)
 	if earnings>0: record("Welcome back · managed venues earned an estimated ฿%d net, limited by demand and operating costs." % earnings)
 	return earnings

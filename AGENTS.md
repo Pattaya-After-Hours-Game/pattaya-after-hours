@@ -318,3 +318,18 @@ rediscovery. AFK never replaces deliberately ended contracts. Earned tips remain
 payable once. Optional schema-17 paid-contract/archive/Gabby-tip-ceiling fields
 must validate; they grant no migration rewards. Upgrade impact is a pure forecast
 comparison, never an action or payout. Keep all existing pacing acceptance bounds.
+
+
+## Background AFK catch-up — 29 November 2026
+
+User-approved full AFK continuation supersedes earlier offline exclusions when
+AFK is enabled in normal plan play. On return, simulate up to eight hours using
+the ordinary live ticks: calendar, actual orders/stock/costs, tips, contracts,
+automatic incident handling, parties and nightly cleanup all advance together.
+Do not also pay the offline manager estimate for that time. Existing shared cash
+can fund ordinary running costs and renewals. No new upgrades, venues or hires.
+AFK-off retains conservative manager estimates, paused calendar/contracts and
+unseen events. Startup menus wait for Resume; practice and explicit interactive
+decisions remain paused. Catch-up is incremental and checkpointed; saved pending
+seconds must never replay after reload or repeated mobile resume notifications.
+Validate optional schema-17 afk_catchup/afk_report fields without migration gifts.

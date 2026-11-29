@@ -276,8 +276,9 @@ These parties use the same bounded traffic and real orders, alongside the wider
 street's unpredictable events. New random incidents wait until after the party;
 already-announced incidents keep their promises.
 
-The calendar belongs to the campaign. Putting the game away does not use up the
-party, require a real-world appointment or break a streak. Existing campaigns
+The calendar belongs to the campaign. With AFK off, putting the game away does not use up the
+party, require a real-world appointment or break a streak. With AFK on, Anong
+runs the scheduled gatherings during catch-up using real customers and sales. Existing campaigns
 past the first birthday get the next scheduled gathering without a cash handout.
 
 ## What the improvements mean in the story
@@ -356,7 +357,8 @@ an empty fridge stays empty. Bo's delivery still costs money.
 
 > **Anong:** “You can skip to opening. The floor can't.”
 
-Staff agree to ten-day contracts that pause while the player is away. Closed
+Staff agree to ten-day contracts that pause while the player is away with AFK off.
+AFK catch-up ages and renews them under the ordinary rules. Closed
 hours and skipped nights during play still count. Paying for training develops a person, so those
 skills stay with them if they leave and later return. New bartenders need the
 owner's help with a rush; learning the job gradually buys breathing room.
@@ -560,10 +562,12 @@ training and rota. Bo's paid patrol now finds the last rats; without patrol
 money the street closes for his normal next-day cleanup. Paid giant ice buckets
 let Godzilla's visit finish peacefully, without the owner's tapping-game prize.
 
-This is an optional live-play convenience, not a new source of free trade or a
-personal quest. The established staff and delivery purchases still do the work.
+This optional convenience also catches up to eight hours when the owner returns
+to a minimised or closed game. The calendar, trading and incidents advance together.
+It creates no free trade or personal quest. The established staff and delivery purchases still do the work.
 Anong does not buy the next venue, start promotions or choose upgrades for the
-owner. The startup menu and time away remain separate from the running street.
+owner. The startup menu waits for Resume. With AFK off, time away still uses the
+separate manager estimate and pauses the calendar.
 
 ## Writing the next update
 

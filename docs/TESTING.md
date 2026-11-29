@@ -1,5 +1,38 @@
 # Testing and release checks
 
+## AFK background continuation — 29 November 2026
+
+`afk_offline_check.gd` compares 2,000 simulated away seconds against identical
+foreground play, including midnight, a weekly celebration, rats, contract
+renewal, fractional timers, FIFO stock, tips and ledgers. It also covers partial
+save/reload, automatic nightly checkpoints, completed-claim reload, repeat and
+backwards-clock claims, the complete eight-hour cap, interrupted capped claims,
+malformed pending state, old saves, explicit decisions and practice. UI checks
+exercise Resume, incremental progress, Android pause/resume, duplicate lifecycle
+notifications and blocked debug export during catch-up. Fixtures use isolated
+save directories; the new checks run in `tools/test.sh`.
+
+A copy of the uploaded eight-venue day-13 report validated and completed an
+8,831-second AFK simulation: day 13 → 24, cash ฿7,458,764 → ฿14,491,842.
+Repeating the claim changed nothing and the result saved/reloaded successfully.
+The synchronous headless run took about 32.4 seconds on this development machine;
+mobile catch-up yields between batches and has no claimed device-time target.
+The original attachment and personal campaign were not changed.
+
+`PATTAYA_PREVIEW_SCRIPT=tests/preview_afk_catchup.gd tools/preview-art.sh`
+captures start, halfway and resumed street. The 960×540 desktop and 844×390
+landscape previews passed and were visually inspected. The focused model/UI
+regressions passed. A debug APK on the Android 16/API-36 emulator was loaded
+with a copy of the eight-venue report near midnight. Home suspended it on day 13
+at 23:15; returning after 52 seconds caught up to day 14 at 00:07, with an actual
+฿46,048 balance increase, no remaining work and a persisted AFK report. The
+ordinary live UI resumed. Physical Android hardware remains unverified.
+
+The full isolated Godot 4.7.2 `tools/test.sh` passed with zero failures, including
+all pacing, party, opening-week and lease routes. Final focused catch-up checks,
+local documentation links and `git diff --check` also passed. The release workflow
+repeats verification and builds signed packages before publication.
+
 ## Downloadable debugging report — 29 November 2026
 
 The version button now exports a dated `.json` file rather than copying text.

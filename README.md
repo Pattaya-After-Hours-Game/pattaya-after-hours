@@ -171,8 +171,8 @@ one drink every **25 seconds**; individual training improves this to 20 and then
 15 seconds, with training priced at ฿400 then ฿800. Stage two adds 12-second
 and 10-second training for ฿1,200 and ฿1,600 per bartender. Help serve during a rush. Contracts expire, but each person's training
 stays with them when rehired. Service shows the remaining term and rehire controls.
-Closed hours and skipped nights during play count toward contracts. Time away
-from the game pauses contracts for all staff, including Nida.
+Closed hours and skipped nights during play count toward contracts. With AFK off, time away
+pauses contracts for all staff, including Nida. AFK catch-up ages and renews them as in live play.
 
 Under **Service → Team → Frontage promoter**, hire **Nida for ฿1,200 per ten game days, with no commission**. She replaces Welcome taps, uses a separate roster slot
 and never serves drinks. Her preview shows estimated demand and net
@@ -301,7 +301,12 @@ normal event end: ฿450, or ฿1,200 for the festival, with no minigame prize.
 Unpaid Godzilla keeps its normal repair closure. AFK does not buy upgrades,
 leases, promotions or supplier specials. Your purchased service and delivery
 automation must still run a viable bar. **Events → About AFK mode** explains it.
-The setting is saved, defaults off, and does nothing on the startup menu or offline.
+With AFK on, returning from a minimised or closed game catches up to eight hours
+through the same live rules: days advance, customers trade, tips settle, staff
+contracts age and renew, and incidents resolve. The progress screen checkpoints
+unfinished work. This replaces the separate manager estimate; ordinary costs
+and renewals can spend existing cash. The setting defaults off, and the startup
+menu waits for Resume. Explicit decisions and minigames remain paused.
 
 ## Opening time, prep and late nights
 

@@ -21,7 +21,7 @@ balance records below describe previous releases, not current purchase rules.
 
 The live street is authoritative. `scripts/economy.gd` owns visitors, orders,
 stock settlement, payroll, pool games, promotions and forecasts. `street.gd`
-advances this model once per foreground second and settles reports every 120
+advances this model once per foreground or AFK catch-up second and settles reports every 120
 seconds of street trading, plus one partial report at overnight closure. UI and artwork consume this state; they never award sales themselves.
 Balance and purchase definitions live in `scripts/street_content.gd`.
 
@@ -44,10 +44,30 @@ The [seating/six-pack/promoter design](design/PROMOTER_CAPACITY_PLAN.md) is
 implemented. Its initial forecast examples are analytical estimates; measured
 campaign outcomes appear below.
 
+## Background AFK continuation — 29 November 2026
+
+AFK enabled in normal plan play now catches up the complete street on return,
+using the same one-second live steps for at most eight hours of wall time.
+Calendar days, real customers/orders, FIFO stock, wages, rent, tips, staff
+contracts, automatic responses, celebrations, tours, chapters and nightly skips
+advance together. Existing money funds normal costs and renewals; closures and
+unaffordable responses keep their ordinary consequences. No additional manager
+estimate is awarded for the same absence. Optional minigames are never played.
+
+The progress screen runs small batches, saves consumed/remaining time, and
+resumes unfinished work after suspension or restart. Menu loading stays paused
+until Resume. Practice and explicit decisions/minigames do not catch up. Older
+saves get no retroactive payout or calendar adjustment for previously claimed
+absence. Only time since their last checkpoint is eligible.
+
+**AFK off** retains the conservative offline projection, paused calendar and
+contracts. All references below to offline estimates/projections describe that
+path; their exclusions do not apply to the user-enabled live AFK catch-up.
+
 ## AFK incident handling — 27 November 2026
 
 The optional saved `street.afk` flag defaults false, including old schema-17
-saves. Only normal live `plan` ticks execute AFK purchases. Each tick tries
+saves. Normal `plan` ticks, foreground or AFK catch-up, execute AFK purchases. Each tick tries
 existing event preparation first, then expired existing staff in venue/roster
 order, using the normal offer, listed price and shared-money action. There are
 no reserves, automatic new hires, upgrades, leases, promotions or speculative
@@ -57,7 +77,7 @@ Renewal retains identity, training and service deadlines. Expiry saves the prior
 duty setting in optional `person.renew_on`; AFK restores that setting after the
 ordinary rehire action. Pre-field expired workers default to returning on duty.
 Unaffordable contracts retry on later live ticks. Closed and skipped time during
-play still ages contracts; offline absence neither ages nor renews them.
+play and AFK catch-up age contracts. AFK-off estimates neither age nor renew them.
 
 Paid Rat Plague retains its normal swarm and sweep, then AFK catches one of the
 last six rats per live second. Without patrol money, AFK invokes the existing
@@ -70,7 +90,8 @@ other events retain their existing gates, durations and consequences.
 
 UI suppresses blocking news and supplier-special offers while AFK is enabled.
 The supplier offer is marked seen, never bought. AFK gives no extra owner service,
-attraction, stock, income or offline earnings. Menus, practice and explicit
+attraction, stock or income. AFK catch-up uses the same live accounting instead
+of paying the manager estimate. Menus, practice and explicit
 interactive decisions remain paused. The normal nightly cleanup/countdown remains.
 
 ## Current finance and pacing — 27 November 2026
@@ -641,9 +662,8 @@ rather than being reconstructed. All UI offers and countdowns are pure reads.
 
 Bartender, host and dancer contracts last 14,400 game minutes (ten days).
 Bartenders cost ฿1,200 per hire or rehire; hosts/dancers remain ฿4,500. Nida uses the separate ฿1,200 promoter contract. Remaining minutes are stored per person, alongside their training and
-service timer. Foreground clock ticks, skipped overnight minutes and the full
-offline gap consume time, including closed/off-duty periods. Only live simulation
-phases advance contracts in the foreground. Backward wall clocks never extend
+service timer. Live clock ticks, skipped overnight minutes and AFK catch-up
+consume time, including closed/off-duty periods. AFK-off absence pauses contracts. Backward wall clocks never extend
 them. Managers remain a separate permanent appointment with operating costs.
 
 Expiry switches the person off and removes any host
@@ -818,7 +838,7 @@ stages and hires;
 older beer bars at stage 2+ receive their depicted pool table. New queues start
 empty. Existing progress is not rolled back to enforce the new pacing curve.
 
-Offline trading is an explicitly **estimated** projection, capped at eight hours.
+With AFK off, offline trading is an explicitly **estimated** projection, capped at eight hours.
 Only enabled managed venues outside temporary event closure/recovery qualify.
 Project from a saved private minute cursor, counting only noon–1am windows at
 one game minute per real second. Advance that cursor across the full wall-clock
@@ -830,7 +850,8 @@ Staff contracts pause throughout absence, including time beyond the eight-hour
 earning cap. Use saved contract eligibility, duty and training for service,
 attraction and payroll throughout the projection. Already expired staff stay
 expired; do not reset terms, restore lost time or emit new expiry notices.
-Offline claims never renew contracts; AFK renewals resume only on live street ticks.
+AFK-off estimates never renew contracts; AFK catch-up uses ordinary street ticks
+and therefore ages and renews existing staff.
 Expected sales are bounded by shared demand, space, service and stock. Estimated
 sales consume owned stock; supplier purchases add complete six- or twelve-drink deliveries at the
 venue’s current supplier price.

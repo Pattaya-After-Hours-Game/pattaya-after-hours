@@ -783,6 +783,20 @@ func _read(path: String) -> Variant:
 						if key in ["training","audience_training","host_training","drinks_served"] and float(former[key])!=floorf(float(former[key])): return null
 			if data.has("hiring_seed") and (not _finite_number(data.hiring_seed,1,2147483646) or float(data.hiring_seed)!=floorf(float(data.hiring_seed))): return null
 			if data.has("afk") and not data.afk is bool: return null
+			if data.has("afk_catchup"):
+				var pending: Variant = data.afk_catchup
+				if not pending is Dictionary: return null
+				if not pending.is_empty():
+					if not data.get("afk",false) or parsed.phase!="plan": return null
+					if not _finite_number(pending.get("seconds"),1,Street.OFFLINE_CAP): return null
+					for entry in [["seconds",1,Street.OFFLINE_CAP],["remaining",0,pending.seconds],["cash",0,1e15],["day",1,parsed.day]]:
+						var value: Variant = pending.get(entry[0])
+						if not _finite_number(value,entry[1],entry[2]) or float(value)!=floorf(float(value)): return null
+			if data.has("afk_report"):
+				if not data.afk_report is Dictionary: return null
+				for entry in [["seconds",0,Street.OFFLINE_CAP],["start_day",1,parsed.day],["end_day",1,parsed.day],["net",-1e15,1e15]]:
+					var value: Variant = data.afk_report.get(entry[0])
+					if not _finite_number(value,entry[1],entry[2]) or float(value)!=floorf(float(value)): return null
 			if data.has("shotgun_ready") and not _finite_number(data.shotgun_ready,0,1.0e15): return null
 			if data.has("tour_manager_on") and not data.tour_manager_on is bool: return null
 			if data.has("tour_manager") and (not _finite_number(data.tour_manager,0,3) or float(data.tour_manager)!=floorf(float(data.tour_manager))): return null

@@ -154,6 +154,9 @@ func run() -> void:
 	var afk_checks = load("res://tests/afk_check.gd").new()
 	afk_checks.run(self)
 	await afk_checks.run_ui(self)
+	var afk_offline_checks = load("res://tests/afk_offline_check.gd").new()
+	afk_offline_checks.run(self)
+	await afk_offline_checks.run_ui(self)
 	await load("res://tests/drink_prices_check.gd").new().run_ui(self)
 	if failures == 0:
 		print("PASS · incident deck, endless year, street economy, chapters, migration, offline earnings, events, UI, arcade, tutorial, Godzilla, decision odds and Windows update checks")
@@ -633,6 +636,7 @@ func test_tuning(app: Control) -> void:
 	app.model.street.checkpoint_requested.emit()
 	app._notification(Node.NOTIFICATION_APPLICATION_PAUSED)
 	check(FileAccess.get_file_as_string(Campaign.SAVE)==saved,"Sandbox actions, pause, and automatic checkpoints leave the campaign save alone")
+	app._notification(Node.NOTIFICATION_APPLICATION_RESUMED)
 	app.change_tab(4)
 	use_button(app,"End playtest")
 	check(app.model==campaign and campaign.street.selected().stock==stock and campaign.s.street.event.is_empty(),"Ending the playtest restores untouched stock and events")
