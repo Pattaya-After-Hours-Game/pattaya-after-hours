@@ -3645,7 +3645,7 @@ func enter_fight(practice: bool, circuit: bool = false, stake: int = 0, bout_day
 	add_child(fight)
 	street_music_position = music.get_playback_position()
 	music.stream = RINGSIDE_MUSIC
-	music.volume_db = -8
+	music.volume_db = -2
 	if not muted and DisplayServer.get_name() != "headless": music.play()
 	move_child($BuildVersion,get_child_count()-1)
 	$BuildVersion.set_process_input(true)

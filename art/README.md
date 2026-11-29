@@ -672,7 +672,8 @@ The original Toybox street plate sits behind the ring. The HUD portraits come
 from the standing poses. [Exact prompts and runtime paths](recipes/muay-thai.json).
 
 During a bout, the soundtrack switches to a looped excerpt of nonzeroenfilade's
-live Muay Thai field recording. [Recording credit and license](../assets/muay-thai-ringside-LICENSE.txt).
+live Muay Thai field recording. The mix reduces low crowd rumble and brings the
+reed melody forward above the fight effects. [Recording credit and license](../assets/muay-thai-ringside-LICENSE.txt).
 
 `PATTAYA_PREVIEW_SCRIPT=tests/preview_fight_impact.gd tools/preview-art.sh`
 captures the controls, contact poses, Betting tab and wager result.

@@ -60,7 +60,7 @@ func run() -> void:
 	fight = app.fight
 	fight.set_physics_process(false)
 	await capture("wager-start")
-	assert(app.music.playing and app.music.stream.loop, "The ringside track plays on a loop during the bout")
+	assert(app.music.playing and app.music.stream.loop and app.music.volume_db == -2.0, "The ringside track loops at the bout level")
 	fight.countdown = 0
 	fight.wins[0] = 1
 	fight.fighters[1].hp = 0
@@ -69,7 +69,7 @@ func run() -> void:
 	await capture("wager-result")
 	app.leave_fight(true)
 	await capture("betting-settled")
-	assert(app.music.playing and app.music.stream == app.STREET_MUSIC, "The street soundtrack resumes after the bout")
+	assert(app.music.playing and app.music.stream == app.STREET_MUSIC and app.music.volume_db == -17.0, "The street soundtrack returns at its regular level")
 	app.music.stop()
 	app.sfx.stop()
 	await create_timer(.2).timeout
