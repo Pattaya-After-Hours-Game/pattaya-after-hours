@@ -71,7 +71,7 @@ func pose(fight: Control, index: int) -> void:
 				f.move = "jab"
 				f.timer = .05
 			6,7,8:
-				f.move = ["jab","kick","super"][index-6]
+				f.move = ["jab","kick","elbow"][index-6]
 				f.timer = Fight.ATTACKS[f.move][0]+.02
 			9: f.stun = .15
 			10: f.hp = 0
@@ -358,7 +358,7 @@ func run() -> void:
 		app.fight.over = true
 		app.fight.result = true
 		app.fight.queue_redraw()
-		await capture(app,"fight-%d-mali-victory" % rival,false)
+		await capture(app,"fight-%d-chai-victory" % rival,false)
 		app.leave_fight(false)
 	app.enter_fight(true)
 	app.fight.set_physics_process(false)
@@ -370,18 +370,13 @@ func run() -> void:
 	app.fight.fighters[0].crouch = true
 	app.fight.queue_redraw()
 	await capture(app,"fight-crouch",false)
-	for move in ["uppercut","roundhouse","ultimate"]:
+	for move in ["uppercut","roundhouse","elbow","knee"]:
 		pose(app.fight,0)
-		var mali: Dictionary = app.fight.fighters[0]
-		mali.x = 128.0
-		app.fight.fighters[1].x = {"uppercut":151.0,"roundhouse":164.0,"ultimate":232.0}[move]
-		if move == "ultimate":
-			for key in Fight.KONAMI:
-				app.fight.register_code(key)
-			app.fight._physics_process(Fight.ATTACKS[move][0]+.02)
-		else:
-			app.fight._attack(mali,move)
-			app.fight._resolve(mali,app.fight.fighters[1],Fight.ATTACKS[move][0]+.02)
+		var chai: Dictionary = app.fight.fighters[0]
+		chai.x = 125.0
+		app.fight.fighters[1].x = {"uppercut":151.0,"roundhouse":164.0,"elbow":145.0,"knee":148.0}[move]
+		app.fight._attack(chai,move)
+		app.fight._resolve(chai,app.fight.fighters[1],Fight.ATTACKS[move][0]+.02)
 		app.fight.queue_redraw()
 		await capture(app,"fight-"+move,false)
 	app.leave_fight(false)
@@ -406,8 +401,7 @@ func run() -> void:
 	app.fight.fighters[1].x = 155
 	for n in 30:
 		if n in [0,10,20]:
-			app.fight.fighters[0].meter = 100
-			app.fight._attack(app.fight.fighters[0],["jab","kick","super"][n/10])
+			app.fight._attack(app.fight.fighters[0],["jab","kick","elbow"][n/10])
 		app.fight._physics_process(.08)
 		app.fight.queue_redraw()
 		await capture(app,"playback-%02d" % n,false)

@@ -622,8 +622,8 @@ controls the voice.
 [In-game reaction](../docs/shotgun.png). Preview with
 `PATTAYA_PREVIEW_SCRIPT=tests/preview_shotgun.gd tools/preview-art.sh`.
 
-Toybox impact reactions reuse the production fighter atlases. Low kicks lower
-and angle the kick pose; flying kicks carry it through actual airborne motion.
+Toybox impact reactions use the fighter atlases. Low kicks lower and angle
+the kick pose. Flying knees carry the knee pose through airborne motion.
 Uppercuts tilt the punch upward, and launched hurt poses rotate until landing.
 Contact sparks use the strike position, with a lower point for sweeps. Inspect
 `tests/preview_fight_impact.gd` through `tools/preview-art.sh` at both sizes.
@@ -662,3 +662,17 @@ in [the art recipe](recipes/buffalo-derby.json). Rebuild with
 matte and aligns the nose and ground anchors so riders stay in their lanes.
 The track draws gate and finish lines, ticket highlights, race numbers and
 withdrawals from the race state. Presentation changes never reroll odds or races.
+
+## Toybox Muay Thai
+
+Built-in ImageGen supplied four male fighters with embroidered shorts, woven pra
+jiad and wrapped hands. Each runtime atlas packs 13 transparent 304 × 256 poses
+with grounded foot pivots. The knee and elbow have individual contact poses.
+The original Toybox street plate sits behind the ring. The HUD portraits come
+from the standing poses. [Exact prompts and runtime paths](recipes/muay-thai.json).
+
+During a bout, the soundtrack switches to a looped excerpt of nonzeroenfilade's
+live Muay Thai field recording. [Recording credit and license](../assets/muay-thai-ringside-LICENSE.txt).
+
+`PATTAYA_PREVIEW_SCRIPT=tests/preview_fight_impact.gd tools/preview-art.sh`
+captures the controls, contact poses, Betting tab and wager result.

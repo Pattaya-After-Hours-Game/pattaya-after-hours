@@ -387,43 +387,12 @@ func run(test: SceneTree) -> void:
 	touch(fight,jab,1,false)
 	fight.reset_round()
 	fight.countdown = 0
-	var kick := fight.global_position+Vector2(841,440)*.8
-	for point in [up,up,down,down,left,right,left,right,kick,jab]:
-		touch(fight,point,0,true)
-		touch(fight,point,0,false)
-	test.check(fight.fighters[0].move == "ultimate","Touch D-pad and Kick/Punch enter the secret code")
-	fight.ultimate_used = false
+	var elbow := fight.global_position+Vector2(912,486)*.8
+	touch(fight,elbow,0,true)
+	fight._physics_process(.016)
+	test.check(fight.fighters[0].move == "elbow","The third touch button throws an elbow")
+	touch(fight,elbow,0,false)
 	fight.mobile_controls = false
-	fight.reset_round()
-	fight.countdown = 0
-	var code := [KEY_UP,KEY_UP,KEY_DOWN,KEY_DOWN,KEY_LEFT,KEY_RIGHT,KEY_LEFT,KEY_RIGHT,KEY_B,KEY_A]
-	fight_key(test,KEY_UP,true)
-	fight_key(test,KEY_UP,true,true)
-	fight_key(test,KEY_UP,false)
-	test.check(fight.code_step == 1,"A held arrow does not count as repeated code presses")
-	fight.elapsed += 2.1
-	for key in code.slice(1):
-		fight_key(test,key,true)
-		fight_key(test,key,false)
-	test.check(not fight.ultimate_used,"An expired code prefix cannot trigger the finisher")
-	for key in code:
-		fight_key(test,key,true)
-		fight_key(test,key,false)
-	test.check(fight.ultimate_used and fight.fighters[0].move == "ultimate","The full keyboard code starts the finisher")
-	fight.ai_timer = 99.0
-	fight.ai_guard = 10.0
-	for i in 36:
-		fight._physics_process(.016)
-	test.check(fight.fighters[1].hp == 0 and fight.wins[0] == 1 and fight.announced == "ULTIMATE TAKEDOWN!","The finisher beats distant guard and awards one normal round")
-	test.check(fight.frame_index(fight.fighters[0]) == 8,"The finisher keeps its contact pose at knock-out")
-	for i in 110:
-		fight._physics_process(.016)
-	test.check(not fight.over and fight.fighters[1].hp == 100,"The next round starts normally after the finisher")
-	fight.countdown = 0
-	for key in code:
-		fight_key(test,key,true)
-		fight_key(test,key,false)
-	test.check(fight.fighters[0].move.is_empty(),"The code cannot trigger again in the same session")
 	fight.reset_round()
 	var player: Dictionary = fight.fighters[0]
 	var rival: Dictionary = fight.fighters[1]

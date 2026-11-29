@@ -675,45 +675,37 @@ restarting a claim can reduce available pack working capital.
 
 **Open managed shift** offers decisions across the same live two-minute shift.
 The decision screens pause the model; continuing does not skip the clock or
-create another stream of money. Exploring the district and Toybox sparring are
+create another stream of money. Exploring the district and free Toybox sparring are
 optional. The street continues after the festival.
 
-## Toybox arcade controls
+## Toybox Muay Thai
 
-Open **Events** and select **Quick spar** or **Run the circuit**. The desktop
-fight screen keeps each binding visible. Use A/D or Left/Right to move, W/Up to
-jump, J to punch, K to kick and L for Burst when the meter is full.
+Open **Betting** from the street or visit Toybox in the district. Play as Chai
+with Mali in his corner. **Free spar** plays one bout. **Free circuit** runs
+through Juno, Vega and Orchid. The first to win two rounds takes each bout.
+Tied rounds are replayed.
 
-- Hold **S** or **Down** to crouch and guard. A crouching fighter can duck a
-  roundhouse.
-- Hold crouch and press **J** for an uppercut: an unblocked hit launches the
-  rival up and backward, including on a knockout. It can also catch a jumper.
-- Hold crouch and press **K** for a low kick that knocks an unguarded rival down.
-- Jump and press **K** for a travelling flying kick. Hold a direction while
-  jumping to carry momentum.
-- Hold **Forward** (toward the rival) and press **K** for the longer-reaching
-  roundhouse. Crouching ducks it.
-- On touchscreens, hold **Down** on the D-pad and tap **Punch** or **Kick**
-  with your other thumb for the same moves. Jump + Kick and Forward + Kick
-  also work with the D-pad.
+To wager, tap a **Bet** button before the bout. Stake ฿25, ฿50
+or ฿100 of shared money once per game day. A win pays back twice the stake,
+including your original stake. A loss or quitting before a result forfeits it.
+An interrupted bout ends when you close the game, and its stake stays spent.
+Street trading pauses while you are in the ring.
 
-Punches reach the rival at normal fighting distance. Hits have a brief impact
-pause, sparks, recoil and knockback; blocked strikes cause chip damage and
-smaller recoil. Airborne launches finish with a landing and recovery.
+- **A/D** or **Left/Right** moves. **W/Up** jumps. **S/Down** crouches and guards.
+- **J** punches, **K** kicks, and **L** throws a close-range elbow.
+- **Forward + J** at close range throws a knee. **Jump + K** throws a flying
+  knee. **Forward + K** throws a roundhouse.
+- **Crouch + J** throws an uppercut and **Crouch + K** throws a low kick.
+- On touchscreens, use the D-pad and the **Punch**, **Kick** and **Elbow**
+  buttons. Hold the direction with one thumb and tap the attack with the other.
 
-<details>
-<summary>Toybox secret move</summary>
-
-During an active round, tap **↑ ↑ ↓ ↓ ← → ← → B A**, allowing at most two
-seconds between presses. On touch, tap the same D-pad directions and finish
-with **Kick, Punch**. Ultimate Takedown knocks out the current rival and wins
-that round. You get one use per spar or circuit.
-
-</details>
+During the fight, the bar soundtrack gives way to traditional ringside music.
+The game’s mute setting applies to both tracks.
+[Field recording](https://freesound.org/people/nonzeroenfilade/sounds/172102/).
 
 ## Buffalo Derby
 
-Open **Buffalo Derby** beside Toybox sparring. Name one to six local ticket
+Open **Betting → Buffalo Derby**. Name one to six local ticket
 holders, pick **Classic** or **Form**, and open the race card. Every race has
 six buffaloes and fixed quotes from 2:1 to 20:1.
 

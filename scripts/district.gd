@@ -9,7 +9,7 @@ const GOLD = Color("#ffcb7c")
 # Door positions follow the illustrated map; destinations retain the existing tabs.
 const SITES = [
 	["Blue Hour",Vector2(160,105),0,TEAL,"Anong checks payroll at the Blue Hour."],
-	["Toybox",Vector2(267,105),1,PINK,"Mali trains here. Match nights bring a crowd."],
+	["Toybox",Vector2(267,105),5,PINK,"Mali works Chai's corner on Muay Thai match nights."],
 	["Market",Vector2(61,105),2,GOLD,"Fern starts the market loop at the noodle stall."],
 	["Harbor",Vector2(56,43),2,Color("#bbb0ff"),"The harbor walk leaves from the covered pier."],
 	["Rig loft",Vector2(155,160),3,PINK,"The loft power meter is visible from the street."],

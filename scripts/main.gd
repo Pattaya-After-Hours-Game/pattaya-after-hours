@@ -12,6 +12,8 @@ const District = preload("res://scripts/district.gd")
 const Art = preload("res://scripts/art.gd")
 const BuffaloDerby = preload("res://scripts/buffalo/derby.gd")
 const Fight = preload("res://scripts/fight.gd")
+const STREET_MUSIC = preload("res://assets/after_hours.ogg")
+const RINGSIDE_MUSIC = preload("res://assets/muay-thai-ringside.ogg")
 const UpgradeIcons = preload("res://scripts/upgrade_icons.gd")
 const StatusBadge = preload("res://scripts/status_badge.gd")
 const WindowsUpdates = preload("res://scripts/windows_updates.gd")
@@ -41,7 +43,8 @@ const EQUIPMENT_CAPTIONS = {
 	"pool":"฿50 per game", "screen":"Unlock Sports Night", "menu":"Unlock Mango cocktails",
 	"music":"Repeat orders 10s sooner", "seating":"More seats",
 }
-const TAB_NAMES = ["Service","Events","Tours","Empire","Journal"]
+const TAB_NAMES = ["Service","Events","Tours","Empire","Journal","Betting"]
+const TAB_STEP = 55
 const STAT_TIPS = {
 	"MONEY":"One shared account for every venue. Tap for money in, money out and named running costs.",
 	"STOCK":"Drinks in this venue's fridge. Each sale uses one. Tap to open the fridge.",
@@ -128,6 +131,7 @@ var fight: Control
 var buffalo_derby: BuffaloDerby
 var district: Control
 var music: AudioStreamPlayer
+var street_music_position := 0.0
 var order_sound: AudioStreamPlayer
 var order_alert = preload("res://scripts/order_alert.gd").new()
 var sfx: AudioStreamPlayer
@@ -225,7 +229,7 @@ func _ready() -> void:
 	var config := ConfigFile.new()
 	if config.load("user://settings.cfg") == OK: muted = config.get_value("audio","muted",false)
 	music = AudioStreamPlayer.new()
-	music.stream = preload("res://assets/after_hours.ogg")
+	music.stream = STREET_MUSIC
 	music.volume_db = -17
 	add_child(music)
 	music.finished.connect(music.play)
@@ -438,7 +442,7 @@ func at_button(parent: Control,rect: Rect2,value: String,call: Callable,primary:
 
 func tab_badge(index: int, kind: StatusBadge.Kind, action: Callable, count: int = 0) -> Button:
 	var badge := StatusBadge.new(kind,count)
-	badge.position = Vector2(56+index*62,474)
+	badge.position = Vector2(54+index*TAB_STEP,474)
 	badge.pressed.connect(func():
 		tone("click")
 		action.call())
@@ -682,8 +686,9 @@ func render(keep_scroll: bool = false) -> void:
 		live_labels.append([note,update_text])
 	pane(root_ui,Rect2(0,478,960,62),DARK)
 	for index in TAB_NAMES.size():
-		var b := at_button(root_ui,Rect2(14+index*62,486,56,44),TAB_NAMES[index],toggle_drawer.bind(index),drawer_open and tab == index)
-		b.add_theme_font_size_override("font_size",12)
+		var b := at_button(root_ui,Rect2(14+index*TAB_STEP,486,54,44),TAB_NAMES[index],toggle_drawer.bind(index),drawer_open and tab == index)
+		b.add_theme_font_size_override("font_size",11)
+		b.autowrap_mode = TextServer.AUTOWRAP_OFF
 		b.disabled = model.s.phase != "plan" or practicing
 	if not practicing and model.s.phase=="plan":
 		event_badge = tab_badge(1,StatusBadge.Kind.WARNING,change_tab.bind(1))
@@ -704,7 +709,7 @@ func render(keep_scroll: bool = false) -> void:
 		upgrade_badge = tab_badge(0,StatusBadge.Kind.COUNT,open_upgrades)
 		upgrade_badge.name = "UpgradeBadge"
 		sync_upgrade_badge()
-	var walk := at_button(root_ui,Rect2(328,486,76,44),"Walk\ndistrict",walk_district)
+	var walk := at_button(root_ui,Rect2(347,486,57,44),"Walk\ndistrict",walk_district)
 	walk.add_theme_font_size_override("font_size",12)
 	walk.disabled = practicing or model.s.phase != "plan"
 	if not practicing:
@@ -769,6 +774,7 @@ func render(keep_scroll: bool = false) -> void:
 				4:
 					if tuning_open: tuning_panel()
 					else: journal_panel()
+				5: betting_panel()
 			action_label = "Serve a drink"
 			action = street_action.bind("serve")
 		"guided":
@@ -814,8 +820,8 @@ func render(keep_scroll: bool = false) -> void:
 			action_label = "Serve a shot"
 			action = serve_godzilla
 		"fight":
-			title("Toybox showdown")
-			body("Mali is ready to return to the floor.")
+			title("Toybox Muay Thai")
+			body("Chai is ready to return to the ring. Mali is in his corner.")
 			action_label = "Resume the fight"
 			action = enter_fight.bind(false)
 	var live_service: bool = not practicing and model.s.phase in ["plan","guided"]
@@ -1533,11 +1539,35 @@ func events_panel() -> void:
 			var reason := "" if quote.enabled else "\n\n"+str(quote.reason)
 			return "%s\n\nWith promotion fee: break-even %.1f drinks/real min · estimated staff-only net %s/real min.%s" % [offer.help,estimate.break_even,cash(estimate.net),reason])
 	promotion_report(bar)
-	body("TOYBOX ARCADE",GOLD,12)
-	row_pair("Quick spar",enter_fight.bind(true),"Run the circuit",enter_fight.bind(true,true))
+
+func betting_panel() -> void:
 	if campaign_before_tuning == null:
-		var derby := row_button("Buffalo Derby · Bet shared cash",enter_buffalo_derby)
+		var derby := row_button("Buffalo Derby",enter_buffalo_derby)
 		derby.name = "BuffaloDerbyEntry"
+	title("Toybox Muay Thai")
+	var bout_day := int(model.s.day)
+	var rival: String = Fight.RIVALS[(bout_day+int(model.s.wins))%Fight.RIVALS.size()][0]
+	body("Fight as Chai against %s. Win two rounds to take the bout." % rival.capitalize())
+	row_pair("Free spar",enter_fight.bind(true),"Free circuit",enter_fight.bind(true,true))
+	if campaign_before_tuning == null:
+		body("Bet & fight once per game day. A win returns twice the stake. A loss or early exit forfeits it.")
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation",6)
+		column.add_child(row)
+		for stake in Campaign.TOYBOX_STAKES:
+			var caption := "Bet %s\nWin %s" % [cash(stake),cash(2*stake)]
+			var offer := button(caption,enter_fight.bind(true,false,stake,bout_day))
+			offer.name = "ToyboxStake%d" % stake
+			offer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(offer)
+			var refresh := func() -> String:
+				var reason: String = model.toybox_offer(stake)
+				offer.disabled = not reason.is_empty()
+				offer.tooltip_text = reason
+				return caption
+			offer.text = refresh.call()
+			live_labels.append([offer,refresh])
+		live_body(func() -> String: return model.toybox_offer(Campaign.TOYBOX_STAKES[0]),GOLD,13)
 
 func promotion_report(bar: Dictionary) -> void:
 	if bar.promo_report.is_empty(): return
@@ -3407,7 +3437,8 @@ func street_ui_state() -> Array:
 	return state
 
 func claim_away_time(now: int) -> void:
-	var allow_afk := event_game<0 and not is_instance_valid(fight) and campaign_before_tutorial==null and campaign_before_tuning==null
+	if is_instance_valid(fight): return
+	var allow_afk := event_game<0 and campaign_before_tutorial==null and campaign_before_tuning==null
 	offline_notice = model.street.claim_offline(now,true,allow_afk)
 	if model.street.catching_up():
 		news_issue = {}
@@ -3443,7 +3474,7 @@ func process_catchup(delta: float) -> void:
 		save_seconds = 0.0
 
 func _process(delta: float) -> void:
-	if updater_worker or is_instance_valid(buffalo_derby): return
+	if updater_worker or is_instance_valid(buffalo_derby) or is_instance_valid(fight): return
 	if application_suspended: return
 	if is_instance_valid(debug_exporter) and debug_exporter.active: return
 	if boot_menu:
@@ -3589,33 +3620,61 @@ func leave_buffalo_derby() -> void:
 	$BuildVersion.show()
 	render(true)
 
-func enter_fight(practice: bool, circuit: bool = false) -> void:
-	if is_instance_valid(fight): return
+func enter_fight(practice: bool, circuit: bool = false, stake: int = 0, bout_day: int = 0) -> void:
+	if is_instance_valid(fight) or is_instance_valid(buffalo_derby) or is_instance_valid(district): return
+	if stake > 0:
+		if not practice or circuit or boot_menu or campaign_before_tutorial != null or campaign_before_tuning != null: return
+		if event_game >= 0 or not news_issue.is_empty() or supplier_special_open or offline_notice > 0: return
+		message = "The matchup changed. Choose a wager for the new bout." if bout_day > 0 and bout_day != int(model.s.day) else model.start_toybox_wager(stake)
+		if not message.is_empty():
+			render(true)
+			return
 	training = practice
 	arcade_circuit = circuit
 	fight = Fight.new()
 	fight.size = Vector2(960,540)
 	fight.rival_index = 0 if circuit else (int(model.s.day)+int(model.s.wins))%Fight.RIVALS.size()
 	fight.circuit = circuit
+	fight.wager_stake = stake
+	fight.decided.connect(settle_fight_wager)
 	fight.finished.connect(leave_fight)
 	fight.sound.connect(tone)
 	root_ui.hide()
 	city.set_process(false)
+	order_sound.stop()
 	add_child(fight)
+	street_music_position = music.get_playback_position()
+	music.stream = RINGSIDE_MUSIC
+	music.volume_db = -8
+	if not muted and DisplayServer.get_name() != "headless": music.play()
 	move_child($BuildVersion,get_child_count()-1)
 	$BuildVersion.set_process_input(true)
 
+func settle_fight_wager(won: bool) -> void:
+	if fight.wager_stake == 0: return
+	var error: String = model.settle_toybox_wager(won)
+	fight.wager_notice = error if not error.is_empty() else (
+		"Wager paid · %s returned" % cash(2*fight.wager_stake) if won else "Wager lost · %s" % cash(fight.wager_stake))
+	fight.wager_pending = not error.is_empty()
+
 func leave_fight(won: bool) -> void:
 	if not is_instance_valid(fight): return
+	if fight.wager_stake > 0:
+		settle_fight_wager(won)
+		if fight.wager_pending: return
+		message = fight.wager_notice
 	remove_child(fight)
 	fight.queue_free()
 	fight = null
+	music.stream = STREET_MUSIC
+	music.volume_db = -17
+	if not muted and DisplayServer.get_name() != "headless": music.play(street_music_position)
 	if not training:
 		model.finish_fight(won)
 		commit()
 	else:
 		if arcade_circuit:
-			message = "Toybox champion." if won else "Circuit ended. Try again from Events."
+			message = "Toybox champion." if won else "Circuit ended. Try again from Betting."
 		render(true)
 
 
@@ -3680,7 +3739,7 @@ func _notification(what: int) -> void:
 		elif not news_issue.is_empty(): close_news(false)
 		elif supplier_special_open: close_supplier_special()
 		elif is_instance_valid(district): close_district()
-		elif is_instance_valid(fight): leave_fight(fight.result if fight.over else false)
+		elif is_instance_valid(fight): leave_fight(fight.result)
 		elif campaign_before_tutorial != null: finish_tutorial()
 		elif offline_notice > 0 and model.s.phase == "plan": dismiss_offline()
 		elif (drawer_open or model.s.phase=="guided") and model.s.phase in ["plan","guided"] and is_instance_valid(drawer_close_button) and drawer_close_button.visible:

@@ -64,9 +64,9 @@ func run(test: SceneTree) -> void:
 	fight.held = {KEY_RIGHT:"right",KEY_UP:"jump",KEY_K:"kick"}
 	fight._physics_process(.016)
 	fight.held.clear()
-	test.check(fight.fighters[0].move == "flykick" and fight.fighters[0].vx > 0,"Jump plus kick selects a travelling flying kick")
+	test.check(fight.fighters[0].move == "flying_knee" and fight.fighters[0].vx > 0,"Jump plus kick selects a travelling flying knee")
 	for i in 20: fight._physics_process(.016)
-	test.check(fight.fighters[1].hp == 81 and fight.fighters[1].launched,"Flying kick connects through live input and launches the rival")
+	test.check(fight.fighters[1].hp == 81,"Flying knee connects through live input")
 	fight.reset_round()
 	fight.countdown = 0
 	fight.ai_timer = 999

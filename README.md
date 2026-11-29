@@ -378,12 +378,15 @@ Street events include Navy visits, inspections, floods, Songkran, viral crowds,
 low season, rival promotions, Rat Plague and Godzilla. When rats pour in from
 the restaurant down the street, call Bo to clear most of the swarm, then click or
 tap the stragglers. You can also close for the day and leave it to Bo. Walk the
-district or visit **Events** for optional Toybox sparring. Tours and legacy
+district or visit **Betting** for Toybox Muay Thai and the Buffalo Derby. Tours and legacy
 mining investments are not progression gates.
 
-![Toybox with the finished fighter artwork](docs/toybox.png)
+![Chai and his opponent in the Toybox Muay Thai ring](docs/toybox.png)
 
-**Buffalo Derby** is beside the Toybox fights. Back one of six water buffaloes
+**Buffalo Derby** and **Toybox Muay Thai** share the Betting tab. At Toybox,
+play as Chai in a free spar or circuit, or back him before a bout with ฿25, ฿50
+or ฿100 of in-game money. A win returns twice the stake. In the derby, back one
+of six water buffaloes
 with shared bar cash. Classic offers Win, Place and Show, while Form adds racing
 ratings, recent results and combination bets. Play alone or with up to six local
 ticket holders, or run a series automatically. [See the racing rules and controls](docs/PLAYER_GUIDE.md#buffalo-derby).
@@ -395,7 +398,7 @@ ticket holders, or run a series automatically. [See the racing rules and control
 | Street | **Serve a drink**, **Welcome customers**, **Have a chat**, property cards and the scrollable management tabs |
 | Events | Open **Events** or the pink warning banner. A yellow **!** flags a ready promotion or challenge when the selected bar has room. Select **?** for details. |
 | District | WASD/arrows to walk, E to enter, Esc to return; touch a destination on mobile |
-| Toybox | A/D or Left/Right to move, W/Up to jump, S/Down to crouch and guard. J punches, K kicks, L uses Burst at full meter. Hold crouch with J for a launching uppercut or K for a low sweep. Jump + K flies forward; Forward + K throws a roundhouse. On mobile, hold Down on the D-pad and tap Punch or Kick for the same moves. |
+| Toybox Muay Thai | A/D or Left/Right to move, W/Up to jump, S/Down to guard. J punches, K kicks and L throws a close-range elbow. Forward + J up close throws a knee, Jump + K throws a flying knee, and Forward + K throws a roundhouse. Crouch + J/K throws an uppercut or low kick. Touch uses the displayed D-pad and attack buttons. |
 | Godzilla | **Serve a shot** or Space; ten shots before the timer ends |
 
 Each launch opens a **New Game / Resume** menu. **Resume** continues your saved

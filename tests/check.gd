@@ -146,6 +146,7 @@ func run() -> void:
 	await load("res://tests/street_activity_check.gd").new().run_ui(self)
 	await load("res://tests/art_interaction_check.gd").new().run(self)
 	await load("res://tests/fight_impact_check.gd").new().run(self)
+	await load("res://tests/toybox_wager_check.gd").new().run(self)
 	var local_checks = load("res://tests/local_events_check.gd").new()
 	local_checks.run(self)
 	await local_checks.run_ui(self)
@@ -288,8 +289,8 @@ func test_ui() -> void:
 		check(app.column.get_child_count() > 0,"Rendered tab %d" % i)
 	app.walk_district()
 	check(is_instance_valid(app.district),"Opened district")
-	app.district.destination.emit(1)
-	check(app.tab == 1 and app.district == null,"Visited Toybox")
+	app.district.destination.emit(5)
+	check(app.tab == 5 and app.district == null,"Visited Toybox")
 	app.enter_fight(true)
 	var f: Control = app.fight
 	f.set_physics_process(false)
@@ -297,7 +298,7 @@ func test_ui() -> void:
 	f.fighters[1].x = 120.0
 	check(f._attack(f.fighters[0],"jab"),"Jab starts")
 	f._resolve(f.fighters[0],f.fighters[1],0.12)
-	check(f.fighters[1].hp == 92 and f.fighters[0].meter > 0,"Jab hits in range")
+	check(f.fighters[1].hp == 92,"Jab hits in range")
 	f.reset_round()
 	f.fighters[0].x = 100.0
 	f.fighters[1].x = 120.0
@@ -305,7 +306,7 @@ func test_ui() -> void:
 	f._attack(f.fighters[0],"kick")
 	f._resolve(f.fighters[0],f.fighters[1],0.23)
 	check(f.fighters[1].hp == 97,"Guard reduces damage")
-	check(not f._attack(f.fighters[1],"super"),"Burst requires charge")
+	check(not f._attack(f.fighters[1],"elbow"),"Hit stun prevents an immediate elbow")
 	var exit_touch := InputEventScreenTouch.new()
 	exit_touch.position = f.exit_rect().get_center()
 	exit_touch.pressed = true

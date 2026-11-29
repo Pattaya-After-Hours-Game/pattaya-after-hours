@@ -1456,7 +1456,7 @@ Review these behaviours, not just whether a PNG exists:
   labels, touch targets and scrollable controls fit at ordinary and wide sizes.
 - Fighters face the opponent, contact effects fit attacks, and corner KO/victory
   poses stay visible. Monster arrival, drinking, sleep and closure remain readable.
-- Use `fight-crouch`, `fight-uppercut`, `fight-roundhouse`, `fight-ultimate`
+- Use `fight-crouch`, `fight-uppercut`, `fight-roundhouse`, `fight-elbow`, `fight-knee`
   and `fight-mobile-controls` to review contact effects and persistent controls.
 - Tutorial and guided-shift screens display their correct model and controls.
 
@@ -1850,3 +1850,16 @@ pause, results, records and the shared cash history after payout. Linux,
 Windows and macOS release exports succeeded, and the Android debug APK passed
 signature verification. An isolated playthrough from the exported Linux pack
 booked and completed a ticket through the normal Events entry. Windows, macOS and Android device play remain unverified.
+
+## Betting and Toybox Muay Thai
+
+`tests/toybox_wager_check.gd` opens both activities through Betting and checks the
+Toybox stake before the countdown, the payout at the deciding round, the daily
+limit after reload, forfeiture on early exit and the free spar. It also checks
+shared-cash entries, the paused street clock and the soundtrack switch.
+
+Run the isolated visual checks at 960 × 540 and 1280 × 720 with
+`PATTAYA_PREVIEW_SCRIPT=tests/preview_fight_impact.gd tools/preview-art.sh`.
+The runner checks that the ringside loop plays during the bout and that the
+street soundtrack resumes on exit. `tests/preview_buffalo.gd` opens the Derby
+from the same Betting tab.

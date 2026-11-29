@@ -24,11 +24,10 @@ func run() -> void:
 	app.boot_menu = false
 	app.muted = true
 	app.music.stop()
-	var arcade_tab: int = app.TAB_NAMES.find("Betting")
-	app.change_tab(arcade_tab if arcade_tab >= 0 else 1)
+	app.change_tab(app.TAB_NAMES.find("Betting"))
 	await process_frame
 	app.scroll.scroll_vertical = 10000
-	await capture("01-events")
+	await capture("01-betting")
 	app.enter_buffalo_derby()
 	var derby: Control = app.buffalo_derby
 	derby.set_process(false)

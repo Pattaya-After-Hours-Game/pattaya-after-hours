@@ -1060,9 +1060,13 @@ on renewal. [Staff talents](design/STAFF_TALENTS.md) records exact profiles, odd
 rounding, eligibility and settlement. Tips do not enter trading samples or
 manager margins; attraction still competes for bounded street traffic.
 
-Toybox combat hit pauses, knockback, uppercut launches, low sweeps and flying
-kicks run only in the optional fight simulation. They do not change customer
-service, street progression or the existing arcade reward rules.
+Toybox Muay Thai and Buffalo Derby are optional Betting activities. Toybox
+offers one ฿25/50/100 wager per game day, paid from shared cash before the
+countdown. A win returns twice the stake. Losses and early exits consume it.
+The save preserves the paid stake and daily limit through money movements
+and the last wager day. Only the current live bout can settle a payout.
+Wagers and payouts appear in Money & costs and stay outside trading samples
+and manager margins.
 
 
 ## Opening-week momentum and contract exits — 28 November 2026
@@ -1101,7 +1105,7 @@ sailor crowd. Animations only present the model's actual visit and drink state.
 
 ## Buffalo Derby
 
-The Derby is an optional Toybox arcade minigame. Whole-baht stakes, payouts and
+The Derby is an optional minigame in Betting. Whole-baht stakes, payouts and
 void refunds use the single shared campaign balance and appear in Money & costs.
 Ticket holders do not have separate accounts. These entries are outside trading
 samples, customer/manager margins, tips, venue reports and healthy-service totals.

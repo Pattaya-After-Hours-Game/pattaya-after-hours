@@ -16,6 +16,7 @@ const PROMOS = ["Regular prices", "Happy hour", "Loyalty night", "Big campaign"]
 const SECURITY = ["House team", "Licensed crew", "Shoreline Desk"]
 const WEEKDAYS = ["Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue"]
 const FIGHT_CARD = 41
+const TOYBOX_STAKES = [25,50,100]
 const CANCEL_IF_DISRUPTED = 0.38
 const SCALE_BACK = {"capacity":-8,"rep":-2,"trust":-1}
 const NIGHT_EFFECTS = ["demand","capacity","tour","mine"]
@@ -26,6 +27,7 @@ var s: Dictionary
 var street: RefCounted
 var rng := RandomNumberGenerator.new()
 var is_sandbox := false
+var toybox_stake := 0
 
 func _init(seed_value: int = 0, practice: bool = false) -> void:
 	if seed_value == 0:
@@ -526,16 +528,61 @@ func fight_effects(won: bool) -> Dictionary:
 		"heat":6 if won else 12,"safety":-3 if won else -10,"rep":3 if won else -5,
 		"rival":-16 if won else 8,"condition":-3 if won else -9,"morale":2 if won else -8}
 
+func toybox_offer(stake: int) -> String:
+	if is_sandbox or s.get("practice",false) or s.phase != "plan":
+		return "Wagers are available in live street play."
+	if street.catching_up() or toybox_stake > 0: return "Finish the current activity first."
+	if stake not in TOYBOX_STAKES: return "Choose a listed stake."
+	if int(s.get("toybox_wager_day",0)) == int(s.day):
+		return "Today's Toybox wager has been used."
+	if stake > int(s.cash): return "You need ฿%d more." % (stake-int(s.cash))
+	return ""
+
+func start_toybox_wager(stake: int) -> String:
+	var reason := toybox_offer(stake)
+	if not reason.is_empty(): return reason
+	var previous_day: int = int(s.get("toybox_wager_day",0))
+	s.toybox_wager_day = int(s.day)
+	var error := _checkpoint_toybox(-stake,"Muay Thai stake")
+	if not error.is_empty():
+		if previous_day == 0: s.erase("toybox_wager_day")
+		else: s.toybox_wager_day = previous_day
+		return error
+	toybox_stake = stake
+	return ""
+
+func settle_toybox_wager(won: bool) -> String:
+	if toybox_stake == 0: return ""
+	if won:
+		var error := _checkpoint_toybox(2*toybox_stake,"Muay Thai payout")
+		if not error.is_empty(): return error
+	toybox_stake = 0
+	return ""
+
+func _checkpoint_toybox(amount: int, reason: String) -> String:
+	var before: int = int(s.cash)
+	var book: Array = s.street.cashbook.duplicate(true)
+	var last_seen: int = s.street.last_seen
+	var saved_rng: Variant = s.rng
+	Street.Economy.Finance.change(s,amount,reason,"Toybox")
+	var error := save_game()
+	if error == OK: return ""
+	s.cash = before
+	s.street.cashbook = book
+	s.street.last_seen = last_seen
+	s.rng = saved_rng
+	return "Could not save the wager (%s). Try again." % error_string(error)
+
 func finish_fight(won: bool) -> void:
 	if s.phase != "fight": return
 	if won: s.wins += 1
 	var changes := _apply(fight_effects(won),s)
-	_record_result("Back Mali in the arcade showdown","Mali won" if won else "Mali lost",0,changes,won)
+	_record_result("Back Chai in the Muay Thai bout","Chai won" if won else "Chai lost",0,changes,won)
 	if not won:
 		s.staff[1].hurt = 3
 		s.staff[1].work = false
 		s.bookings.erase("1")
-	s.night.notes.append("Mali held the floor · repair bill filed" if won else "Mali needs paid recovery leave · room damaged")
+	s.night.notes.append("Chai won at Toybox · repair bill filed" if won else "Chai lost at Toybox · Mali needs paid recovery leave")
 	_service()
 
 func _service() -> void:
@@ -821,6 +868,8 @@ func _read(path: String) -> Variant:
 	if parsed is Dictionary and int(parsed.get("version",0)) in [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] and parsed.has("staff") and parsed.has("phase"):
 		for key in ["cash","level","venue","day","weekly","night","log","rng"]:
 			if not parsed.has(key): return null
+		var wager_day: Variant = parsed.get("toybox_wager_day",0)
+		if not _finite_number(wager_day,0,float(parsed.day)) or float(wager_day) != floorf(float(wager_day)): return null
 		if parsed.has("buffalo_derby") and not BuffaloSession.valid(parsed.buffalo_derby): return null
 		if parsed.version >= 2:
 			if not parsed.get("street") is Dictionary: return null
@@ -1158,6 +1207,7 @@ func load_game() -> bool:
 	if parsed == null: parsed = _read(BACKUP)
 	if parsed == null: return false
 	s = _restore_numbers(parsed)
+	toybox_stake = 0
 	Prestige.ensure(s)
 	if int(s.version)<3 and s.phase in ["incident","fight","report","godzilla"] and not s.night.get("street_boss",false): s.legacy_shift = true
 	rng.state = int(str(s.rng))

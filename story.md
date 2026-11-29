@@ -416,7 +416,8 @@ The adult host roster has explicit preferences:
 
 These profiles guide dialogue. They do not imply implemented personal quest
 chains, relationship meters or a choice to override a refusal. Toybox retains
-Mali's opponents **Juno, Vega and Orchid** as optional arcade characters.
+**Juno, Vega and Orchid** as optional challengers. Mali works the corner for
+Chai, the Toybox fighter the player controls.
 
 ## The first story arc
 
@@ -641,9 +642,9 @@ characters with live business effects, not new mandatory chapters or personal
 quests. Violet and Onyx decline private bookings. Existing consent rules and
 off-screen treatment remain.
 
-Toybox fights now give Mali a launching uppercut, low sweep and travelling flying
-kick alongside punches, roundhouses and Burst. These remain optional arcade
-contests with the existing cast and circuit rewards.
+At Toybox, Chai fights under the lights in embroidered Muay Thai shorts and
+braided pra jiad armbands. Mali works his corner. Neighbours can back Chai from
+the Betting tab or watch the Buffalo Derby at the fairground.
 
 
 ## Festival trackside
@@ -651,5 +652,5 @@ contests with the existing cast and circuit rewards.
 Toybox runs the Buffalo Derby under lanterns at a fictional Chonburi fairground.
 Anong keeps one set of books for the bar and your trackside wagers. Bo tries to
 keep the dirt down and spends the evening explaining why the sprinkler has its
-own betting odds. The track is open for an optional visit beside the arcade
-fights. The festival chapter and your venues can continue without it.
+own betting odds. Visit the track from Betting alongside Toybox Muay Thai.
+The festival chapter and your venues can continue without it.

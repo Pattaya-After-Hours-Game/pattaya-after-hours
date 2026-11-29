@@ -67,7 +67,7 @@ func run(test: SceneTree) -> void:
 				var after := Art.venue(kind,stage,false,false,tier).get_image().get_region(fridge_region).get_data()
 				test.check(after!=before,"Starter and upgraded fridge art differs for room %d/%d at tier %d" % [kind,stage,tier])
 				before = after
-	for id in ["district","toybox","counter","event-inspection","compact-bench"]:
+	for id in ["district","toybox","muay-portraits","counter","event-inspection","compact-bench"]:
 		test.check(Art.texture(id) != null,"Scene/prop artwork exists: "+id)
 	for id in ["anong"]+Art.STAFF+Art.HOSTS+["juno","vega","orchid","nida","gabby","daisy"]:
 		var tex := Art.texture("portrait-"+id)

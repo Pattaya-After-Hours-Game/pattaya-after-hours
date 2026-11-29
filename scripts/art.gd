@@ -202,6 +202,7 @@ static func atlas_specs() -> Dictionary:
 	for id in STAFF: specs[id] = [Vector2(160,192),4]
 	for id in HOSTS: specs[id] = [Vector2(160,256),6]
 	for id in ["mali","juno","vega","orchid"]: specs["fight-"+id] = [Vector2(320,256),12]
+	for id in ["chai","juno","vega","orchid"]: specs["muay-"+id] = [Vector2(304,256),13]
 	for name in CUSTOMER_MOTION_NAMES:
 		var width := 288 if name=="rainbow-duo" else 256 if name=="capybara" else 160
 		specs["customer-motion-"+name] = [Vector2(width,192),16]

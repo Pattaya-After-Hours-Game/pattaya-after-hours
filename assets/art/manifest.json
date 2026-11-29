@@ -1622,5 +1622,45 @@
       941
     ],
     "sha256": "69bafb7057e9f3e755754399afe83de11123572fe81937d3d234b55d3944a986"
+  },
+  "muay-chai": {
+    "file": "res://assets/art/muay-chai.png",
+    "size": [
+      3952,
+      256
+    ],
+    "sha256": "cf13b68e777499cbb1048860c269b549f8b7c80d9b7e3511f3d35c77c751ee50"
+  },
+  "muay-juno": {
+    "file": "res://assets/art/muay-juno.png",
+    "size": [
+      3952,
+      256
+    ],
+    "sha256": "cacaf0e871228af1f6ee339180145aee1c5c7a1388ecfde85e065dc335dd595c"
+  },
+  "muay-orchid": {
+    "file": "res://assets/art/muay-orchid.png",
+    "size": [
+      3952,
+      256
+    ],
+    "sha256": "5ee2b30d04d4abac30653355fd74c6b50d2aae180241d67ed4c27ff4a055557e"
+  },
+  "muay-portraits": {
+    "file": "res://assets/art/muay-portraits.png",
+    "size": [
+      256,
+      64
+    ],
+    "sha256": "aecdf165ed96f178f4e17b7d6c78329feab13704e10ce363a50787b9e1b6c190"
+  },
+  "muay-vega": {
+    "file": "res://assets/art/muay-vega.png",
+    "size": [
+      3952,
+      256
+    ],
+    "sha256": "f47bf52f29fa0600c9b3731c85dac65c1304693725674606a5d33bad5677945a"
   }
 }

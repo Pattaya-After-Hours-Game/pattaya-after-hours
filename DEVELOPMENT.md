@@ -207,7 +207,7 @@ retain this clock so Sound and confirmation do not replay the intro.
 | `scripts/district.gd` | Walkable neighborhood and links back to management tabs |
 | `scripts/street_view.gd` | Read-only shared street activity, clock lighting and pedestrian/vehicle animation |
 | `scripts/windows_updates.gd` | Windows release checks, verified executable staging and update worker |
-| `scripts/fight.gd` | Mali's Toybox fights, three opponents, AI, keyboard/touch controls and timed sprite states |
+| `scripts/fight.gd` | Toybox Muay Thai, three opponents, AI, keyboard/touch controls and timed sprite states |
 | `tests/check.gd` | Campaign and UI regression checks |
 | `tools/audio.py` | Rebuilds the committed music and sound effects |
 
@@ -317,7 +317,9 @@ Old staff inherit their venue training; their missing contract fields migrate to
 a ten-day term before normal offline catch-up. Expiry keeps the record available
 for manual rehire. Regenerate the original waiting bell with
 `python3 tools/order-chime.py` (standard library only).
-Campaign fights reload at the beginning of the bout.
+Story fights reload at the beginning of the bout. Optional Toybox wagers use
+`toybox_wager_day` to keep the daily limit on reload. A saved debit buys one
+live bout, which ends if the application closes.
 
 Changes to the save flow must preserve the boot menu's read-only state: startup probes the save and
 backup, but only Resume claims offline time and checkpoints it. New Game and
@@ -737,11 +739,12 @@ separate saved stream only after a paid valid hire. See
 ## Toybox combat impact
 
 `fight.gd` owns transient hit pauses, impulses, launch/landing recovery and move
-selection. Down + Kick sweeps; airborne Kick flies forward; Forward + Kick keeps
-the roundhouse. Active-window overlap prevents a slow frame skipping contact.
-All damage still needs range/contact, with one hit per move and guarded chip.
-`fight_impact_check.gd` checks real-tick spacing, frame skips, launch recovery,
-guard, flying-kick input and K.O. scoring. No campaign/save fields are added.
+selection. Down + Kick sweeps, airborne Kick throws a flying knee, and
+Forward + Kick throws a roundhouse. Forward + Punch up close throws a standing
+knee. The elbow is a separate close-range attack. Active-window overlap prevents
+a slow frame skipping contact. Guarded hits deal reduced damage.
+`fight_impact_check.gd` checks spacing, frame skips, launch recovery, guard,
+flying-knee input and K.O. scoring.
 
 ## Opening-week events and contract exits
 
