@@ -35,12 +35,13 @@ for os in linux windows; do
   )
 done
 tools/appimage.sh
+tools/build-web.sh
 smoke_data="$(mktemp -d)"
 XDG_DATA_HOME="$smoke_data" XDG_CONFIG_HOME="$smoke_data/config" "$out/linux/PattayaAfterHours.x86_64" --headless --quit-after 3
 rm -rf "$smoke_data"
 (
   cd "$out"
-  releases=(PattayaAfterHours-*-x86_64.zip PattayaAfterHours-macOS.zip PattayaAfterHours-linux-x86_64.AppImage)
+  releases=(PattayaAfterHours-web.zip PattayaAfterHours-*-x86_64.zip PattayaAfterHours-macOS.zip PattayaAfterHours-linux-x86_64.AppImage)
   if [ -f PattayaAfterHours.apk ]; then releases+=(PattayaAfterHours.apk); fi
   sha256sum "${releases[@]}" > SHA256SUMS.txt
 )

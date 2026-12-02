@@ -317,7 +317,7 @@ isolated data root, checking progress, settings and read-only menu behavior.
 The Windows updater and published download filenames intentionally retain
 `PattayaAfterHours`; public application/launcher labels and release headings
 use Pattaya Kings. The [website/browser port](docs/design/PATTAYA_KINGS_WEBSITE.md)
-is a separate planned stage. `tools/prepare_brand.gd` packages the new logo and
+is implemented in `website/`; see its [build/deployment guide](website/README.md). `tools/prepare_brand.gd` packages the new logo and
 icons without regenerating production rooms or characters.
 
 The bottom-right version button exports formatted JSON from `main.debug_report()`.
@@ -392,6 +392,15 @@ after the completed live tick. Offline credit is claimed in the UI
 on choosing Resume or resuming an active application and saved immediately;
 foreground saves move the timestamp watermark forward. Tutorials remain isolated.
 
+## Browser builds
+
+Run `tools/build-web.sh` with the pinned templates to create the portable site
+and web ZIP. `website/` is excluded from native exports. Cloudflare packaging,
+atomic deployment and rollback are documented in [website/README.md](website/README.md).
+Browser saves use IndexedDB on the canonical HTTPS origin; they are separate
+from native saves. `scripts/web_lifecycle.gd` owns visibility adaptation only,
+and the existing street/campaign code still owns all catch-up and saving.
+
 ## Desktop builds
 
 ```sh
@@ -465,7 +474,7 @@ The pinned source is authoritative for version-specific SDK defaults.
 ## Automatic releases
 
 Every push to `main` runs the campaign checks and exports the Windows, Linux,
-macOS and signed Android builds. GitHub publishes a release after the files and
+macOS, signed Android and single-threaded Web builds. GitHub publishes a release after the files and
 checksums are ready. The workflow run number sets the patch version and Android
 version code without committing version changes. Retry a failed run from the
 Actions tab to reuse its version.

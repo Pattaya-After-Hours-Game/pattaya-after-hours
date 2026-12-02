@@ -1,5 +1,37 @@
 # Testing and release checks
 
+## Browser game and website — 2 December 2026
+
+The complete isolated `tools/test.sh` suite passed after the browser adapter,
+report download branch and Web preset were added. The suite includes the old-name
+save-directory upgrade, updater asset selection, campaign/settings safety and
+all economy pacing checks. `web_lifecycle_check.gd` verifies menu reads, full-tree
+suspension, duplicate hide/return, rapid hide/show/hide, existing AFK catch-up,
+explicit decisions and preservation of an existing pause. `git diff --check`
+and JavaScript syntax checks passed.
+
+The single-threaded Godot 4.7.2 export loaded in Chrome through the actual local
+Pages transport. New Game/owner creation, a real drink sale, stock reduction,
+JSON report download (parsed successfully), saved progress after reload, Resume
+availability and replacement-game confirmation were inspected. The fullscreen
+request was declined by the automated browser; its fallback message worked.
+Storage was available but not eviction-protected, and the dismissible notice
+was shown. The toolbar no longer overlaps the game canvas.
+
+`tools/test-web.py` passed against the local server and the hosted Cloudflare
+preview: exact decoded WASM/PCK SHA-256 equality, WebAssembly MIME, immutable
+payload caching, HEAD responses, local page/image links and no game preloading
+from the landing page. All four advertised native download URLs returned 200.
+Fresh engine screenshots cover serving, staff, expansion and a live party.
+Desktop, 844×390 landscape and 390×844 responsive layouts were inspected in
+Chrome. Browser saves are separate from native save locations.
+
+Not verified on physical Android/iOS devices, Safari or Firefox in this session.
+Actual audio output, mobile touch/keyboards, fullscreen success, browser-storage
+denial and mobile memory pressure remain device/browser acceptance checks; an
+export is not proof of those outcomes. Native exports remain distinct from
+native-device playtests. See [deployment procedure](../website/README.md).
+
 ## Player character creation — 2 December 2026
 
 The final combined `tools/test.sh` run completed with exit code 0 in 337.5 seconds,

@@ -12,3 +12,6 @@ dist/
 /art/rejected/
 /art/review/
 __pycache__/
+
+# Local Cloudflare development state
+.wrangler/

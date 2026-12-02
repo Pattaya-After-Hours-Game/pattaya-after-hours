@@ -1014,3 +1014,21 @@ Your flagship opens as **Jade Lounge**, then **Skyline Terrace**, then **Grand
 Lotus**. Each has different architecture and counter positions. Later Grand
 Lotus collections add decorative finishes and numbered honours. You still buy
 and renovate the business inside the room. See [full season rules](design/PRESTIGE_SEASONS.md).
+
+
+## Playing in a browser
+
+Open [PattayaKings.com/play/](https://pattayakings.com/play/), then choose Start
+game. First load downloads approximately 70 MB. Use mouse or touch controls;
+landscape works best on phones. Fullscreen and the game's Sound/Muted controls
+are optional. The startup menu waits for New Game or Resume.
+
+Saves stay in this browser on this device. There is no cloud sync or automatic
+transfer to the native downloads. Clearing site data/private browsing can lose
+progress, and storage notices explain when persistence is unavailable or not
+protected from browser cleanup. If the device cannot run the browser version,
+use a native download from the website.
+
+Hidden tabs stop live processing. Returning uses the existing AFK/offline rules
+once; menus and explicit decisions stay paused. The version button downloads a
+JSON report through the browser. Review it before attaching it to a GitHub issue.

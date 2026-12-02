@@ -1,8 +1,10 @@
 # PattayaKings.com — landing page and browser game
 
-Approved direction, 2 December 2026. **Planning only: the website and browser
-port are not implemented or deployed by the initial game rebrand.** Keep the
-existing holding page, current host and DNS until the subsequent website task.
+Approved direction, 2 December 2026. Implementation is now in `website/` and
+the single-threaded Web export. See [build/deployment notes](../../website/README.md)
+and [verification](../TESTING.md#browser-game-and-website--2-december-2026).
+The initial rebrand kept the holding page; the subsequent owner-authorised task
+replaces it on the existing Cloudflare Pages project without a DNS move.
 
 ## Experience and content
 
@@ -104,3 +106,14 @@ checks. Website publishing is a separate stage from the initial rebrand.
 
 References: [Godot web exports](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html)
 and [project/save-path settings](https://docs.godotengine.org/en/stable/classes/class_projectsettings.html).
+
+
+## Implemented hosting adaptation
+
+The raw PCK is about 58 MiB and WASM 38 MiB, beyond Pages' 25 MiB file cap.
+The portable release remains an ordinary static export. Cloudflare packaging
+adds a small streaming Pages Function and 20 MiB pieces, compressing WASM to
+about 10 MB. This is stateless delivery infrastructure, with no player-data
+backend or R2 service. Actual hosted byte hashes, WASM MIME and cache headers
+are checked against the portable release. Previous immutable deployment URLs
+retain older content-hashed game builds for open tabs. No service worker is used.

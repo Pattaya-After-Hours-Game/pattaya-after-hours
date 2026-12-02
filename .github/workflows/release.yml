@@ -72,7 +72,7 @@ jobs:
           gh release upload "$RELEASE_TAG" --clobber \
             dist/PattayaAfterHours-linux-x86_64.AppImage \
             dist/PattayaAfterHours-linux-x86_64.zip dist/PattayaAfterHours-windows-x86_64.zip \
-            dist/PattayaAfterHours-macOS.zip dist/PattayaAfterHours.apk dist/SHA256SUMS.txt
+            dist/PattayaAfterHours-macOS.zip dist/PattayaAfterHours.apk dist/PattayaAfterHours-web.zip dist/SHA256SUMS.txt
           latest_tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
           latest=false
           if [[ $(printf '%s\n' "$latest_tag" "$RELEASE_TAG" | sort -V | tail -1) == "$RELEASE_TAG" ]]; then

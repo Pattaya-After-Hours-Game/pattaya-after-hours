@@ -194,6 +194,8 @@ func _ready() -> void:
 		set_process(false)
 		WindowsUpdates.apply_update(get_tree())
 		return
+	if OS.has_feature("web"):
+		add_child(preload("res://scripts/web_lifecycle.gd").new())
 	if WindowsUpdates.supported():
 		windows_updates = WindowsUpdates.new()
 		add_child(windows_updates)

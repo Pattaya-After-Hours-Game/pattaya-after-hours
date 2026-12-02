@@ -1,5 +1,25 @@
 # Current implementation and release handoff
 
+## Browser game and PattayaKings.com — 2 December 2026
+
+Implements the owner-authorised full browser game and landing page on the
+existing Cloudflare Pages project. `website/` contains the static page and
+loading/persistence/fullscreen shell; native exports exclude it. The release
+workflow now publishes a portable web ZIP with native packages. Explicit
+Cloudflare deployment preserves the apex domain and older immutable payloads.
+See [operations and rollback](../website/README.md) and
+[verification/limits](TESTING.md#browser-game-and-website--2-december-2026).
+
+Browser lifecycle adaptation delegates all eligible catch-up to the existing
+model, freezes menus/explicit decisions and avoids duplicate return events.
+Reports download JSON in the browser; native pickers remain. No save schema,
+package identity, signing identity or economy rule changed.
+
+The previous cleanup was published as v1.0.101 from `ff2143d`; its workflow and
+all native assets completed successfully. Website/publication status is visible
+in the production `/build.json` and the Cloudflare deployment history. Source
+presence alone does not establish that a subsequent release is published.
+
 ## Fridge upgrade menu — 2 December 2026
 
 Fridge purchases retain the Upgrades drawer, All/Ready only filter and scroll
@@ -43,9 +63,8 @@ See [verification](TESTING.md#pattaya-kings-branding--2-december-2026) and
 Published as Pattaya Kings v1.0.99 from `a199eb3`, then included in v1.0.100
 with the player-character work. Native release workflows completed successfully.
 The [PattayaKings.com plan](design/PATTAYA_KINGS_WEBSITE.md) specifies full browser
-play with local saves on the existing host. The owner has now authorised website construction, the browser port and
-deployment to the existing Cloudflare Pages project. The holding page stays
-live until the tested replacement is ready.
+play with local saves on the existing host. The subsequent website task implements this plan on the existing Cloudflare
+Pages project; see the browser/site handoff above.
 
 ## Prestige seasons — 29 November 2026
 

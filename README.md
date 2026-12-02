@@ -1,5 +1,10 @@
 # Pattaya Kings
 
+[Play in your browser](https://pattayakings.com/play/) · [Website and downloads](https://pattayakings.com/)
+
+The full browser game saves locally on this browser and device. Clearing site
+data can remove progress; native downloads keep their own local saves.
+
 ## Make the owner yours
 
 **New Game** now opens a paused character creator: enter a name, choose Male or
@@ -17,8 +22,9 @@ The game has a new neon crown logo and public name. Existing saves, settings,
 Android installs and Windows update downloads retain their original identities;
 some technical filenames still say `PattayaAfterHours` for compatibility.
 Blue Hour remains your first bar. See the [brand artwork](art/brand/README.md)
-and [PattayaKings.com plan](docs/design/PATTAYA_KINGS_WEBSITE.md). Browser play and
-the new website are planned separately; this source update is not a publication receipt.
+and [website build/deployment notes](website/README.md). The portable Web export
+ships alongside native release downloads; Cloudflare publication is an explicit
+deployment step.
 
 ## Prestige: your next big opening
 

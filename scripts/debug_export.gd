@@ -14,6 +14,10 @@ func begin(report: String, filename: String) -> void:
 	payload = report
 	was_paused = get_tree().paused
 	get_tree().paused = true
+	if OS.has_feature("web"):
+		JavaScriptBridge.download_buffer((payload+"\n").to_utf8_buffer(),filename,"application/json")
+		finish("Download started","Find the JSON report in your browser downloads and attach it to your bug report.")
+		return
 	var directory := OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
 	if prefer_native and DisplayServer.has_feature(DisplayServer.FEATURE_NATIVE_DIALOG_FILE):
 		# Use the callback URI unchanged. FileDialog's extension handling can
