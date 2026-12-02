@@ -53,14 +53,25 @@ func check_venue_fridges(test: SceneTree, app: Control) -> void:
 		for tier in range(1,5 if bar.type==0 else 3):
 			bar.stage = [1,1,2,3][tier-1]
 			var capacity: int = app.model.street.economy.stock_capacity(bar)
-			app.open_upgrades()
+			app.open_upgrades(tier%2==0)
+			await test.process_frame
+			await test.process_frame
 			var purchase := app.column.find_child("Upgrade_fridge",true,false) as Button
 			test.check(purchase!=null and not purchase.disabled,"%s offers fridge tier %d" % [bar.name,tier])
 			if purchase==null or purchase.disabled: return
+			app.scroll.ensure_control_visible(purchase)
+			await test.process_frame
+			var scroll_before: int = app.scroll.scroll_vertical
 			purchase.pressed.emit()
+			await test.process_frame
+			await test.process_frame
 			thumbnail = app.find_child(property_name,true,false).get_child(0) as TextureRect
-			test.check(bar.equipment.fridge==tier and thumbnail.texture!=before and not app.drawer_open,
-				"Buying a fridge updates the selected venue's artwork and reveals the room")
+			test.check(bar.equipment.fridge==tier and thumbnail.texture!=before and app.drawer_open and app.upgrades_open,
+				"Buying a fridge updates the selected venue's artwork and keeps Upgrades open")
+			var scrollbar: VScrollBar = app.scroll.get_v_scroll_bar()
+			var expected_scroll := mini(scroll_before,maxi(0,int(scrollbar.max_value-scrollbar.page)))
+			test.check(app.upgrades_ready_only==(tier%2==0) and app.scroll.scroll_vertical==expected_scroll,
+				"Buying a fridge preserves the upgrade filter and scroll position (%d → %d, expected %d)" % [scroll_before,app.scroll.scroll_vertical,expected_scroll])
 			test.check(app.city.fridge_capacity==capacity+40 and (app.city.fridge_install_flash>0)==(tier==4),
 				"Fridge art uses the purchased capacity and only tier four emits frost")
 			before = thumbnail.texture
@@ -106,7 +117,8 @@ func run(test: SceneTree) -> void:
 	await click(test,test.find_button(app,"Back"))
 	await click(test,test.find_button(app,"Resume"))
 	test.check(not app.boot_menu,"Pointer resumes the saved campaign")
-	check_venue_fridges(test,app)
+	await check_venue_fridges(test,app)
+	app.close_drawer()
 	app.model = Campaign.new(555)
 	app.offline_notice = 0
 	app.show_tutorial_hint = false

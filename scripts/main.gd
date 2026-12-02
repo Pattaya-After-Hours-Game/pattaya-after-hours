@@ -1936,12 +1936,8 @@ func street_action(id: String,index: int = 0, funded: bool = false, expected_pri
 	var fridge_after := City.fridge_tier(selected)
 	if fridge_after>fridge_before:
 		message = "%s fridge · Level %d installed · +40 drink slots" % [selected.name,fridge_after]
-		show_details = false
-		save_state()
-		close_drawer()
-		if fridge_after==4: city.fridge_install_flash = 1.0
-		return
 	commit(true)
+	if fridge_after>fridge_before and fridge_after==4: city.fridge_install_flash = 1.0
 
 func cooldown_button(rect: Rect2, label: String, id: String) -> void:
 	var button := at_button(root_ui,rect,"",street_action.bind(id),true)

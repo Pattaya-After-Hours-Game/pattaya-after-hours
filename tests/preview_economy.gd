@@ -102,6 +102,23 @@ func run() -> void:
 	app.music.stop()
 	app.start_new_game()
 	app.model = Campaign.new(72)
+	if filter.begins_with("fridge-upgrade-menu-"):
+		app.show_tutorial_hint = false
+		app.model.s.cash = 20000
+		for ready_only in [false,true]:
+			app.open_upgrades(ready_only)
+			await process_frame
+			await process_frame
+			var purchase := app.column.find_child("Upgrade_fridge",true,false) as Button
+			app.scroll.ensure_control_visible(purchase)
+			var mode := "ready" if ready_only else "all"
+			await capture(app,"fridge-upgrade-menu-"+mode+"-before","",false)
+			purchase.pressed.emit()
+			await capture(app,"fridge-upgrade-menu-"+mode+"-after","",false)
+		app.close_drawer()
+		await capture(app,"fridge-upgrade-menu-room","",false)
+		quit()
+		return
 	if filter.begins_with("first-week-"):
 		app.show_tutorial_hint = false
 		app.model.s.cash = 20000

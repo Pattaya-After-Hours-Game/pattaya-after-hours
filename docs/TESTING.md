@@ -820,8 +820,13 @@ animated guest's lower body were checked for pixel-for-pixel alignment.
 The art checks compare the starter and consecutive fridge upgrades at all
 three renovation stages for each venue type. The UI check buys each allowed
 tier in Blue Hour, a second beer bar, a hostess bar and a gogo. It checks the
-room reveal, the thumbnail, the extra stock room and the saved cabinet on
-reload. The `venue-fridge-*` economy previews show empty and full starter
+Upgrades drawer staying open with its filter and scroll position, the thumbnail,
+the extra stock room and the saved cabinet on reload. The `fridge-upgrade-menu-*`
+economy previews cover purchases in both All and Ready only views, followed by
+manually closing the drawer to inspect the cabinet.
+The 2 December 2026 menu fix passed `tools/test.sh` and these previews at
+960×540 and 844×390. Physical-device touch testing remains unverified.
+The `venue-fridge-*` economy previews show empty and full starter
 and tier-two cabinets in all nine rooms. The `blue-hour-fridge-*` previews
 also cover intermediate beer-bar tiers and the cold drawer.
 

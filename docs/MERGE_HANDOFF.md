@@ -1,5 +1,13 @@
 # Current implementation and release handoff
 
+## Fridge upgrade menu — 2 December 2026
+
+Fridge purchases retain the Upgrades drawer, All/Ready only filter and scroll
+position. Capacity, cabinet artwork and saved equipment remain unchanged.
+Interaction checks cover each tier and venue type; desktop and short-landscape
+previews cover both filters. The complete isolated suite and `git diff --check`
+passed. Physical-device touch testing remains unverified.
+
 ## Player character creation — 2 December 2026
 
 Adds paused New Game character creation, optional validated schema-17 owner
@@ -10,12 +18,11 @@ Drafts do not run the economy or save; failed saves retain the prior campaign.
 See [player guidance](PLAYER_GUIDE.md#your-character), [implementation](../DEVELOPMENT.md#player-profiles--2-december-2026)
 and [verification](TESTING.md#player-character-creation--2-december-2026).
 
-Implemented in shared main from `a2f3902`, preserving the existing UI-help edits
-and concurrent Pattaya Kings branding work. Publication is not implied by the
-working-tree implementation; use the release workflow for download status.
+Published as Pattaya Kings v1.0.100 from `a1e50e3`; the release workflow
+completed and uploaded all six native release assets.
 The combined isolated suite completed with exit code 0, and owner previews/input
 checks passed at all three documented sizes. Physical-device keyboard/touch play
-remains unverified. No release was published by this task.
+remains unverified.
 
 ## Pattaya Kings rebrand — 2 December 2026
 
@@ -33,12 +40,12 @@ targeted economy previews were inspected at desktop and short landscape sizes.
 See [verification](TESTING.md#pattaya-kings-branding--2-december-2026) and
 [art/provenance](../art/brand/README.md).
 
-Prepared from synced main `a2f3902` in an isolated release checkout. Concurrent
-player-character and UI-help work remains uncommitted in the original checkout.
-The release workflow must succeed before downloads contain this rebrand.
+Published as Pattaya Kings v1.0.99 from `a199eb3`, then included in v1.0.100
+with the player-character work. Native release workflows completed successfully.
 The [PattayaKings.com plan](design/PATTAYA_KINGS_WEBSITE.md) specifies full browser
-play with local saves on the existing host. Website construction, browser port
-and deployment are deferred; the live holding page and DNS are untouched.
+play with local saves on the existing host. The owner has now authorised website construction, the browser port and
+deployment to the existing Cloudflare Pages project. The holding page stays
+live until the tested replacement is ready.
 
 ## Prestige seasons — 29 November 2026
 

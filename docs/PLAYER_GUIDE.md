@@ -911,6 +911,7 @@ Every venue starts with a cabinet whose bottles show roughly how full it is.
 Buying a fridge upgrade reveals the new cabinet in the room. Beer bars can add
 a shelf, a side compartment, twin doors and a cold drawer. Hostess bars and
 gogos have the first two upgrades.
+Upgrades stays open after buying a fridge, keeping your filter and scroll position.
 
 Supplier levels 0/1 buy six drinks for ฿228. Levels 2/3/4/5 buy twelve for
 ฿432/408/384/360. The button shows the current quantity and total bill. Eleven empty
