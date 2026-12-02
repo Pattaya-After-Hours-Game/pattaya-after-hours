@@ -150,7 +150,9 @@ func build_menu() -> void:
 		erase.add_theme_color_override("font_color",Color("#ffa6b7"))
 	else:
 		copy(menu,Rect2(58,273,470,22),"YOUR STREET IS WAITING" if has_save else "FROM SIX STOOLS TO THE WHOLE STREET",12,GOLD,true)
-		copy(menu,Rect2(58,300,475,25),campaign_summary if has_save else "Open the Blue Hour with Anong. Make a little trouble.",15,MUTED)
+		var summary := copy(menu,Rect2(58,300,475,25),campaign_summary if has_save else "Open the Blue Hour with Anong. Make a little trouble.",15,MUTED)
+		summary.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		summary.tooltip_text = campaign_summary if has_save else ""
 		var resume_rect := Rect2(58,343,430,58) if has_save else Rect2(58,415,205,44)
 		var new_rect := Rect2(58,415,205,44) if has_save else Rect2(58,343,430,58)
 		var resume := action(resume_rect,"Resume",func() -> void: resume_requested.emit(),has_save)

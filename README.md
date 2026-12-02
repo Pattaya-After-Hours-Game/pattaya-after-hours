@@ -1,5 +1,18 @@
 # Pattaya Kings
 
+## Make the owner yours
+
+**New Game** now opens a paused character creator: enter a name, choose Male or
+Female, pick one of six skin tones and select Casual, Tropical, Smart owner or
+Nightlife. Each gender has four original hairstyle/outfit presets. Your owner
+appears beside Anong and reacts to successful manual Serve, Welcome and Chat.
+Tap the owner portrait beside Bartenders to change your profile for free.
+Existing campaigns can customise there without restarting; prestige keeps the
+same identity. These choices never change business stats.
+See [character creation](docs/PLAYER_GUIDE.md#your-character).
+
+![Character creator](docs/character-creator.png)
+
 The game has a new neon crown logo and public name. Existing saves, settings,
 Android installs and Windows update downloads retain their original identities;
 some technical filenames still say `PattayaAfterHours` for compatibility.

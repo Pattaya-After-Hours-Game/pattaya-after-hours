@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-02",
+  "base_commit": "a2f3902",
+  "engine": "4.7.2",
+  "generation": "built-in image_gen",
+  "runtime_assets": 32,
+  "character_sets": 8,
+  "poses_per_set": 4,
+  "appearance_combinations": 48,
+  "full_suite": {
+    "command": "tools/test.sh",
+    "exit_code": 0,
+    "elapsed_seconds": 337.5
+  },
+  "profile_regressions": {
+    "failures": 0
+  },
+  "previews": {
+    "script": "tests/preview_player.gd",
+    "resolutions": [
+      "960x540",
+      "1280x720",
+      "844x390"
+    ],
+    "failures": 0
+  },
+  "visual_review": [
+    "48 gender/look/tone combinations",
+    "32 authored poses",
+    "9 venue/stage layouts",
+    "prestige counters with six real hired bartenders",
+    "owner manual poses and closed venue"
+  ],
+  "physical_device_keyboard_touch": "not tested",
+  "published": false
+}

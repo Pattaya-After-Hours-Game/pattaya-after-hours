@@ -184,6 +184,9 @@ static func frame(canvas: CanvasItem, id: String, index: int, foot: Vector2, sca
 
 static func atlas_specs() -> Dictionary:
 	var specs := {"anong-walk":[Vector2(128,192),16],"anong-service":[Vector2(160,192),4],"patrons":[Vector2(160,192),4],"patrons-men":[Vector2(160,192),12],"nida":[Vector2(160,192),4],"monster":[Vector2(320,320),4]}
+	for gender in ["male","female"]:
+		for look in ["casual","tropical","smart","nightlife"]:
+			specs["owner-"+gender+"-"+look] = [Vector2(160,192),4]
 	specs["patrons-capybara"] = [Vector2(224,192),5]
 	specs["gabby"] = [Vector2(160,192),4]
 	for id in TalentContent.STAFF_TALENTS:

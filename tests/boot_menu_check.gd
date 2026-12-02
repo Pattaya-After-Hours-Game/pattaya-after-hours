@@ -21,6 +21,14 @@ func idle_at_menu(app: Control) -> void:
 	app._notification(MainLoop.NOTIFICATION_APPLICATION_RESUMED)
 	app._notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
 
+func create(test: SceneTree, app: Control) -> void:
+	if not app.character_mode.is_empty(): app.cancel_character()
+	test.use_button(app,"New Game")
+	test.check(app.character_mode=="new" and app.boot_menu,"New Game opens paused character creation")
+	app.character_editor.name_input.text = "Alex"
+	app.character_editor.name_input.text_changed.emit("Alex")
+	test.use_button(app,"Start game")
+
 func run(test: SceneTree) -> void:
 	for path in [Campaign.SAVE,Campaign.BACKUP]:
 		if FileAccess.file_exists(path): DirAccess.remove_absolute(path)
@@ -60,7 +68,7 @@ func run(test: SceneTree) -> void:
 	var state := JSON.stringify(app.model.s)
 	idle_at_menu(app)
 	test.check(JSON.stringify(app.model.s)==state and not FileAccess.file_exists(Campaign.SAVE),"Menu, pause, resume and exit never simulate or create a save")
-	test.use_button(app,"New Game")
+	create(test,app)
 	test.check(not app.boot_menu and app.show_tutorial_hint and app.model.s.cash==228,"New Game opens the fresh Blue Hour")
 	test.check(FileAccess.file_exists(Campaign.SAVE),"New Game persists immediately")
 	app.model.s.cash = 4321
@@ -79,20 +87,21 @@ func run(test: SceneTree) -> void:
 	state = JSON.stringify(app.model.s)
 	idle_at_menu(app)
 	test.check(JSON.stringify(app.model.s)==state and FileAccess.get_file_as_string(Campaign.SAVE)==saved and FileAccess.get_file_as_string(Campaign.BACKUP)==backup,"Waiting at boot leaves both saved files and model untouched")
-	test.use_button(app,"New Game")
+	create(test,app)
 	test.check(app.new_game_confirmation and FileAccess.get_file_as_string(Campaign.SAVE)==saved,"New Game warns before replacing existing progress")
 	test.check(app.title_screen.primary.text=="Cancel" and app.title_screen.primary.has_focus(),"Replacement confirmation defaults keyboard focus to Cancel")
 	test.use_button(app,"Cancel")
 	test.check(not app.new_game_confirmation and app.boot_menu,"Cancel returns to the boot menu")
-	test.use_button(app,"New Game")
+	create(test,app)
 	app._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
 	test.check(not app.new_game_confirmation,"Android back cancels replacement")
-	test.use_button(app,"New Game")
+	create(test,app)
 	var escape := InputEventAction.new()
 	escape.action = "ui_cancel"
 	escape.pressed = true
 	app._unhandled_key_input(escape)
-	test.check(not app.new_game_confirmation,"Escape cancels replacement")
+	test.check(not app.new_game_confirmation and app.character_mode=="new","Escape returns to the populated creator")
+	app.cancel_character()
 	test.use_button(app,"Resume")
 	test.check(not app.boot_menu and app.model.s.cash==4321 and app.model.s.day==7 and app.model.street.selected().equipment.pool==1,"Resume restores money, date and equipment")
 	var resumed := JSON.stringify(app.model.s)
@@ -109,7 +118,7 @@ func run(test: SceneTree) -> void:
 	test.check(app.model.s.cash==4321,"Resume recovers the backup")
 	close(app)
 	app = launch(test)
-	test.use_button(app,"New Game")
+	create(test,app)
 	test.use_button(app,"Erase progress & start new game")
 	test.check(not app.boot_menu and app.model.s.cash==228 and app.model.s.day==1 and app.model.street.selected().equipment.pool==0,"Confirmed New Game clears previous progress")
 	test.check(not FileAccess.file_exists(Campaign.BACKUP),"New Game removes the previous backup")
@@ -122,7 +131,7 @@ func run(test: SceneTree) -> void:
 	app = launch(test)
 	test.check(not app.resume_available and test.find_button(app,"Resume").disabled,"Unreadable primary with no backup disables Resume")
 	test.check(not Campaign.new().load_game(),"Corrupting the new save cannot resurrect the erased campaign")
-	test.use_button(app,"New Game")
+	create(test,app)
 	test.check(app.new_game_confirmation,"Even an unreadable existing save requires replacement confirmation")
 	test.use_button(app,"Erase progress & start new game")
 	# In-game restart uses the same replacement semantics.
@@ -130,7 +139,10 @@ func run(test: SceneTree) -> void:
 	app.save_state()
 	app.save_state()
 	app.restart()
-	app.restart()
+	app.character_editor.name_input.text = "Next owner"
+	app.character_editor.name_input.text_changed.emit("Next owner")
+	test.use_button(app,"Start game")
+	test.use_button(app,"Erase progress & start new game")
 	test.check(app.model.s.cash==228 and not FileAccess.file_exists(Campaign.BACKUP),"In-game restart also removes the erased backup")
 	saved = FileAccess.get_file_as_string(Campaign.SAVE)
 	app.start_tutorial()

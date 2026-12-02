@@ -34,6 +34,8 @@ func inspect_column(node: Node, id: String) -> void:
 		inspect_column(child,id)
 
 func fresh() -> void:
+	app.character_mode = ""
+	app.new_game_confirmation = false
 	app.model = Campaign.new(72)
 	app.boot_menu = false
 	app.drawer_open = false
@@ -82,6 +84,7 @@ func run() -> void:
 	app.render()
 	await capture("02-title-resume")
 	app.request_new_game()
+	app.submit_character({"name":"Alex","gender":"male","skin_tone":"medium","look":"casual"})
 	await capture("03-title-reset")
 	fresh()
 	await capture("04-opening")

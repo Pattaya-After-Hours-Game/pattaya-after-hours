@@ -88,6 +88,7 @@ func run() -> void:
 	check(saw_week and saw_rush and saw_flood and model.s.wins > 0,"Weekly ledger and anchor incidents")
 	load("res://tests/first_week_check.gd").new().run(self)
 	load("res://tests/prestige_check.gd").new().run(self)
+	await load("res://tests/player_profile_check.gd").new().run(self)
 	load("res://tests/finance_check.gd").new().run(self)
 	load("res://tests/street_check.gd").new().run(self)
 	load("res://tests/clock_check.gd").new().run(self)
@@ -169,7 +170,7 @@ func test_ui() -> void:
 	var app = load("res://main.tscn").instantiate()
 	root.add_child(app)
 	await process_frame
-	use_button(app,"New Game")
+	app.start_new_game()
 	check(app.show_tutorial_hint,"New players see the tutorial hint")
 	await process_frame
 	var badges := [app.upgrade_badge,app.event_badge,app.root_ui.get_node("TourBadge")]

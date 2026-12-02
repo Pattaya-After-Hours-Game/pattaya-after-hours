@@ -1,5 +1,8 @@
 extends Control
 
+const PlayerProfile = preload("res://scripts/player_profile.gd")
+const PlayerArt = preload("res://scripts/player_art.gd")
+const CharacterEditor = preload("res://scripts/character_editor.gd")
 const Campaign = preload("res://scripts/campaign.gd")
 const Content = preload("res://scripts/content.gd")
 const StreetContent = preload("res://scripts/street_content.gd")
@@ -63,6 +66,12 @@ var title_clock := 0.0
 var title_screen: Control
 var resume_available := false
 var new_game_confirmation := false
+var character_mode := ""
+var character_draft: Dictionary = {}
+var character_editor: Control
+var owner_pose := "idle"
+var owner_pose_left := 0.0
+var owner_pose_bar := -1
 var campaign_before_tutorial: Campaign
 var campaign_before_tuning: Campaign
 var tuning_open := false
@@ -273,6 +282,7 @@ func debug_report() -> String:
 	},"\t")
 
 func export_debug_report() -> void:
+	if not character_mode.is_empty(): return
 	if debug_exporter.active or (not boot_menu and model.street.catching_up()): return
 	debug_notice_timer.stop()
 	var timestamp := Time.get_datetime_string_from_system(true).replace(":","-")
@@ -287,9 +297,11 @@ func render_boot_menu() -> void:
 	title_screen.notice = message
 	if resume_available:
 		title_screen.campaign_summary = "Day %d · %s · %d venue%s" % [model.s.day,cash(model.street.finance.total()),model.s.street.bars.size(),"" if model.s.street.bars.size()==1 else "s"]
+	if model.s.has("player") and resume_available:
+		title_screen.campaign_summary = "%s · %s" % [model.s.player.name,title_screen.campaign_summary]
 	title_screen.resume_requested.connect(resume_game)
 	title_screen.new_game_requested.connect(request_new_game)
-	title_screen.confirm_requested.connect(start_new_game)
+	title_screen.confirm_requested.connect(confirm_character_game)
 	title_screen.cancel_requested.connect(cancel_new_game)
 	title_screen.sound_requested.connect(set_sound)
 	title_screen.skip_requested.connect(skip_title_intro)
@@ -322,12 +334,60 @@ func resume_game() -> void:
 
 func request_new_game() -> void:
 	if not boot_menu: return
-	if FileAccess.file_exists(Campaign.SAVE) or FileAccess.file_exists(Campaign.BACKUP):
-		new_game_confirmation = true
-		message = ""
-		render()
+	character_mode = "new"
+	character_draft = PlayerProfile.draft()
+	new_game_confirmation = false
+	message = ""
+	render()
+
+func can_edit_character() -> bool:
+	return not boot_menu and model.s.phase=="plan" and not model.street.catching_up() and campaign_before_tutorial==null and campaign_before_tuning==null and not is_instance_valid(fight) and not is_instance_valid(district) and not is_instance_valid(buffalo_derby) and event_game<0 and news_issue.is_empty() and not supplier_special_open and offline_notice==0
+
+func open_character() -> void:
+	if not can_edit_character() or not character_mode.is_empty(): return
+	character_mode = "edit"
+	character_draft = model.s.get("player",PlayerProfile.draft()).duplicate(true)
+	message = ""
+	render()
+
+func render_character() -> void:
+	character_editor = CharacterEditor.new()
+	character_editor.profile = character_draft.duplicate(true)
+	character_editor.creating = character_mode=="new"
+	character_editor.notice = message
+	character_editor.changed.connect(func(value: Dictionary) -> void: character_draft = value)
+	character_editor.submitted.connect(submit_character)
+	character_editor.cancelled.connect(cancel_character)
+	root_ui.add_child(character_editor)
+
+func submit_character(profile: Dictionary) -> void:
+	if character_mode.is_empty() or new_game_confirmation or not PlayerProfile.valid(profile): return
+	character_draft = profile.duplicate(true)
+	if character_mode=="new":
+		if FileAccess.file_exists(Campaign.SAVE) or FileAccess.file_exists(Campaign.BACKUP):
+			new_game_confirmation = true
+			message = ""
+			render()
+		else: start_new_game()
 	else:
-		start_new_game()
+		var error: int = model.update_player(character_draft)
+		if error != OK:
+			message = "Could not save your character (%d). Please try again." % error
+			render()
+			return
+		cancel_character()
+
+func confirm_character_game() -> void:
+	if boot_menu and character_mode=="new" and new_game_confirmation: start_new_game()
+
+func cancel_character() -> void:
+	if new_game_confirmation:
+		cancel_new_game()
+		return
+	character_mode = ""
+	character_draft = {}
+	message = ""
+	render()
 
 func cancel_new_game() -> void:
 	new_game_confirmation = false
@@ -336,13 +396,19 @@ func cancel_new_game() -> void:
 
 func start_new_game() -> void:
 	if updater_worker or campaign_before_tutorial != null or campaign_before_tuning != null: return
+	if character_mode=="new" and not PlayerProfile.valid(character_draft): return
 	var fresh := Campaign.new()
+	if character_mode=="new": fresh.s.player = character_draft.duplicate(true)
 	var error := fresh.save_game(true)
 	if error != OK:
 		message = "Could not start a new game: save failed (%d)." % error
 		render(true)
 		return
 	model = fresh
+	character_mode = ""
+	character_draft = {}
+	owner_pose_left = 0.0
+	owner_pose_bar = -1
 	boot_menu = false
 	new_game_confirmation = false
 	confirmation = false
@@ -468,7 +534,7 @@ func set_sound(refresh: bool = true) -> void:
 
 func save_state() -> void:
 	if is_instance_valid(debug_exporter) and debug_exporter.active: return
-	if boot_menu or campaign_before_tutorial != null or campaign_before_tuning != null: return
+	if boot_menu or not character_mode.is_empty() or campaign_before_tutorial != null or campaign_before_tuning != null: return
 	show_tutorial_hint = false
 	var error: int = model.save_game()
 	if error != OK: message = "Save failed (%d)." % error
@@ -531,6 +597,12 @@ func render(keep_scroll: bool = false) -> void:
 		if is_instance_valid(reputation_float): reputation_float.reparent(root_ui)
 		remove_child(previous_ui)
 		previous_ui.queue_free()
+	if not character_mode.is_empty() and not new_game_confirmation:
+		if is_instance_valid(city):
+			city.hide()
+			city.set_process(false)
+		render_character()
+		return
 	if boot_menu:
 		if is_instance_valid(city):
 			city.hide()
@@ -574,6 +646,8 @@ func render(keep_scroll: bool = false) -> void:
 	if not city.shotgun_shout.is_connected(tone): city.shotgun_shout.connect(tone)
 	city.duo_reaction = duo_reaction
 	city.service_flash = service_animation
+	city.player = model.s.get("player",{})
+	city.owner_pose = owner_pose if owner_pose_bar==int(model.s.street.selected) and owner_pose_left>0 else "idle"
 	city.night = model.s.phase in ["incident","fight","report","godzilla"]
 	var monster_state: String = model.s.night.get("godzilla","")
 	if city.godzilla.is_empty() and not monster_state.is_empty(): city.arrival_time = 0.0
@@ -714,6 +788,7 @@ func render(keep_scroll: bool = false) -> void:
 	walk.disabled = practicing or model.s.phase != "plan"
 	if not practicing:
 		bartender_hud()
+		owner_hud()
 		bar_fine_hud()
 		var afk := at_button(root_ui,Rect2(550,421,106,55),"AFK ON" if model.street.afk_enabled() else "AFK OFF",street_action.bind("afk"),model.street.afk_enabled())
 		afk.name = "AfkToggle"
@@ -984,6 +1059,24 @@ func capacity_hud() -> void:
 			stools.draw_rect(Rect2(origin+Vector2(5,2),Vector2(1,6)),tint)
 			stools.draw_rect(Rect2(origin+Vector2(2,5),Vector2(3,1)),tint))
 
+func owner_hud() -> void:
+	var profile: Dictionary = model.s.get("player",{})
+	var card := at_button(root_ui,Rect2(550,56,124,67),"",open_character)
+	card.name = "OwnerProfile"
+	card.disabled = not can_edit_character()
+	card.tooltip_text = "Your character · change your name and appearance"
+	var icon := TextureRect.new()
+	icon.position = Vector2(5,4)
+	icon.size = Vector2(42,40)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not profile.is_empty(): icon.texture = PlayerArt.portrait(profile)
+	card.add_child(icon)
+	abs_text(card,Rect2(50,11,70,24),"OWNER",11,GOLD)
+	var label := abs_text(card,Rect2(7,44,110,20),profile.get("name","Your character"),12,WHITE)
+	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+
 # Presentation only: deadlines, training and tips remain owned by the economy.
 func bartender_hud() -> void:
 	var bar: Dictionary = model.street.selected()
@@ -1220,6 +1313,11 @@ func close_stat_tip() -> void:
 	stat_tip_key = ""
 
 func _input(event: InputEvent) -> void:
+	if not character_mode.is_empty():
+		if event.is_action_pressed("ui_cancel"):
+			get_viewport().set_input_as_handled()
+			cancel_character()
+		return
 	if is_instance_valid(buffalo_derby): return
 	if not boot_menu and model.street.catching_up():
 		get_viewport().set_input_as_handled()
@@ -1810,6 +1908,7 @@ func click_shotgun(customer_id: int) -> void:
 	save_state()
 
 func street_action(id: String,index: int = 0, funded: bool = false, expected_price: int = -1) -> void:
+	if not character_mode.is_empty(): return
 	if campaign_before_tutorial != null:
 		if tutorial_step>=TUTORIAL_ACTIONS.size() or id!=TUTORIAL_ACTIONS[tutorial_step]: return
 		var bar: Dictionary = model.street.selected()
@@ -1826,9 +1925,14 @@ func street_action(id: String,index: int = 0, funded: bool = false, expected_pri
 		return
 	var sold_before := int(model.s.street.served)
 	var selected: Dictionary = model.street.selected()
+	var welcome_before := float(selected.welcome_ready)
 	var fridge_before := City.fridge_tier(selected)
 	message = model.street.fund_and_buy(id,index,expected_price) if funded else model.street.action(id,index)
 	if id=="serve" and model.s.street.served>sold_before: service_animation = 0.7
+	if (id=="serve" and model.s.street.served>sold_before) or (id in ["welcome","chat"] and float(selected.welcome_ready)>welcome_before):
+		owner_pose = id
+		owner_pose_left = 1.2
+		owner_pose_bar = int(model.s.street.selected)
 	var fridge_after := City.fridge_tier(selected)
 	if fridge_after>fridge_before:
 		message = "%s fridge · Level %d installed · +40 drink slots" % [selected.name,fridge_after]
@@ -3437,7 +3541,7 @@ func street_ui_state() -> Array:
 	return state
 
 func claim_away_time(now: int) -> void:
-	if is_instance_valid(fight): return
+	if is_instance_valid(fight) or not character_mode.is_empty(): return
 	var allow_afk := event_game<0 and campaign_before_tutorial==null and campaign_before_tuning==null
 	offline_notice = model.street.claim_offline(now,true,allow_afk)
 	if model.street.catching_up():
@@ -3475,7 +3579,7 @@ func process_catchup(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	if updater_worker or is_instance_valid(buffalo_derby) or is_instance_valid(fight): return
-	if application_suspended: return
+	if application_suspended or not character_mode.is_empty(): return
 	if is_instance_valid(debug_exporter) and debug_exporter.active: return
 	if boot_menu:
 		title_clock += maxf(0,delta)
@@ -3484,6 +3588,8 @@ func _process(delta: float) -> void:
 	if model.street.catching_up():
 		process_catchup(delta)
 		return
+	owner_pose_left = maxf(0.0,owner_pose_left-delta)
+	if is_instance_valid(city): city.owner_pose = owner_pose if owner_pose_left>0 and owner_pose_bar==int(model.s.street.selected) else "idle"
 	scene_clock += delta
 	service_animation = maxf(0,service_animation-delta)
 	if model.street.afk_enabled() and campaign_before_tutorial==null:
@@ -3589,12 +3695,10 @@ func ending_panel() -> void:
 	body("Till %s · Reserve %s · Due %s" % [cash(model.s.cash),cash(model.s.reserve),cash(model.s.debt)],WHITE)
 
 func restart() -> void:
-	if not confirmation:
-		confirmation = true
-		message = "Press again to replace this campaign."
-		render(true)
-		return
-	start_new_game()
+	if campaign_before_tutorial!=null or campaign_before_tuning!=null: return
+	boot_menu = true
+	resume_available = FileAccess.file_exists(Campaign.SAVE) or FileAccess.file_exists(Campaign.BACKUP)
+	request_new_game()
 
 func enter_buffalo_derby() -> void:
 	if boot_menu or model.s.phase != "plan" or campaign_before_tutorial != null or campaign_before_tuning != null:
@@ -3715,6 +3819,9 @@ func _notification(what: int) -> void:
 	var was_suspended := application_suspended
 	if what==NOTIFICATION_APPLICATION_PAUSED: application_suspended = true
 	if what==NOTIFICATION_APPLICATION_RESUMED: application_suspended = false
+	if not character_mode.is_empty():
+		if what==NOTIFICATION_WM_GO_BACK_REQUEST: cancel_character()
+		return
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST and is_instance_valid(debug_exporter) and debug_exporter.active: return
 	if boot_menu:
 		if what == NOTIFICATION_WM_GO_BACK_REQUEST:
@@ -3746,6 +3853,11 @@ func _notification(what: int) -> void:
 			close_drawer_layer()
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if not character_mode.is_empty():
+		if event.is_action_pressed("ui_cancel"):
+			get_viewport().set_input_as_handled()
+			cancel_character()
+		return
 	if is_instance_valid(buffalo_derby): return
 	if not boot_menu and model.street.catching_up(): return
 	if boot_menu:

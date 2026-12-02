@@ -33,8 +33,10 @@ func run() -> void:
 	app.render()
 	await capture(app,"title-resume")
 	app.request_new_game()
+	app.submit_character({"name":"Alex","gender":"male","skin_tone":"medium","look":"casual"})
 	await capture(app,"title-confirm")
 	app.cancel_new_game()
+	app.cancel_character()
 	app.model.s.day = 12345
 	app.model.s.cash = 123456789
 	app.render()

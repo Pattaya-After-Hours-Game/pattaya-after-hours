@@ -1,5 +1,32 @@
 # Testing and release checks
 
+## Player character creation — 2 December 2026
+
+The final combined `tools/test.sh` run completed with exit code 0 in 337.5 seconds,
+including branding compatibility, gameplay/save/UI regressions and every pacing
+suite. The final focused owner-profile run also returned zero failures. Rendered
+previews and routed pointer/touch/Back/Escape checks passed at 960×540, 1280×720
+and 844×390. All 48 appearances, the nine venue/stage layouts, populated prestige
+counters, manual poses and closures were visually inspected. Runtime manifest
+hashes/dimensions, local documentation links and `git diff --check` passed.
+
+`player_profile_check.gd` covers Unicode and invalid names, malformed optional
+schema-17 profiles, legacy saves, independent profile-save failure, failed
+new-game rename/backup restoration, persistence through copies and prestige,
+paused menu/editor/lifecycle handling, stale confirmations, normal opening
+resources and free editing/cancellation. It checks action poses, failed service,
+venue changes, closures, catch-up and practice restrictions. All 48 profile
+combinations load; mask checks assert non-skin pixels are unchanged.
+
+Updated boot/menu and pointer tests follow New Game → creator → replacement
+warning, preserving the separate intro-skip and existing gameplay regressions.
+`preview_player.gd` drives pointer/touch controls and Back/Escape, captures all
+48 combinations, all nine venue/stage combinations, populated prestige counters,
+four poses and closure. Run through `tools/preview-art.sh`; use
+`PATTAYA_PREVIEW_RESOLUTION=1280x720` or `844x390` for other layouts.
+Physical-device touch, software-keyboard and native desktop platform playtests
+remain separate from routed engine input and rendered previews.
+
 ## Pattaya Kings branding — 2 December 2026
 
 The full pinned Godot 4.7.2 `tools/test.sh` completed successfully, including

@@ -1,5 +1,22 @@
 # Current implementation and release handoff
 
+## Player character creation — 2 December 2026
+
+Adds paused New Game character creation, optional validated schema-17 owner
+profiles, free in-game editing, eight new pixel-art presets and six skin tones.
+The owner appears beside Anong with successful-manual-action poses and persists
+through prestige. Missing profiles keep old campaigns unchanged until edited.
+Drafts do not run the economy or save; failed saves retain the prior campaign.
+See [player guidance](PLAYER_GUIDE.md#your-character), [implementation](../DEVELOPMENT.md#player-profiles--2-december-2026)
+and [verification](TESTING.md#player-character-creation--2-december-2026).
+
+Implemented in shared main from `a2f3902`, preserving the existing UI-help edits
+and concurrent Pattaya Kings branding work. Publication is not implied by the
+working-tree implementation; use the release workflow for download status.
+The combined isolated suite completed with exit code 0, and owner previews/input
+checks passed at all three documented sizes. Physical-device keyboard/touch play
+remains unverified. No release was published by this task.
+
 ## Pattaya Kings rebrand — 2 December 2026
 
 The game now presents Pattaya Kings with a generated transparent neon crown

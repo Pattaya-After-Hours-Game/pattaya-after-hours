@@ -1,5 +1,12 @@
 # Customer economy
 
+## Cosmetic owner profiles — 2 December 2026
+
+Player name, gender, skin tone and outfit are cosmetic. Creating or editing a
+profile pauses live processing and grants no cash, stock, visitors, staff,
+training or service. The saved profile persists through prestige. In-room owner
+poses reflect successful manual actions and never settle sales or change timers.
+
 The 2 December 2026 Pattaya Kings rebrand changes presentation only. The festival
 is displayed as **Pattaya Kings Street Festival**; its internal event identity,
 gates, costs, rewards and saved completion remain unchanged. No economy or save

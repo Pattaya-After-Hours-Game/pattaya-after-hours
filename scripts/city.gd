@@ -1,4 +1,5 @@
 extends Control
+const PlayerArt = preload("res://scripts/player_art.gd")
 const Art = preload("res://scripts/art.gd")
 const Economy = preload("res://scripts/economy.gd")
 const Content = preload("res://scripts/street_content.gd")
@@ -45,6 +46,8 @@ var bars: Array = []
 var selected_bar := 0
 var street_event: Dictionary = {}
 
+var player: Dictionary = {}
+var owner_pose := "idle"
 var service_flash := 0.0
 var fridge_install_flash := 0.0
 var fridge_capacity := 1
@@ -163,6 +166,8 @@ func _draw() -> void:
 	if prestige>0:
 		var counter := Art.prestige_counter(prestige)
 		Art.frame(self,"anong-service",3 if service_flash>0 and not closed else 0,Vector2(counter.position.x+32,counter.end.y-12),person_scale(counter.end.y-12))
+		if not player.is_empty():
+			PlayerArt.frame(self,player,owner_state(bar),Vector2(counter.position.x+92,counter.end.y-12),person_scale(counter.end.y-12))
 	# Reuse the bar fronts from the same production plate to hide staff legs.
 	# Customers are drawn afterwards, on the public side of the counter.
 	if backdrop:
@@ -230,6 +235,8 @@ func _draw() -> void:
 	# Anong remains available at the service position even before the first hire.
 	var idle := 0 if service_flash <= 0 or closed else 3
 	if prestige==0: Art.frame(self,"anong-service",idle,Vector2(817,418),person_scale(418),false,Vector2.ZERO,Color.WHITE,Vector2(1,1+.005*sin(clock*2)))
+	if prestige==0 and not player.is_empty():
+		PlayerArt.frame(self,player,owner_state(bar),Vector2(747,418),person_scale(418))
 	# Leave the cabinet and its lower drawer visible beside Anong.
 	if prestige==0: Art.image(self,"counter",Rect2(650,344,198 if tier>=0 else 310,92))
 	if tier==4 and fridge_install_flash>0: _draw_fridge_frost()
@@ -404,6 +411,9 @@ func update_customer_motion(delta: float) -> void:
 	CustomerRoutine.update(bar,records,delta,first_view or changed_view,now)
 	if not held.is_empty() and records.has(reacting_id): records[reacting_id] = held
 
+func owner_state(bar: Dictionary) -> String:
+	return owner_pose if Economy.trading(bar,int(street_state.get("minute",720))) else "idle"
+
 func scene_people(bar: Dictionary) -> Array:
 	var people: Array = []
 	if not Economy.trading(bar,int(street_state.get("minute",720))): return people
@@ -434,7 +444,8 @@ func scene_people(bar: Dictionary) -> Array:
 			# Service positions follow each venue's illustrated counters.
 			if int(bar.get("prestige_level",0))>0:
 				var counter := Art.prestige_counter(int(bar.prestige_level))
-				foot = Vector2(counter.position.x+90+(bartender_index%6)*(counter.size.x-120)/5,counter.end.y-12)
+				var first := 150 if not player.is_empty() else 90
+				foot = Vector2(counter.position.x+first+(bartender_index%6)*(counter.size.x-first-30)/5,counter.end.y-12)
 			elif kind==0:
 				var stations: Array = [280,360,440,520,705,785] if stage==1 else [475,540,605,670,735,800]
 				foot = Vector2(stations[bartender_index%6],340)

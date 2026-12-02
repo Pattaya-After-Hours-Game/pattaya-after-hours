@@ -100,8 +100,10 @@ func run() -> void:
 	app.resume_available = true
 	await capture(app,"boot-resume")
 	app.request_new_game()
+	app.submit_character({"name":"Alex","gender":"male","skin_tone":"medium","look":"casual"})
 	await capture(app,"boot-confirm")
 	app.cancel_new_game()
+	app.cancel_character()
 	app.resume_game()
 	app.show_tutorial_hint = true
 	app.model = Campaign.new(72)

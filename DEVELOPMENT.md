@@ -1,5 +1,28 @@
 # Developer setup and handover
 
+## Player profiles — 2 December 2026
+
+`player_profile.gd` defines stable gender/look/tone IDs, the six three-shade skin
+palettes and validation. Optional schema-17 `player` is exactly a dictionary of
+`name`, `gender`, `skin_tone`, `look` strings. Names are trimmed, 1–24 Unicode
+codepoints and exclude control/bidi-format characters. Missing profiles stay
+missing; invalid present profiles use the normal invalid-save/backup path.
+`Campaign.update_player` saves an independent candidate before changing the live
+identity, leaving business state and RNG intact. Prestige copies this profile.
+
+`character_editor.gd` receives a draft and emits changed/submitted/cancelled;
+it never receives a campaign. Main pauses processing, save hooks and lifecycle
+claims during creation/editing. Replacement confirmation follows submission and
+returns to the draft on cancellation. New-game backup staging restores the old
+backup if the primary rename fails. Confirm callbacks reject stale repeats.
+Internal `start_new_game()` remains available to isolated fixtures; player-facing
+New Game and restart paths go through the creator.
+
+`player_art.gd` caches skin-mask palette variants for both UI and room sprites.
+City draws the owner at the co-owner counter, reserving space before prestige
+bartender stations. Disposable manual-action feedback never modifies the model.
+Generated sources, packing and exact prompts are in [the art notes](art/README.md#player-character-art--2-december-2026).
+
 ## Prestige implementation — 29 November 2026
 
 `prestige.gd` supplies pure career quotes, collection, objectives and bounded star

@@ -1,5 +1,32 @@
 # Running your first bar
 
+## Your character
+
+![Character creator](character-creator.png)
+
+New Game opens **Create your character** before anything is saved or starts
+trading. Enter a name (1–24 characters; surrounding spaces are trimmed), choose
+Male or Female, select one of six skin tones, then choose Casual, Tropical,
+Smart owner or Nightlife. Each preset includes a hairstyle and outfit. The large
+preview, portrait and look cards update immediately; appearance has no bonuses.
+
+**Start game** saves your new owner and opens the Blue Hour. If a campaign already
+exists, a separate warning asks before replacing it. Cancel returns to your
+populated draft; Back leaves the existing campaign intact. A save error keeps
+your draft available to retry.
+
+During normal play, tap your portrait/name beside **Bartenders** to open
+**Your character**. Existing players see this entry even without a profile.
+Edits are free: Save changes applies them, Cancel/Back/Escape discards them.
+The street pauses while the editor is open. Catch-up, practice and interactive
+minigames must finish before editing. Your identity carries into new prestige
+seasons, and your name appears in the saved-game summary.
+
+The owner stands alongside Anong in the selected venue. Successful manual
+Serve, Welcome and Chat briefly change their pose. Staff sales, failed actions
+and closed venues do not trigger those poses. Appearance does not add staff,
+customers, wages, service capacity or income.
+
 ## Reading the menus
 
 To help debug a problem, tap the version number at the bottom right. Choose a

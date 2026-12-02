@@ -2,6 +2,7 @@ extends RefCounted
 
 const CASH_ACTION_COSTS := {"repair":500,"cool":680,"reserve":500,"paper":330,"rival":420}
 
+const PlayerProfile = preload("res://scripts/player_profile.gd")
 const C = preload("res://scripts/content.gd")
 const SAVE = "user://campaign.json"
 const BACKUP = "user://campaign.backup"
@@ -791,6 +792,7 @@ func start_next_season(theme: String, expected_season: int) -> String:
 	# and RNG untouched; rewards and the new run commit in the same save file.
 	var next = new(maxi(1,posmod(int(s.street.economy_seed)+int(next_career.season)*104729,2147483646)))
 	next.s.career = next_career
+	if s.has("player"): next.s.player = s.player.duplicate(true)
 	next.s.cash = Prestige.starting_cash(next_career)
 	next.s.street.bars[0].prestige_level = int(next_career.season)-1
 	next.s.street.bars[0].name = Prestige.room_name(int(next_career.season))
@@ -820,6 +822,20 @@ func start_next_season(theme: String, expected_season: int) -> String:
 	street.tour_manager_requested.connect(tour_manager_tick)
 	return "Season %d opened · %s. Your trained crew is waiting in Team → Career roster." % [s.career.season,Prestige.room_name(s.career.season)]
 
+func update_player(profile: Dictionary) -> int:
+	if is_sandbox or s.get("practice",false) or not PlayerProfile.valid(profile): return ERR_INVALID_PARAMETER
+	var candidate = new(1)
+	candidate.s = s.duplicate(true)
+	candidate.rng.state = rng.state
+	candidate.s.player = profile.duplicate(true)
+	var error: int = candidate.save_game()
+	if error != OK: return error
+	# Keep the live street and its visual routes; only identity and checkpoint metadata change.
+	s.player = candidate.s.player
+	s.street.last_seen = candidate.s.street.last_seen
+	s.rng = candidate.s.rng
+	return OK
+
 func save_game(replace_campaign: bool = false) -> int:
 	s.street.last_seen = maxi(int(s.street.last_seen),int(Time.get_unix_time_from_system()))
 	s.rng = str(rng.state)
@@ -831,14 +847,20 @@ func save_game(replace_campaign: bool = false) -> int:
 	var error := file.get_error()
 	file.close()
 	if error != OK: return error
-	# A new run must not leave the erased campaign available for backup recovery.
-	if replace_campaign and FileAccess.file_exists(BACKUP):
-		error = DirAccess.remove_absolute(BACKUP)
+	# Stage the old backup without destroying it before the new primary commits.
+	var staged := BACKUP+".replacing"
+	var had_backup := replace_campaign and FileAccess.file_exists(BACKUP)
+	if had_backup:
+		error = DirAccess.rename_absolute(BACKUP,staged)
 		if error != OK: return error
 	elif not replace_campaign and FileAccess.file_exists(SAVE) and _read(SAVE) is Dictionary:
 		error = DirAccess.copy_absolute(SAVE, BACKUP)
 		if error != OK: return error
-	return DirAccess.rename_absolute(temporary,SAVE)
+	error = DirAccess.rename_absolute(temporary,SAVE)
+	if had_backup:
+		if error != OK: DirAccess.rename_absolute(staged,BACKUP)
+		else: DirAccess.remove_absolute(staged)
+	return error
 
 func _valid_tip_bonus(value: Variant, visits: Variant, bar: Dictionary) -> bool:
 	# Matched-drink bonuses are per visit; Gabby's existing bonus is per sale,
@@ -865,6 +887,7 @@ func _read(path: String) -> Variant:
 	if json.parse(FileAccess.get_file_as_string(path)) != OK: return null
 	var parsed: Variant = json.data
 	var seen_talents := {}
+	if parsed is Dictionary and parsed.has("player") and not PlayerProfile.valid(parsed.player): return null
 	if parsed is Dictionary and int(parsed.get("version",0)) in [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] and parsed.has("staff") and parsed.has("phase"):
 		for key in ["cash","level","venue","day","weekly","night","log","rng"]:
 			if not parsed.has(key): return null

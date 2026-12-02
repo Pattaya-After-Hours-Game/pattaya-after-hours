@@ -1,5 +1,30 @@
 # Blue Hour production art
 
+## Player character art — 2 December 2026
+
+Eight original adult owner sets provide Male/Female × Casual/Tropical/Smart
+owner/Nightlife, each with idle, pouring, greeting and chatting poses. Sources
+were created through built-in ImageGen using `anong-service.png` as a style
+reference; no existing cast artwork was replaced. Exact prompts and reference
+roles are in [player-characters.json](recipes/player-characters.json).
+
+`tools/prepare_player_characters.py` packs the retained sources into 160×192
+cells (four per atlas), with the production alpha cutoff of 160, nearest-neighbour
+scaling and a four-pixel foot baseline. Portraits are enlarged bust crops from
+the same idle art. [Packing metadata](recipes/player-packing.json) records source
+cuts and pivots; [pose review](player-pose-review.png) shows the eight sets.
+
+Cool-hued clothing/hair and warm skin make skin-only masks deterministic. Each
+mask encodes shadow/midtone/highlight indices, preserving alpha, dark outlines,
+eyes, clothing and hair. Six palettes are shared by portraits, creation previews
+and gameplay via `player_art.gd`. Runtime PNG dimensions and hashes live in the
+existing manifest. Authoring sources remain excluded from exports.
+
+```sh
+python3 tools/prepare_player_characters.py
+PATTAYA_PREVIEW_SCRIPT=tests/preview_player.gd tools/preview-art.sh /tmp/pattaya-player-preview
+```
+
 ## Pattaya Kings branding — 2 December 2026
 
 The [brand pack](brand/README.md) supplies the generated neon crown wordmark,

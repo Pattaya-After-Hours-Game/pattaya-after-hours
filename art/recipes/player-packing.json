@@ -1,0 +1,346 @@
+{
+  "owner-male-casual": {
+    "source": "art/sources/owner-male-casual.png",
+    "cuts": [
+      [
+        179,
+        59,
+        377,
+        675
+      ],
+      [
+        674,
+        59,
+        902,
+        675
+      ],
+      [
+        1226,
+        59,
+        1482,
+        675
+      ],
+      [
+        1762,
+        59,
+        2046,
+        675
+      ]
+    ],
+    "cell": [
+      160,
+      192
+    ],
+    "frames": [
+      "idle",
+      "serve",
+      "welcome",
+      "chat"
+    ],
+    "pivot": [
+      80,
+      188
+    ]
+  },
+  "owner-male-tropical": {
+    "source": "art/sources/owner-male-tropical.png",
+    "cuts": [
+      [
+        166,
+        41,
+        374,
+        683
+      ],
+      [
+        671,
+        42,
+        915,
+        683
+      ],
+      [
+        1240,
+        41,
+        1487,
+        683
+      ],
+      [
+        1788,
+        42,
+        2085,
+        683
+      ]
+    ],
+    "cell": [
+      160,
+      192
+    ],
+    "frames": [
+      "idle",
+      "serve",
+      "welcome",
+      "chat"
+    ],
+    "pivot": [
+      80,
+      188
+    ]
+  },
+  "owner-male-smart": {
+    "source": "art/sources/owner-male-smart.png",
+    "cuts": [
+      [
+        166,
+        58,
+        366,
+        679
+      ],
+      [
+        672,
+        57,
+        907,
+        679
+      ],
+      [
+        1237,
+        57,
+        1485,
+        679
+      ],
+      [
+        1784,
+        57,
+        2059,
+        679
+      ]
+    ],
+    "cell": [
+      160,
+      192
+    ],
+    "frames": [
+      "idle",
+      "serve",
+      "welcome",
+      "chat"
+    ],
+    "pivot": [
+      80,
+      188
+    ]
+  },
+  "owner-male-nightlife": {
+    "source": "art/sources/owner-male-nightlife.png",
+    "cuts": [
+      [
+        164,
+        50,
+        364,
+        680
+      ],
+      [
+        673,
+        50,
+        906,
+        680
+      ],
+      [
+        1236,
+        50,
+        1482,
+        680
+      ],
+      [
+        1780,
+        52,
+        2067,
+        680
+      ]
+    ],
+    "cell": [
+      160,
+      192
+    ],
+    "frames": [
+      "idle",
+      "serve",
+      "welcome",
+      "chat"
+    ],
+    "pivot": [
+      80,
+      188
+    ]
+  },
+  "owner-female-casual": {
+    "source": "art/sources/owner-female-casual.png",
+    "cuts": [
+      [
+        182,
+        55,
+        360,
+        669
+      ],
+      [
+        702,
+        54,
+        904,
+        669
+      ],
+      [
+        1252,
+        55,
+        1477,
+        669
+      ],
+      [
+        1806,
+        55,
+        2058,
+        669
+      ]
+    ],
+    "cell": [
+      160,
+      192
+    ],
+    "frames": [
+      "idle",
+      "serve",
+      "welcome",
+      "chat"
+    ],
+    "pivot": [
+      80,
+      188
+    ]
+  },
+  "owner-female-tropical": {
+    "source": "art/sources/owner-female-tropical.png",
+    "cuts": [
+      [
+        179,
+        55,
+        385,
+        672
+      ],
+      [
+        718,
+        53,
+        915,
+        672
+      ],
+      [
+        1238,
+        56,
+        1489,
+        673
+      ],
+      [
+        1780,
+        56,
+        2061,
+        673
+      ]
+    ],
+    "cell": [
+      160,
+      192
+    ],
+    "frames": [
+      "idle",
+      "serve",
+      "welcome",
+      "chat"
+    ],
+    "pivot": [
+      80,
+      188
+    ]
+  },
+  "owner-female-smart": {
+    "source": "art/sources/owner-female-smart.png",
+    "cuts": [
+      [
+        201,
+        51,
+        372,
+        679
+      ],
+      [
+        701,
+        51,
+        908,
+        679
+      ],
+      [
+        1235,
+        48,
+        1469,
+        679
+      ],
+      [
+        1790,
+        51,
+        2039,
+        679
+      ]
+    ],
+    "cell": [
+      160,
+      192
+    ],
+    "frames": [
+      "idle",
+      "serve",
+      "welcome",
+      "chat"
+    ],
+    "pivot": [
+      80,
+      188
+    ]
+  },
+  "owner-female-nightlife": {
+    "source": "art/sources/owner-female-nightlife.png",
+    "cuts": [
+      [
+        192,
+        53,
+        375,
+        684
+      ],
+      [
+        707,
+        53,
+        925,
+        684
+      ],
+      [
+        1233,
+        53,
+        1461,
+        684
+      ],
+      [
+        1774,
+        53,
+        2031,
+        684
+      ]
+    ],
+    "cell": [
+      160,
+      192
+    ],
+    "frames": [
+      "idle",
+      "serve",
+      "welcome",
+      "chat"
+    ],
+    "pivot": [
+      80,
+      188
+    ]
+  }
+}

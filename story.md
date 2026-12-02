@@ -7,6 +7,10 @@ are documented below; future hooks are ideas, not shipped quests.
 
 ## You came here to relax
 
+The owner is yours to name and style: Male or Female, six skin tones and four
+hairstyle/outfit choices each. This identity stays with your career across seasons;
+Anong remains your co-owner and the business rules are the same for everyone.
+
 You and Anong have taken over **The Blue Hour**, a tired beer bar with six stools,
 a warm fridge and a battered neon sign.
 

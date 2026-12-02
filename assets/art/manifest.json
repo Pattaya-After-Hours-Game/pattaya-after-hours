@@ -1670,5 +1670,261 @@
       448
     ],
     "sha256": "3549c50315c529c9554f7adcb03746898205f5d4bfefdf1288078d47326dc2bb"
+  },
+  "owner-female-casual": {
+    "file": "res://assets/art/owner-female-casual.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "746fc7069e68e8fcc21ec177f5f26ca8be0f9633bd9789a3467cd101f3357fad"
+  },
+  "owner-female-casual-skin": {
+    "file": "res://assets/art/owner-female-casual-skin.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "3d2397d7817ca04e45f38bf9b7d6759dee9ff7e3d37d00165c879385095a0cf7"
+  },
+  "owner-female-nightlife": {
+    "file": "res://assets/art/owner-female-nightlife.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "e71bcfa4c651678f6b82c465fff98bb373b43d4a8be2ebc3720ffe7f5afb780b"
+  },
+  "owner-female-nightlife-skin": {
+    "file": "res://assets/art/owner-female-nightlife-skin.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "c173ac59bd3ccf4aebb7b0db8328eecbe1764a8a612a88194796de51e758f14c"
+  },
+  "owner-female-smart": {
+    "file": "res://assets/art/owner-female-smart.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "153c98631f86c6da0040d7e45cb50865e45a8b43490023a28fdb1a3133838c88"
+  },
+  "owner-female-smart-skin": {
+    "file": "res://assets/art/owner-female-smart-skin.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "41430ad98065cd0ca0a12e163105fc09dba7caeac1a7fd0cddd0c58ea58438d0"
+  },
+  "owner-female-tropical": {
+    "file": "res://assets/art/owner-female-tropical.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "058050e8df15134eab5af4dfa9f6d14f9116d28fa05ad46d478bd7e33af90a84"
+  },
+  "owner-female-tropical-skin": {
+    "file": "res://assets/art/owner-female-tropical-skin.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "e15b5fdf1d9903604d3b671d2453d546e7e3dadff1b98f6408107dfadbc8e05b"
+  },
+  "owner-male-casual": {
+    "file": "res://assets/art/owner-male-casual.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "8765ee19f226f977d612aa9d6b49bd59e7e57d4f6e59ce8fd9f00c7b0f7a22b3"
+  },
+  "owner-male-casual-skin": {
+    "file": "res://assets/art/owner-male-casual-skin.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "977077d15e4c826abb5f9c15f3d7b2e9695d54c736cd269528f4076df7b23e44"
+  },
+  "owner-male-nightlife": {
+    "file": "res://assets/art/owner-male-nightlife.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "06364beb154617e1603075a530f12824b4c009ec824733e53bfe8e3539c9f20e"
+  },
+  "owner-male-nightlife-skin": {
+    "file": "res://assets/art/owner-male-nightlife-skin.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "104a740cfc75a837ce4f4262a97990bedcd60f97f905135492502e24cba7bbb8"
+  },
+  "owner-male-smart": {
+    "file": "res://assets/art/owner-male-smart.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "92e6f7a55024e718bb4f54214f7b4a1a8a3974fd181a0774677f816a6abaedd8"
+  },
+  "owner-male-smart-skin": {
+    "file": "res://assets/art/owner-male-smart-skin.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "8724a5140cb31ab7180e8f1b340d5d9944e78d3e25fafea4f8183301b79dfd5a"
+  },
+  "owner-male-tropical": {
+    "file": "res://assets/art/owner-male-tropical.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "1c8444af97291cebb238c1824bc515080350840d39dc7b11fb9ce068a188761f"
+  },
+  "owner-male-tropical-skin": {
+    "file": "res://assets/art/owner-male-tropical-skin.png",
+    "size": [
+      640,
+      192
+    ],
+    "sha256": "d44e35c4c9147edbcd405e3731a3f9ebf9d776aa567b5de9689585b847aa5f7e"
+  },
+  "portrait-owner-female-casual": {
+    "file": "res://assets/art/portrait-owner-female-casual.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "58508293353e1f0b902ea42366d78d8d8c6418c7d9ca218ceac27186c5c32a2d"
+  },
+  "portrait-owner-female-casual-skin": {
+    "file": "res://assets/art/portrait-owner-female-casual-skin.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "a577b206e42b718c81b7fb27f573e065cd95eaa0309ccc95877da486121ad130"
+  },
+  "portrait-owner-female-nightlife": {
+    "file": "res://assets/art/portrait-owner-female-nightlife.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "c8de3f9e39676e4dc359b928d396419d2a9d265f474c778a1dff977c624a9a0d"
+  },
+  "portrait-owner-female-nightlife-skin": {
+    "file": "res://assets/art/portrait-owner-female-nightlife-skin.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "9e164b77d12a440827ab533e96ea6cd7ac64997c5d2dcd86e0d88ebd4024f02d"
+  },
+  "portrait-owner-female-smart": {
+    "file": "res://assets/art/portrait-owner-female-smart.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "7d64afeb9662140669529480eef31c10d830509d02f496bb6e4a71979ff70834"
+  },
+  "portrait-owner-female-smart-skin": {
+    "file": "res://assets/art/portrait-owner-female-smart-skin.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "115011da46fc376440e3f2755c4fd906479b1a6849aab9a3f8371d439322fdbf"
+  },
+  "portrait-owner-female-tropical": {
+    "file": "res://assets/art/portrait-owner-female-tropical.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "80bb6c777e5abe0a08703a9368e3b998163ca2a25cb462fa98d48af03dbbbfc0"
+  },
+  "portrait-owner-female-tropical-skin": {
+    "file": "res://assets/art/portrait-owner-female-tropical-skin.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "3583d8f88d8b6afe3216cdc8191beb53303be5b2de23f9b9e9943fd176fd752e"
+  },
+  "portrait-owner-male-casual": {
+    "file": "res://assets/art/portrait-owner-male-casual.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "d05644d7746cf7892496d3db8dbcb3ca7db0dc234f793a1d6f74f46dbae46060"
+  },
+  "portrait-owner-male-casual-skin": {
+    "file": "res://assets/art/portrait-owner-male-casual-skin.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "6376103e526294125938170d8fe2d0e23f20e870ef6daf7ab0bbd30a48c49b93"
+  },
+  "portrait-owner-male-nightlife": {
+    "file": "res://assets/art/portrait-owner-male-nightlife.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "f01901137f3312c051f449d4cd6135bdaf9a77604285910521410445234ffcfa"
+  },
+  "portrait-owner-male-nightlife-skin": {
+    "file": "res://assets/art/portrait-owner-male-nightlife-skin.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "ea0f20867faf1b4dd390edeccf66e13f9549281ef837ffe7bef72afd5fc125e6"
+  },
+  "portrait-owner-male-smart": {
+    "file": "res://assets/art/portrait-owner-male-smart.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "7c219d881b47cdb4df19eabf2bc65eacfd94ff218ce640af1e5db768e7fa1943"
+  },
+  "portrait-owner-male-smart-skin": {
+    "file": "res://assets/art/portrait-owner-male-smart-skin.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "175364930aae00b66ffdf70c1262f125d1ebc3b50ce9b6708355ae05dafa363b"
+  },
+  "portrait-owner-male-tropical": {
+    "file": "res://assets/art/portrait-owner-male-tropical.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "be6965711b8a1dfb40fe116109c1619f138f737c1e23e78872cdeade160c60b1"
+  },
+  "portrait-owner-male-tropical-skin": {
+    "file": "res://assets/art/portrait-owner-male-tropical-skin.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "55642daf6e687d4f21ae545808149c918514e8965e7693ccbe1653409a825731"
   }
 }
