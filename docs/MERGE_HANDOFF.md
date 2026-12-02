@@ -1,5 +1,14 @@
 # Current implementation and release handoff
 
+## AFK two-hour limit — 2 December 2026
+
+Normal AFK trading pauses after 7,200 real seconds without input. The saved
+window covers both foreground and background trading. Android uses a local
+notification when permission is granted. Returning clears the reminder and
+starts a fresh window after catch-up. The Gradle export retains the existing
+Android package and signing identity.
+See [verification](TESTING.md#afk-two-hour-limit--2-december-2026).
+
 ## Browser game and PattayaKings.com — 2 December 2026
 
 Implements the owner-authorised full browser game and landing page on the
@@ -84,9 +93,9 @@ Main's release workflow must finish before public downloads contain this feature
 
 ## Background AFK continuation — 29 November 2026
 
-User requested the full AFK game while a phone is minimised, superseding the
-previous AFK-offline exclusion. Returning with AFK enabled now catches up at most
-eight hours through ordinary model steps, including days, trading, contracts,
+User requested the full AFK game while a phone is minimised. This originally
+allowed eight hours and now uses the two-hour AFK window described above.
+Catch-up uses ordinary model steps, including days, trading, contracts,
 incidents, tips and nightly cleanup. It does not also pay the manager estimate.
 AFK-off retains its old conservative projection and paused calendar/contracts.
 Menus wait for Resume and explicit minigames/decisions remain paused.

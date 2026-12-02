@@ -69,10 +69,12 @@ The [seating/six-pack/promoter design](design/PROMOTER_CAPACITY_PLAN.md) is
 implemented. Its initial forecast examples are analytical estimates; measured
 campaign outcomes appear below.
 
-## Background AFK continuation — 29 November 2026
+## AFK continuation
 
-AFK enabled in normal plan play now catches up the complete street on return,
-using the same one-second live steps for at most eight hours of wall time.
+Normal plan play with AFK enabled can advance for 7,200 real seconds without
+player input, including time in the foreground. Once the window expires, the
+street pauses. Catch-up on return uses one-second live steps through the saved
+deadline. Returning to play opens a fresh window.
 Calendar days, real customers/orders, FIFO stock, wages, rent, tips, staff
 contracts, automatic responses, celebrations, tours, chapters and nightly skips
 advance together. Existing money funds normal costs and renewals; closures and

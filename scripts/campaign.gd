@@ -910,6 +910,8 @@ func _read(path: String) -> Variant:
 						if key in ["training","audience_training","host_training","drinks_served"] and float(former[key])!=floorf(float(former[key])): return null
 			if data.has("hiring_seed") and (not _finite_number(data.hiring_seed,1,2147483646) or float(data.hiring_seed)!=floorf(float(data.hiring_seed))): return null
 			if data.has("afk") and not data.afk is bool: return null
+			if data.has("afk_until"):
+				if not data.get("afk",false) or not _finite_number(data.afk_until,0,1e15) or float(data.afk_until)!=floorf(float(data.afk_until)): return null
 			if data.has("afk_catchup"):
 				var pending: Variant = data.afk_catchup
 				if not pending is Dictionary: return null

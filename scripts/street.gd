@@ -4,6 +4,7 @@ const C = preload("res://scripts/street_content.gd")
 const Crew = preload("res://scripts/content.gd")
 const Economy = preload("res://scripts/economy.gd")
 const OFFLINE_CAP = 8 * 60 * 60
+const AFK_CAP = 2 * 60 * 60
 const SHIFT_SECONDS = 120
 const TOUR_UPDATE_SECONDS = 8
 var s: Dictionary
@@ -51,6 +52,11 @@ func _init(state: Dictionary, fresh: bool = false) -> void:
 	if not s.street.has("expired_tours"): s.street.expired_tours = {}
 	if not s.street.has("afk"): s.street.afk = false
 	if not s.street.has("afk_catchup"): s.street.afk_catchup = {}
+	var pending: Dictionary = s.street.afk_catchup
+	if int(pending.get("seconds",0))>AFK_CAP:
+		var completed := int(pending.seconds)-int(pending.remaining)
+		pending.remaining = maxi(0,AFK_CAP-completed)
+		pending.seconds = completed+int(pending.remaining)
 	s.street.merge({"tour_manager":0,"tour_manager_on":false})
 	var event: Dictionary = s.street.event
 	if event.get("id",-1)==C.RAT_PLAGUE and event.phase=="active":
@@ -257,6 +263,10 @@ func preparation_offer() -> Dictionary:
 func afk_enabled() -> bool:
 	return s.street.get("afk",false) and not s.get("practice",false)
 
+func afk_expiry() -> int:
+	var last_seen := int(s.street.last_seen)
+	return mini(int(s.street.get("afk_until",last_seen+AFK_CAP)),last_seen+AFK_CAP)
+
 func afk_status() -> String:
 	if not afk_enabled(): return "AFK off · incident responses and renewals are manual."
 	var event: Dictionary = s.street.event
@@ -299,6 +309,7 @@ func action(id: String, index: int = 0) -> String:
 		"afk":
 			if s.phase!="plan" or s.get("practice",false): return "Return to the live street to change AFK mode."
 			s.street.afk = not afk_enabled()
+			s.street.erase("afk_until")
 			result = "AFK on: affordable incidents and existing contracts are automatic. Purchased service and deliveries still do the trading." if afk_enabled() else "AFK off: incident responses and renewals are manual again."
 		"serve","regulars_club","stock","buy_drink","return_drink","hire","hire_career","hire_gabby","hire_daisy","end_contract","welcome","chat","action_upgrade","equipment","promotion","rota","role","open","close_and_count","recovery","host_drink","auto_host_drinks","bar_fine","train_host","auto_bar_fine","clean","emergency_stock","rehire","train_staff","train_audience","auto_serve":
 			result = economy.action(bar,id,index)
@@ -914,14 +925,17 @@ func catchup_step(seconds: int = 60) -> void:
 		record("Welcome back · AFK ran %dm %ds, day %d → %d. Shared money changed by ฿%d after trading, costs and renewals." % [report.seconds/60,report.seconds%60,report.start_day,report.end_day,report.net])
 
 func claim_offline(now: int, deferred: bool = false, allow_afk: bool = true) -> int:
-	if afk_enabled() and s.phase=="plan" and allow_afk:
-		var gap := maxi(0,now-int(s.street.last_seen))
-		s.street.last_seen = maxi(now,int(s.street.last_seen))
-		if gap>0:
+	if afk_enabled():
+		var last_seen := int(s.street.last_seen)
+		var expiry := afk_expiry()
+		s.street.last_seen = maxi(now,last_seen)
+		if s.phase!="plan" or not allow_afk: return 0
+		var allowance := maxi(0,AFK_CAP-int(s.street.afk_catchup.get("seconds",0)))
+		var added := clampi(mini(now,expiry)-last_seen,0,allowance)
+		if added>0:
 			if not catching_up():
 				s.street.afk_catchup = {"seconds":0,"remaining":0,"cash":int(s.cash),"day":int(s.day)}
 			var pending: Dictionary = s.street.afk_catchup
-			var added := mini(gap,OFFLINE_CAP-int(pending.seconds))
 			pending.seconds += added
 			pending.remaining += added
 			# The same absence must never also pay the manager projection.

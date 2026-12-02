@@ -36,7 +36,12 @@ func run() -> void:
 		push_error("AFK preview did not finish with calendar progress")
 		quit(1)
 		return
-	print("PASS · AFK catch-up progress and resumed street, day ",app.model.s.day)
+	app.model.s.street.afk_until = now-1
+	app._process(0.016)
+	await capture("afk-paused")
+	app.resume_afk()
+	await capture("afk-resumed")
+	print("PASS · AFK catch-up, timeout overlay and resumed street, day ",app.model.s.day)
 	app.queue_free()
 	await process_frame
 	quit()

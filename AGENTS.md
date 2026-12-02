@@ -323,7 +323,10 @@ comparison, never an action or payout. Keep all existing pacing acceptance bound
 ## Background AFK catch-up — 29 November 2026
 
 User-approved full AFK continuation supersedes earlier offline exclusions when
-AFK is enabled in normal plan play. On return, simulate up to eight hours using
+AFK is enabled in normal plan play. AFK pauses after 7,200 real seconds without
+player input across foreground and background. Returning to play starts a fresh
+window. Android schedules a local notification at expiry when permission is
+granted. On return, simulate only the unused part of the AFK window using
 the ordinary live ticks: calendar, actual orders/stock/costs, tips, contracts,
 automatic incident handling, parties and nightly cleanup all advance together.
 Do not also pay the offline manager estimate for that time. Existing shared cash
@@ -332,7 +335,8 @@ AFK-off retains conservative manager estimates, paused calendar/contracts and
 unseen events. Startup menus wait for Resume; practice and explicit interactive
 decisions remain paused. Catch-up is incremental and checkpointed; saved pending
 seconds must never replay after reload or repeated mobile resume notifications.
-Validate optional schema-17 afk_catchup/afk_report fields without migration gifts.
+Validate optional schema-17 afk_catchup/afk_report and afk_until fields without
+migration gifts. Keep completed work from old catch-up checkpoints.
 
 ## Prestige seasons — 29 November 2026
 

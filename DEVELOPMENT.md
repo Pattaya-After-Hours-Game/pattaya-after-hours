@@ -272,8 +272,11 @@ fields; loading grants nothing. No save-version bump is needed for these
 additive fields. `main.gd` presents the toggle, explanation and tutorial copy,
 and suppresses notices without creating transactions. Startup/update workers
 still return before all live work. `street.claim_offline` routes normal AFK plan
-state through `advance(1)` rather than `economy.offline`. The eight-hour cap
-applies to the whole pending catch-up. `main` requests deferred work, handles
+state through `advance(1)` rather than `economy.offline`. The two-hour AFK
+window spans foreground inactivity and absence. `street.afk_until` saves its
+wall-clock deadline; Resume starts a new window after catch-up. Old pending
+claims preserve completed work and stop queuing time past the new cap.
+`main` requests deferred work, handles
 it in eight-millisecond frame budgets and saves every two seconds plus ordinary
 checkpoints. Android pause suppresses foreground processing; duplicate resume
 notifications cannot claim elapsed foreground time.
@@ -442,12 +445,17 @@ export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
 "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
   --sdk_root="$ANDROID_HOME" \
   "platform-tools" "platforms;android-36" "build-tools;36.1.0"
+tools/prepare-android.sh
 mkdir -p dist
 godot-4.7.2 --headless --path . --export-debug Android dist/PattayaAfterHours-debug.apk
 ```
 
-The current preset uses prebuilt APK templates (`gradle_build/use_gradle_build=false`),
-so custom Gradle, NDK, and CMake setup is not needed for this workflow.
+The Android preset uses Gradle to include the AFK notification receiver.
+`tools/prepare-android.sh` installs the pinned Android source template into
+ignored `android/` and injects the local notification bridge. Gradle uses its
+bundled wrapper and the template’s native libraries. The release script runs
+the preparation automatically. Android schedules the alert without a server;
+notification permissions and battery settings control delivery.
 Godot creates a local debug keystore. A debug APK cannot update an installed
 release APK signed with a different key. Use a separate test device/profile
 when preserving an existing installation's data matters.

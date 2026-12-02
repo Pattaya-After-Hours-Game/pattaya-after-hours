@@ -21,6 +21,7 @@ if [ -n "${ANDROID_HOME:-}" ] && [ -n "${JAVA_HOME:-}" ]; then
 export/android/java_sdk_path = "$JAVA_HOME"
 export/android/android_sdk_path = "$ANDROID_HOME"
 CONFIG
+  tools/prepare-android.sh
   XDG_CONFIG_HOME="$prefs" "$godot_bin" --headless --path . --export-release Android "$out/PattayaAfterHours.apk"
 fi
 

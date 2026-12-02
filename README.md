@@ -339,8 +339,10 @@ normal event end: ฿450, or ฿1,200 for the festival, with no minigame prize.
 Unpaid Godzilla keeps its normal repair closure. AFK does not buy upgrades,
 leases, promotions or supplier specials. Your purchased service and delivery
 automation must still run a viable bar. **Events → About AFK mode** explains it.
-With AFK on, returning from a minimised or closed game catches up to eight hours
-through the same live rules: days advance, customers trade, tips settle, staff
+AFK pauses after two real hours without input, including time with the game
+minimised or closed. Android can notify you when the street stops earning if you
+allow notifications. Returning to play starts a fresh two-hour window. Catch-up
+simulates the time before the cutoff through the same live rules: days advance, customers trade, tips settle, staff
 contracts age and renew, and incidents resolve. The progress screen checkpoints
 unfinished work. This replaces the separate manager estimate; ordinary costs
 and renewals can spend existing cash. The setting defaults off, and the startup

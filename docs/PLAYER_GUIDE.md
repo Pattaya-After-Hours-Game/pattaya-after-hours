@@ -102,9 +102,12 @@ that you closed or that ran out of cash. Set up sustainable staff and delivery
 automation before leaving it running.
 
 Turn AFK off any time during normal street play. The setting is saved, defaults
-off for existing and new campaigns. When you return from a minimised or closed
-game with AFK on, a progress screen catches up to eight hours of the full street:
-days, real trading, nightly tips and cleanup, contracts and automatic incidents.
+off for new campaigns. AFK pauses after two real hours without input. When you
+return from a minimised or closed game, catch-up simulates only the time before
+that cutoff, including days, trading, tips, cleanup, contracts and incidents.
+Returning to play starts a fresh two-hour window. If you left the game on
+screen, use **Resume trading**. On Android, allow notifications to get an alert
+when the street stops earning. The device may deliver the alert after the cutoff.
 It uses your existing automation and can spend your shared balance on normal
 costs and renewals. You receive no additional manager estimate for that time.
 Progress saves along the way and resumes after an interruption. The startup

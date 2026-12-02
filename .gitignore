@@ -15,3 +15,6 @@ __pycache__/
 
 # Local Cloudflare development state
 .wrangler/
+
+# Generated Godot Android Gradle project
+/android/

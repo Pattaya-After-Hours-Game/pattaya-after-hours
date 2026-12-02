@@ -1,5 +1,21 @@
 # Testing and release checks
 
+## AFK two-hour limit — 2 December 2026
+
+`afk_offline_check.gd` exercises the 7,200-second cap, one window across active
+and suspended AFK, interrupted catch-up, saved deadline validation, and old
+eight-hour checkpoints. It also checks the foreground pause and Resume
+controls, one reminder per pause, and cancellation on return. The full
+Godot 4.7.2 suite including the pacing checks passed.
+
+The AFK catch-up and pause screens were previewed at 960×540 and 844×390. Android debug
+and locally signed release APKs exported successfully with the notification
+permission and receiver. An API 35 emulator with a 30-second QA window verified
+the permission prompt, delivery after Android reclaimed the game's process,
+and reopening from the notification. The production-duration build scheduled
+the reminder at the two-hour deadline and canceled it on an early return.
+Physical Android hardware remains unverified.
+
 ## Browser game and website — 2 December 2026
 
 The complete isolated `tools/test.sh` suite passed after the browser adapter,

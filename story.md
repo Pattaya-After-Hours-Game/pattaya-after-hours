@@ -578,8 +578,8 @@ training and rota. Bo's paid patrol now finds the last rats; without patrol
 money the street closes for his normal next-day cleanup. Paid giant ice buckets
 let Godzilla's visit finish peacefully, without the owner's tapping-game prize.
 
-This optional convenience also catches up to eight hours when the owner returns
-to a minimised or closed game. The calendar, trading and incidents advance together.
+The calendar, trading and incidents advance together for up to two hours without
+the owner. On return, Anong picks up where the street paused.
 It creates no free trade or personal quest. The established staff and delivery purchases still do the work.
 Anong does not buy the next venue, start promotions or choose upgrades for the
 owner. The startup menu waits for Resume. With AFK off, time away still uses the

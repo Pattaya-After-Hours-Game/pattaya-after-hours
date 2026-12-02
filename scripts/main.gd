@@ -82,6 +82,10 @@ var stat_tip_key := ""
 var show_tutorial_hint := false
 var offline_notice := 0
 var application_suspended := false
+var afk_paused := false
+var afk_blocked := false
+var afk_return_capped := false
+var android_afk := Engine.get_singleton("AfkNotice") if Engine.has_singleton("AfkNotice") else null
 var catchup_label: Label
 var catchup_meter: ProgressBar
 var drawer_open := false
@@ -332,6 +336,7 @@ func resume_game() -> void:
 	claim_away_time(int(Time.get_unix_time_from_system()))
 	save_state()
 	render()
+	if android_afk != null and afk_available(): android_afk.request_permission()
 	if model.s.phase == "fight": enter_fight(false)
 
 func request_new_game() -> void:
@@ -407,6 +412,7 @@ func start_new_game() -> void:
 		render(true)
 		return
 	model = fresh
+	if android_afk != null: android_afk.cancel()
 	character_mode = ""
 	character_draft = {}
 	owner_pose_left = 0.0
@@ -620,13 +626,24 @@ func render(keep_scroll: bool = false) -> void:
 		pane(root_ui,Rect2(0,0,960,540),DARK)
 		var panel := pane(root_ui,Rect2(130,150,700,230),Color("#302334"))
 		abs_text(panel,Rect2(24,16,652,46),"Anong is catching up your street…",27,GOLD)
-		abs_text(panel,Rect2(24,66,652,54),"Days, trading, staff renewals and incidents continue.\nUp to eight hours away, using your existing automation.",17,WHITE)
+		abs_text(panel,Rect2(24,66,652,54),"Days, trading, staff renewals and incidents continue.\nUp to two hours away, using your existing automation.",17,WHITE)
 		catchup_label = abs_text(panel,Rect2(24,122,652,42),"",20,TEAL)
 		catchup_meter = ProgressBar.new()
 		catchup_meter.position = Vector2(24,180)
 		catchup_meter.size = Vector2(652,24)
 		panel.add_child(catchup_meter)
 		update_catchup_progress()
+		return
+	if afk_paused:
+		if is_instance_valid(city):
+			city.hide()
+			city.set_process(false)
+		if is_instance_valid(district): district.hide()
+		pane(root_ui,Rect2(0,0,960,540),DARK)
+		var panel := pane(root_ui,Rect2(130,150,700,230),Color("#302334"))
+		abs_text(panel,Rect2(24,16,652,46),"AFK paused",27,GOLD)
+		abs_text(panel,Rect2(24,66,652,60),"Two hours are up. Your street has stopped trading.\nResume to start a fresh AFK window.",17,WHITE)
+		at_button(panel,Rect2(24,145,220,52),"Resume trading",resume_afk,true).grab_focus()
 		return
 	var practicing := campaign_before_tutorial != null
 	var rats_active: bool = not practicing and not model.street.rat_targets().is_empty()
@@ -796,7 +813,7 @@ func render(keep_scroll: bool = false) -> void:
 		afk.name = "AfkToggle"
 		afk.visible = not drawer_open and model.s.phase=="plan"
 		afk.disabled = model.s.phase!="plan"
-		afk.tooltip_text = "Automatically handle affordable incidents and staff renewals, including up to eight hours away on return. Details in Events."
+		afk.tooltip_text = "Automatically handle affordable incidents and staff renewals, for up to two hours without input. Details in Events."
 	if not practicing and int(model.s.street.night_prep.remaining)>0:
 		var stay := at_button(root_ui,Rect2(14,330,430,68),"",street_action.bind("stay"),true)
 		stay.name = "NightPrepCancel"
@@ -1315,6 +1332,13 @@ func close_stat_tip() -> void:
 	stat_tip_key = ""
 
 func _input(event: InputEvent) -> void:
+	if not afk_paused and not application_suspended and afk_available() and not model.street.catching_up():
+		if (event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventJoypadButton or (event is InputEventKey and not event.echo)) and event.pressed:
+			var now := int(Time.get_unix_time_from_system())
+			if not afk_blocked and pause_expired_afk(now):
+				get_viewport().set_input_as_handled()
+				return
+			reset_afk_window(now)
 	if not character_mode.is_empty():
 		if event.is_action_pressed("ui_cancel"):
 			get_viewport().set_input_as_handled()
@@ -1613,7 +1637,7 @@ func events_panel() -> void:
 	row_button("Turn AFK off" if model.street.afk_enabled() else "Turn AFK on",street_action.bind("afk"),model.street.afk_enabled())
 	live_body(model.street.afk_status,TEAL,13)
 	event_detail(body("About AFK mode",GOLD,13),"AFK mode",func() -> String:
-		return "While the live street runs, AFK pays the listed incident response and renews existing staff when affordable, retaining their rota and training. News and supplier specials do not interrupt.\n\nBo's ฿120 patrol also catches the last rats. If the patrol is unaffordable, AFK closes for the day and leaves the cleanup to Bo. Godzilla costs ฿450 (festival ฿1,200); paid preparation settles at the event's normal end without tapping prizes or repair closure. Unpaid Godzilla keeps its setback.\n\nYour purchased staff, service and deliveries still run the bar. AFK buys no upgrades, venues, promotions or supplier specials and does not play optional minigames. When you return with AFK on, up to eight hours away run through the same days, trading, renewals and incidents. This replaces the separate manager estimate and can spend your existing money. The startup menu waits for Resume; explicit minigames and decisions remain paused. Turn it off any time on the live street.")
+		return "While the live street runs, AFK pays the listed incident response and renews existing staff when affordable, retaining their rota and training. News and supplier specials do not interrupt.\n\nBo's ฿120 patrol also catches the last rats. If the patrol is unaffordable, AFK closes for the day and leaves the cleanup to Bo. Godzilla costs ฿450 (festival ฿1,200); paid preparation settles at the event's normal end without tapping prizes or repair closure. Unpaid Godzilla keeps its setback.\n\nYour purchased staff, service and deliveries still run the bar. AFK buys no upgrades, venues, promotions or supplier specials and does not play optional minigames. AFK pauses trading after two hours without input. Returning starts a fresh window after catch-up. On Android, allow notifications to get an alert when your street stops earning. This replaces the separate manager estimate and can spend your existing money. The startup menu waits for Resume; explicit minigames and decisions remain paused. Turn it off any time on the live street.")
 	street_event_panel()
 	celebration_panel(true)
 	var bar: Dictionary = model.street.selected()
@@ -1910,7 +1934,7 @@ func click_shotgun(customer_id: int) -> void:
 	save_state()
 
 func street_action(id: String,index: int = 0, funded: bool = false, expected_price: int = -1) -> void:
-	if not character_mode.is_empty(): return
+	if afk_paused or not character_mode.is_empty(): return
 	if campaign_before_tutorial != null:
 		if tutorial_step>=TUTORIAL_ACTIONS.size() or id!=TUTORIAL_ACTIONS[tutorial_step]: return
 		var bar: Dictionary = model.street.selected()
@@ -1930,6 +1954,11 @@ func street_action(id: String,index: int = 0, funded: bool = false, expected_pri
 	var welcome_before := float(selected.welcome_ready)
 	var fridge_before := City.fridge_tier(selected)
 	message = model.street.fund_and_buy(id,index,expected_price) if funded else model.street.action(id,index)
+	if id=="afk":
+		if model.street.afk_enabled():
+			reset_afk_window(int(Time.get_unix_time_from_system()))
+			if android_afk != null: android_afk.request_permission()
+		elif android_afk != null: android_afk.cancel()
 	if id=="serve" and model.s.street.served>sold_before: service_animation = 0.7
 	if (id=="serve" and model.s.street.served>sold_before) or (id in ["welcome","chat"] and float(selected.welcome_ready)>welcome_before):
 		owner_pose = id
@@ -3538,15 +3567,57 @@ func street_ui_state() -> Array:
 		for person in venue.team: state.append([model.street.economy.contracted(person),person.on,person.role])
 	return state
 
+func afk_available() -> bool:
+	return not boot_menu and model.s.phase=="plan" and model.street.afk_enabled() \
+		and character_mode.is_empty() and event_game<0 and campaign_before_tutorial==null \
+		and campaign_before_tuning==null and not is_instance_valid(fight) and not is_instance_valid(buffalo_derby) \
+		and not (is_instance_valid(debug_exporter) and debug_exporter.active)
+
+func reset_afk_window(now: int) -> void:
+	afk_blocked = false
+	model.s.street.afk_until = now+Campaign.Street.AFK_CAP
+
+func pause_expired_afk(now: int) -> bool:
+	if now<int(model.s.street.get("afk_until",now+1)): return false
+	afk_paused = true
+	save_state()
+	if android_afk != null: android_afk.schedule(0)
+	render()
+	return true
+
+func resume_afk() -> void:
+	if not afk_paused: return
+	afk_paused = false
+	if android_afk != null: android_afk.cancel()
+	reset_afk_window(int(Time.get_unix_time_from_system()))
+	commit()
+	if is_instance_valid(district):
+		root_ui.hide()
+		district.show()
+
 func claim_away_time(now: int) -> void:
 	if is_instance_valid(fight) or not character_mode.is_empty(): return
-	var allow_afk := event_game<0 and campaign_before_tutorial==null and campaign_before_tuning==null
+	if android_afk != null: android_afk.cancel()
+	var allow_afk := afk_available()
+	var was_afk_paused := afk_paused
+	if allow_afk:
+		afk_return_capped = afk_return_capped or now>=model.street.afk_expiry()
 	offline_notice = model.street.claim_offline(now,true,allow_afk)
 	if model.street.catching_up():
 		news_issue = {}
 		supplier_special_open = false
 		offline_notice = 0
 		render()
+	elif allow_afk:
+		afk_paused = false
+		reset_afk_window(now)
+		if afk_return_capped: message = "AFK reached its two-hour limit. Trading has resumed."
+		afk_return_capped = false
+		if was_afk_paused:
+			render()
+			if is_instance_valid(district):
+				root_ui.hide()
+				district.show()
 
 func update_catchup_progress() -> void:
 	var pending: Dictionary = model.s.street.afk_catchup
@@ -3557,7 +3628,7 @@ func update_catchup_progress() -> void:
 		catchup_meter.value = 100.0*(int(pending.seconds)-int(pending.remaining))/maxi(1,int(pending.seconds))
 
 func process_catchup(delta: float) -> void:
-	# Keep Android responsive even for eight hours and a fully built street.
+	# Keep Android responsive while processing a fully built street.
 	var deadline := Time.get_ticks_usec()+8000
 	while model.street.catching_up() and Time.get_ticks_usec()<deadline:
 		model.street.catchup_step(1)
@@ -3565,6 +3636,9 @@ func process_catchup(delta: float) -> void:
 	save_seconds += delta
 	if not model.street.catching_up():
 		message = "AFK caught up · day %d → %d · money change %s" % [model.s.street.afk_report.start_day,model.s.day,cash(model.s.street.afk_report.net)]
+		if afk_return_capped: message = "AFK reached its two-hour limit. " + message
+		afk_return_capped = false
+		if afk_available(): reset_afk_window(int(Time.get_unix_time_from_system()))
 		save_state()
 		save_seconds = 0.0
 		render()
@@ -3576,6 +3650,8 @@ func process_catchup(delta: float) -> void:
 		save_seconds = 0.0
 
 func _process(delta: float) -> void:
+	var afk_live := afk_available()
+	if not afk_live and not application_suspended: afk_blocked = true
 	if updater_worker or is_instance_valid(buffalo_derby) or is_instance_valid(fight): return
 	if application_suspended or not character_mode.is_empty(): return
 	if is_instance_valid(debug_exporter) and debug_exporter.active: return
@@ -3586,6 +3662,11 @@ func _process(delta: float) -> void:
 	if model.street.catching_up():
 		process_catchup(delta)
 		return
+	if afk_paused: return
+	if afk_live:
+		var now := int(Time.get_unix_time_from_system())
+		if afk_blocked or not model.s.street.has("afk_until"): reset_afk_window(now)
+		if pause_expired_afk(now): return
 	owner_pose_left = maxf(0.0,owner_pose_left-delta)
 	if is_instance_valid(city): city.owner_pose = owner_pose if owner_pose_left>0 and owner_pose_bar==int(model.s.street.selected) else "idle"
 	scene_clock += delta
@@ -3833,13 +3914,21 @@ func _notification(what: int) -> void:
 			buffalo_derby.save_visit()
 		return
 	if (what == NOTIFICATION_APPLICATION_PAUSED and not was_suspended) or (what == NOTIFICATION_WM_CLOSE_REQUEST and not application_suspended):
-		if campaign_before_tutorial == null: save_state()
+		if campaign_before_tutorial == null:
+			var now := int(Time.get_unix_time_from_system())
+			if afk_available() and not afk_paused:
+				if not model.s.street.has("afk_until"): reset_afk_window(now)
+				var left := clampi(int(model.s.street.afk_until)-now,0,Campaign.Street.AFK_CAP)
+				if android_afk != null and (left>0 or not model.street.catching_up()): android_afk.schedule(left)
+			elif model.street.afk_enabled() and not afk_paused and not model.street.catching_up():
+				model.s.street.afk_until = now
+			save_state()
 	if what == NOTIFICATION_APPLICATION_RESUMED and was_suspended and campaign_before_tutorial == null and campaign_before_tuning == null:
 		claim_away_time(int(Time.get_unix_time_from_system()))
 		save_state()
 		refresh_street = true
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if model.street.catching_up(): return
+		if afk_paused or model.street.catching_up(): return
 		if event_game>=0: end_event_game(false)
 		elif not news_issue.is_empty(): close_news(false)
 		elif supplier_special_open: close_supplier_special()
@@ -3857,7 +3946,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			cancel_character()
 		return
 	if is_instance_valid(buffalo_derby): return
-	if not boot_menu and model.street.catching_up(): return
+	if afk_paused or (not boot_menu and model.street.catching_up()): return
 	if boot_menu:
 		if event.is_action_pressed("ui_cancel") and new_game_confirmation:
 			get_viewport().set_input_as_handled()

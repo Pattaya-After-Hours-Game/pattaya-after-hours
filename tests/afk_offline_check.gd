@@ -70,12 +70,19 @@ func run(test: SceneTree) -> void:
 	away = prepared()
 	away.s.street.last_seen = now-100000
 	away.street.claim_offline(now,true)
-	test.check(away.s.street.afk_catchup.remaining==28800,"AFK absence is capped at eight real hours")
+	test.check(away.s.street.afk_catchup.remaining==7200,"AFK absence is capped at exactly two real hours")
 	away.street.catchup_step(60)
 	away.street.claim_offline(now+100000,true)
-	test.check(away.s.street.afk_catchup.remaining==28740 and away.s.street.last_seen==now+100000,"An interrupted capped catch-up cannot replay the capped-away tail")
-	for _batch in 479: away.street.catchup_step(60)
-	test.check(not away.street.catching_up() and away.s.street.elapsed==28800 and away.s.street.afk_report.seconds==28800,"Eight-hour AFK catch-up completes through ordinary nightly skips and renewals")
+	test.check(away.s.street.afk_catchup.remaining==7140 and away.s.street.last_seen==now+100000,"An interrupted capped catch-up cannot replay the capped-away tail")
+	for _batch in 119: away.street.catchup_step(60)
+	test.check(not away.street.catching_up() and away.s.street.elapsed==7200 and away.s.street.afk_report.seconds==7200,"Two-hour AFK catch-up completes through ordinary nightly skips and renewals")
+	away = prepared()
+	away.s.street.last_seen = now-300
+	away.s.street.afk_until = now-240
+	away.street.claim_offline(now)
+	test.check(away.s.street.elapsed==60 and away.s.street.afk_report.seconds==60,"Time already spent AFK in the foreground counts toward the same deadline")
+	away.street.claim_offline(now+7200)
+	test.check(away.s.street.elapsed==60,"An expired window cannot advance any more trading or grant an estimate")
 	# No automatic play in explicit decisions or practice.
 	for phase in ["guided_choice","godzilla","fight"]:
 		away = prepared()
@@ -102,9 +109,17 @@ func run(test: SceneTree) -> void:
 		write_save(state)
 		test.check(away._read(Campaign.SAVE)==null,"Malformed pending AFK time is rejected")
 	var old: Dictionary = away.s.duplicate(true)
+	old.street.afk_catchup = {"seconds":28800,"remaining":10,"cash":100,"day":6}
+	write_save(old)
+	test.check(loaded.load_game() and loaded.street.catching_up(),"Previously checkpointed eight-hour claims are still readable")
+	loaded.street.claim_offline(now)
+	test.check(loaded.s.street.elapsed==0 and loaded.s.street.afk_report.seconds==28790,"An old catch-up preserves completed work without accruing more past the new cap")
 	old.street.erase("afk_catchup")
 	write_save(old)
 	test.check(loaded.load_game() and not loaded.street.catching_up() and loaded.s.cash==old.cash,"Old AFK saves load with no retroactive catch-up or money gift")
+	old.street.afk_until = 123.5
+	write_save(old)
+	test.check(away._read(Campaign.SAVE)==null,"Malformed AFK deadlines are rejected")
 	DirAccess.remove_absolute(Campaign.SAVE)
 	DirAccess.remove_absolute(Campaign.BACKUP)
 
@@ -117,6 +132,8 @@ func run_ui(test: SceneTree) -> void:
 	var app = load("res://main.tscn").instantiate()
 	test.root.add_child(app)
 	app.set_process(false)
+	var notices := AfkNotices.new()
+	app.android_afk = notices
 	app.model = prepared()
 	var now := int(Time.get_unix_time_from_system())
 	app.model.s.street.last_seen = now-300
@@ -135,6 +152,7 @@ func run_ui(test: SceneTree) -> void:
 	while app.model.street.catching_up(): app._process(0.016)
 	test.check(app.model.s.day>6 and app.message.begins_with("AFK caught up"),"Resume finishes catch-up and displays the new day")
 	app._notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	test.check(notices.scheduled.size()==1 and notices.scheduled[0] in range(7198,7201),"Android suspension schedules the remainder of the live AFK window")
 	before = JSON.stringify(app.model.s)
 	app._process(10)
 	test.check(JSON.stringify(app.model.s)==before,"Paused Android frames cannot trade and then also catch up the same time")
@@ -143,7 +161,7 @@ func run_ui(test: SceneTree) -> void:
 	app._notification(Node.NOTIFICATION_APPLICATION_PAUSED)
 	test.check(app.model.s.street.last_seen<int(Time.get_unix_time_from_system()) and FileAccess.get_file_as_string(Campaign.SAVE)==saved_before,"Duplicate pause notifications cannot erase the unclaimed absence")
 	app._notification(Node.NOTIFICATION_APPLICATION_RESUMED)
-	test.check(app.model.street.catching_up(),"Android resume queues the time since suspension")
+	test.check(app.model.street.catching_up() and notices.scheduled.is_empty(),"Android resume cancels the reminder and queues the time since suspension")
 	app._process(0.016)
 	app._notification(Node.NOTIFICATION_APPLICATION_PAUSED)
 	var remaining: int = app.model.s.street.afk_catchup.get("remaining",0)
@@ -153,5 +171,19 @@ func run_ui(test: SceneTree) -> void:
 	before = JSON.stringify(app.model.s)
 	app._notification(Node.NOTIFICATION_APPLICATION_RESUMED)
 	test.check(JSON.stringify(app.model.s)==before,"Duplicate Android resume notification cannot claim foreground time")
+	app.model.s.street.afk_until = now-1
+	var elapsed: int = app.model.s.street.elapsed
+	app._process(10)
+	app._process(10)
+	test.check(app.afk_paused and app.model.s.street.elapsed==elapsed and notices.scheduled==[0],"Foreground expiry freezes trading and sends one reminder")
+	app.resume_afk()
+	app._process(1)
+	test.check(not app.afk_paused and app.model.s.street.elapsed==elapsed+1 and notices.scheduled.is_empty(),"Resume trading clears the notice and starts a fresh AFK window")
 	app.queue_free()
 	await test.process_frame
+
+class AfkNotices:
+	var scheduled: Array[int] = []
+	func schedule(seconds: int) -> void: scheduled.append(seconds)
+	func cancel() -> void: scheduled.clear()
+	func request_permission() -> void: pass
