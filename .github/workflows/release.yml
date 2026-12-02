@@ -67,7 +67,7 @@ jobs:
             fi
           else
             gh release create "$RELEASE_TAG" --draft --target "$GITHUB_SHA" \
-              --title "Pattaya After Hours $RELEASE_TAG" --generate-notes
+              --title "Pattaya Kings $RELEASE_TAG" --generate-notes
           fi
           gh release upload "$RELEASE_TAG" --clobber \
             dist/PattayaAfterHours-linux-x86_64.AppImage \

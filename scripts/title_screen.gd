@@ -3,6 +3,7 @@ extends Control
 const Art = preload("res://scripts/art.gd")
 const ANONG = preload("res://assets/art/title-anong.png")
 const GABBY = preload("res://assets/art/title-gabby.png")
+const WORDMARK = preload("res://assets/art/pattaya-kings-logo.png")
 const INTRO_SECONDS = 3.6
 const TITLE_SETTLED = 3.0
 const SETTLE_START = 1.6
@@ -33,8 +34,6 @@ var splash: Button
 var primary: Button
 var sound_button: Button
 var update_button: Button
-var upper_title: Label
-var lower_title: Label
 var shade: GradientTexture2D
 var bold: FontVariation
 
@@ -125,17 +124,16 @@ func action(rect: Rect2, text: String, callback: Callable, featured: bool = fals
 	return button
 
 func build_logo() -> void:
-	logo = Control.new()
-	logo.size = Vector2(510,154)
+	var artwork := TextureRect.new()
+	artwork.texture = WORDMARK
+	artwork.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	artwork.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	artwork.accessibility_name = "Pattaya Kings"
+	logo = artwork
+	logo.name = "PattayaKingsLogo"
+	logo.size = Vector2(430,154)
 	logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(logo)
-	upper_title = copy(logo,Rect2(0,0,510,78),"PATTAYA",68,CREAM,true)
-	lower_title = copy(logo,Rect2(0,76,510,68),"AFTER HOURS",52,GOLD,true)
-	for label in [upper_title,lower_title]:
-		label.add_theme_color_override("font_shadow_color",Color("#080913"))
-		label.add_theme_constant_override("shadow_offset_y",4)
-		label.add_theme_color_override("font_outline_color",Color("#db805d35"))
-		label.add_theme_constant_override("outline_size",6)
 
 func build_menu() -> void:
 	menu = Control.new()
@@ -178,11 +176,10 @@ func update_time(value: float) -> void:
 	clock = maxf(0,value)
 	if not is_instance_valid(logo): return
 	var settle := smoothstep(SETTLE_START,TITLE_SETTLED,clock) if not confirming else 1.0
-	logo.position = Vector2(292,155).lerp(Vector2(56,65),settle)
+	logo.position = Vector2(272,155).lerp(Vector2(58,58),settle)
 	logo.scale = Vector2.ONE*lerpf(1.05,1.0,settle)
-	# Two gentle tube warm-ups; no repeated flashing or strobing.
-	upper_title.modulate.a = lerpf(.16,1.0,smoothstep(.15,.65,clock)) if not confirming else 1.0
-	lower_title.modulate.a = lerpf(.12,1.0,smoothstep(.55,1.1,clock)) if not confirming else 1.0
+	# One gentle neon warm-up; no repeated flashing or strobing.
+	logo.modulate.a = lerpf(.12,1.0,smoothstep(.15,1.1,clock)) if not confirming else 1.0
 	menu.modulate.a = smoothstep(TITLE_SETTLED,INTRO_SECONDS,clock) if not confirming else 1.0
 	menu.visible = menu.modulate.a>0
 	splash.visible = is_intro()

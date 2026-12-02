@@ -1,5 +1,28 @@
 # Current implementation and release handoff
 
+## Pattaya Kings rebrand — 2 December 2026
+
+The game now presents Pattaya Kings with a generated transparent neon crown
+wordmark, matching PK application/adaptive icons and website favicon/social
+assets. Title controls, illustrated cast and skippable 3.6-second introduction
+remain. Public launcher/update/release labels and current docs use the new name;
+the festival displays Pattaya Kings Street Festival with the same event identity.
+
+Desktop user directories explicitly retain the pre-rebrand path. Package IDs,
+Android signing configuration, repository URLs and updater/download filenames
+remain compatible. There is no save-schema or economy change. The isolated
+old-name → new-name save test and complete `tools/test.sh` passed; title and
+targeted economy previews were inspected at desktop and short landscape sizes.
+See [verification](TESTING.md#pattaya-kings-branding--2-december-2026) and
+[art/provenance](../art/brand/README.md).
+
+Prepared from synced main `a2f3902` in an isolated release checkout. Concurrent
+player-character and UI-help work remains uncommitted in the original checkout.
+The release workflow must succeed before downloads contain this rebrand.
+The [PattayaKings.com plan](design/PATTAYA_KINGS_WEBSITE.md) specifies full browser
+play with local saves on the existing host. Website construction, browser port
+and deployment are deferred; the live holding page and DNS are untouched.
+
 ## Prestige seasons — 29 November 2026
 
 IF-08 is the user-authorised follow-up to published v1.0.94 / `089d0ab`.

@@ -1,4 +1,11 @@
-# Pattaya After Hours
+# Pattaya Kings
+
+The game has a new neon crown logo and public name. Existing saves, settings,
+Android installs and Windows update downloads retain their original identities;
+some technical filenames still say `PattayaAfterHours` for compatibility.
+Blue Hour remains your first bar. See the [brand artwork](art/brand/README.md)
+and [PattayaKings.com plan](docs/design/PATTAYA_KINGS_WEBSITE.md). Browser play and
+the new website are planned separately; this source update is not a publication receipt.
 
 ## Prestige: your next big opening
 
@@ -47,7 +54,7 @@ See [the plan and rules](docs/design/FIRST_WEEK_AND_RECRUITMENT.md).
 
 Start with six stools and a warm fridge. Build the Blue Hour into a thriving beer bar, then own a mixed street of hostess bars and gogos. Anong wants a business that lasts. Anton wants a bigger LED screen. Godzilla wants a cold one.
 
-**[Get it on Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522io.github.rknell.pattayaafterhours%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252FPattaya-After-Hours-Game%252Fpattaya-after-hours%2522%252C%2522author%2522%253A%2522Pattaya-After-Hours-Game%2522%252C%2522name%2522%253A%2522Pattaya%2520After%2520Hours%2522%257D)** · **[Android APK](https://github.com/Pattaya-After-Hours-Game/pattaya-after-hours/releases/latest/download/PattayaAfterHours.apk)** · **[Desktop downloads](https://github.com/Pattaya-After-Hours-Game/pattaya-after-hours/releases/latest)**
+**[Get it on Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522io.github.rknell.pattayaafterhours%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252FPattaya-After-Hours-Game%252Fpattaya-after-hours%2522%252C%2522author%2522%253A%2522Pattaya-After-Hours-Game%2522%252C%2522name%2522%253A%2522Pattaya%2520Kings%2522%257D)** · **[Android APK](https://github.com/Pattaya-After-Hours-Game/pattaya-after-hours/releases/latest/download/PattayaAfterHours.apk)** · **[Desktop downloads](https://github.com/Pattaya-After-Hours-Game/pattaya-after-hours/releases/latest)**
 
 ![The Blue Hour and its neighborhood at dusk](docs/blue-hour.png)
 
@@ -355,7 +362,7 @@ from insufficient cash.
 
 Own up to eight properties. Beer bars remain useful after new types unlock;
 venues compete for shared street traffic. The five-chapter story takes you from
-the Blue Hour reopening to the **After Hours Street Festival**, with Anong, Dao,
+the Blue Hour reopening to the **Pattaya Kings Street Festival**, with Anong, Dao,
 Pim, Mali, Bo and rival owner Anton. The street continues after the festival;
 there is no forced one-year ending. All staff are adults, private activity stays
 off-screen, and hosts retain control over bar-fine participation.

@@ -21,7 +21,7 @@ const CHAPTERS = [
 	["Everybody Knows Your Bar", "Buy a second property. Hostess bars unlock at 20 reputation. Anong wants a street worth staying for."],
 	["Upstairs, Downstairs, Everywhere", "Own a Hostess bar and give two venues managers. Dao runs the floor; Pim builds the music programme."],
 	["The Neon Arms Race", "Open a gogo and raise it to stage 2. Anton's LED budget is becoming a public nuisance."],
-	["The Whole Soi Knows Your Name", "Own all three bar types, bring each to stage 3, then host the After Hours Street Festival."],
+	["The Whole Soi Knows Your Name", "Own all three bar types, bring each to stage 3, then host the Pattaya Kings Street Festival."],
 	["The Soi Never Sleeps", "The first festival is in the books. Keep growing, weather new seasons and host it again."]
 ]
 const Local = preload("res://scripts/local_events.gd")
@@ -44,7 +44,7 @@ const EVENTS = [
 	["Low Season", "The tourist rush eases. The regulars are still here, arguing about the pool rules.", "Run a locals' night", 200, "The slow spell passes. Someone finally admits the pool table is not level."],
 	["Anton's Grand Re-Reopening", "Lantern House has a new sign, a new promotion and exactly the same chairs.", "Promote your own lineup", 350, "Anton's screen blows a fuse. His overflow crowd discovers your street."],
 	["Godzilla Wants a Cold One", "Something enormous is coming in from the bay. Find the largest glasses you own.", "Stage giant ice buckets", 450, "The harbour is quiet again. Nobody can agree whose tab the monster belongs on."],
-	["After Hours Street Festival", "Your whole street is on the programme. The headline guest has dorsal plates.", "Coordinate all venues", 1200, "Anong: You came here to relax. Now look at this place. Same time next year?"],
+	["Pattaya Kings Street Festival", "Your whole street is on the programme. The headline guest has dorsal plates.", "Coordinate all venues", 1200, "Anong: You came here to relax. Now look at this place. Same time next year?"],
 	["Rat Plague", "Rats are pouring out of the restaurant down the street.", "Call Bo's rat patrol", 120, "Bo saw the last rat leave with a cocktail umbrella. Word gets out that the coast is clear."],
 	["Encore Rush", "The band at the end of the soi is about to finish. Keep an ear out for an encore.", "Book a relief bartender", 100, "The last concertgoers drift down to the beach."],
 	["Cart Jam", "Bo’s delivery van is boxed in by a convoy of snack carts.", "Book a hand delivery", 90, "The last cart rolls away. Bo can finally get through."],

@@ -1769,7 +1769,7 @@ func empire_panel() -> void:
 		lease_controls.append({"kind":kind,"button":buy,"base":body("",MUTED,12),"sale":body("",TEAL,12),"cash":body("",WHITE,13),"running":body("",MUTED,12),"reason":body("",PINK,12)})
 	update_lease_controls()
 
-	row_button("Host After Hours Street Festival",street_action.bind("festival"))
+	row_button("Host Pattaya Kings Street Festival",street_action.bind("festival"))
 	body("Needs stage 3 in all three bar types. A warned district boss event completes the first story arc.")
 	body("Anong · %d trust / Neighbours · %d trust\nSafety %d / Permits %d" % [model.s.partner,model.s.trust,model.s.safety,model.s.license],WHITE,14)
 	var repairs := "Repairs · "+cash(Campaign.CASH_ACTION_COSTS.repair)

@@ -954,7 +954,7 @@ and renewal controls. AFK never replaces staff whose contracts you ended.
 
 ## Starting another season
 
-Complete the After Hours Street Festival, then open **Empire → Seasons**. You can
+Complete the Pattaya Kings Street Festival, then open **Empire → Seasons**. You can
 keep playing your existing street indefinitely. A new season requires Review and
 a second **Archive street & start season** confirmation; AFK never presses it.
 

@@ -1,0 +1,49 @@
+{
+  "mode": "built-in image_gen",
+  "created": "2026-12-02",
+  "assets": [
+    {
+      "id": "logo",
+      "prompt": "Use case: logo-brand. Create a production transparent PNG logo for a cheeky adult nightlife business game, PATTAYA KINGS. Exact text on two stacked lines: \"PATTAYA\" above \"KINGS\". Only those words. A small stylized three-point gold crown sits centered just above the top line. Wide compact composition, approximately 2.8:1 silhouette overall including crown, with tight line spacing and transparent padding. Bold condensed custom block lettering, cream upper line, warm gold lower line, thick dark plum outlines, subtle dimensional painted edges and restrained mint cyan and pink neon rim light. Match an illustrated pixel-art Thai beer bar at night with plum shadows, gold bottle lighting and cyan neon; polished hand-painted arcade signage with crisp readable letter shapes, not a generic casino or luxury serif logo. The crown is small so the words dominate. Front facing, no perspective skew, no characters, no scenery, no rectangle/background plaque, no tagline, no decorative debris, no watermark. Actual transparent background; glow compact and contained. This must remain highly legible displayed around 470 by 160 pixels.",
+      "output": "Generated images are saved to /home/zak/.codex/generated_images/01a2346d-9ac2-74f0-ae46-907eb6df25ca as /home/zak/.codex/generated_images/01a2346d-9ac2-74f0-ae46-907eb6df25ca/exec-b3adcb90-51e1-4a93-8099-33dd404553dd.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "id": "icon",
+      "prompt": "Use case: logo-brand. Make a compact companion app-icon mark for the neon arcade wordmark in the reference. Exact letters \"PK\" only, side by side, with a small three-point gold crown centered above. Cream P, warm golden K, thick dark plum outlines, compact mint-cyan left rim and pink right neon edge. Match the same hand-painted illustrated dimensional chunky italic block lettering and crown style as the reference. Bold simple silhouette legible as a tiny app icon; no fine detail, no extra text, no border or backdrop, no scene. Composition centered in a square with the complete crown and monogram inside the central 60% width and height (generous transparent margins on all sides for Android adaptive-icon masks). Actual transparent background. Treat reference only as brand style; replace the full wording with this compact PK crown symbol.",
+      "output": "Generated images are saved to /home/zak/.codex/generated_images/01a2346d-9ac2-74f0-ae46-907eb6df25ca as /home/zak/.codex/generated_images/01a2346d-9ac2-74f0-ae46-907eb6df25ca/exec-8dac61f1-1466-4a2a-8143-a74f0f0d123d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "id": "social",
+      "prompt": "Use case: ads-marketing. Create a 1200:630 landscape website social-sharing card for Pattaya Kings. Use the provided logo unchanged as the centered dominant hero, with generous margins. Deep plum #100f1c background with a subtle illustrated neon-lit Thai nightlife street atmosphere, restrained cyan and pink edge lighting and warm golden window reflections. Background remains dark and unobtrusive; no people, no extra logos, no invented gameplay screenshot. Exact text only: existing \"PATTAYA KINGS\" logo and small clean cream tagline below \"From six stools to the whole street.\" Keep the logo spelling, crown design, cream/gold letters and mint/pink outlines intact. Polished hand-painted arcade game identity. No download/play button, ratings, platforms, or release claims.",
+      "output": "Generated images are saved to /home/zak/.codex/generated_images/01a2346d-9ac2-74f0-ae46-907eb6df25ca as /home/zak/.codex/generated_images/01a2346d-9ac2-74f0-ae46-907eb6df25ca/exec-5c1bf55b-e0c8-4e58-8340-27da146b7824.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    }
+  ],
+  "notes": "Wordmark generated from the approved visual brief after inspecting docs/title-menu.png and docs/blue-hour.png. Monogram and social card use wordmark as style reference. Social card is promotional illustration, not gameplay.",
+  "visual_references": [
+    "references/title-menu-before.png",
+    "references/blue-hour-before.png"
+  ],
+  "source_files": {
+    "sources/monogram.png": {
+      "sha256": "a59ffd7ca8da98a9b679b4388a5a2bbb6fd416896dbda3c7f6a9ac17b8be5de6",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "sources/social.png": {
+      "sha256": "2816fef0703f0710d2a1c4f453bf4b20e4a7f3de9f48e90a13a5568055e728d1",
+      "size": [
+        1731,
+        909
+      ]
+    },
+    "sources/wordmark.png": {
+      "sha256": "5aaa23bc19d43603ea325c8ed983942d1273a3627ae8c9134347e267f8d05c6b",
+      "size": [
+        2053,
+        766
+      ]
+    }
+  }
+}

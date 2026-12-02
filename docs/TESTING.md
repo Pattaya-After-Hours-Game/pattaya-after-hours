@@ -1,5 +1,39 @@
 # Testing and release checks
 
+## Pattaya Kings branding — 2 December 2026
+
+The full pinned Godot 4.7.2 `tools/test.sh` completed successfully, including
+branding upgrade, gameplay/save/UI, Buffalo Derby and every pacing suite.
+The original run included concurrent character-creation and UI-help work.
+The isolated branding-only release candidate also passed the complete suite
+with exit code 0 before publication. Unrelated local changes are excluded.
+
+`tools/test-branding.sh` first creates a campaign, backup, pre-prestige archive
+and muted settings in a disposable project named Pattaya After Hours. It then
+boots Pattaya Kings against the same isolated data root and verifies the exact
+same user path, Resume availability, cash/day, mute, accessible logo name,
+unchanged file hashes and no campaign/RNG advance during menu time or intro skip.
+Android/macOS identifiers and Windows updater filenames remain unchanged.
+
+Rendered `tests/preview_title.gd` through `tools/preview-art.sh` at 960×540 and
+844×390: inspected the illustrated intro, New Game, Resume, reset confirmation
+and save-error states. Matching economy previews cover opening, Empire, festival
+guidance/warning/completion; the longer festival name fits the event banner and
+controls. The title still lasts 3.6 seconds and supports the existing skip inputs.
+Current title/menu/Blue Hour promotional captures were refreshed.
+
+Checked generated-master alpha, runtime/web image dimensions and Android's
+circular adaptive-icon safe zone (foreground maximum radius 104.9px within the
+132px safe radius). Inspected the 192px app icon and 32px favicon. Runtime
+manifest hashes, local documentation links, shell syntax and `git diff --check`
+passed. Exact prompts and source hashes live in the [brand pack](../art/brand/README.md).
+
+This verifies Linux runtime save compatibility and desktop/landscape rendering.
+Native Windows/macOS/physical Android upgrade playtests remain unverified.
+The [website/browser-game plan](design/PATTAYA_KINGS_WEBSITE.md) is documentation
+only; no browser export, browser support claim, hosting change or publication is
+included. A successful source check is not a published release.
+
 ## AFK background continuation — 29 November 2026
 
 `afk_offline_check.gd` compares 2,000 simulated away seconds against identical

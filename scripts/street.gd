@@ -378,7 +378,7 @@ func action(id: String, index: int = 0) -> String:
 			if s.street.chapter < 4 or not festival_ready(): return "Needs a stage-3 beer bar, Hostess bar and gogo."
 			if not s.street.event.is_empty(): return "Finish the current street event first."
 			announce(9)
-			result = "After Hours Street Festival announced. Prepare the street!"
+			result = "Pattaya Kings Street Festival announced. Prepare the street!"
 		_:
 			return "Unknown street action."
 	reconcile_closures()
@@ -503,7 +503,7 @@ func next_goal() -> Dictionary:
 			if bar.stage==3: developed[int(bar.type)] = true
 		title = "Host the street festival"
 		summary = "%d / 3 venue types at stage 3" % developed.count(true)
-		detail = "Stage-three venues: beer %d/1 · Soi %d/1 · gogo %d/1. Then arrange the After Hours Street Festival in Events. The guest list includes something from the bay." % [int(developed[0]),int(developed[1]),int(developed[2])]
+		detail = "Stage-three venues: beer %d/1 · Soi %d/1 · gogo %d/1. Then arrange the Pattaya Kings Street Festival in Events. The guest list includes something from the bay." % [int(developed[0]),int(developed[1]),int(developed[2])]
 	elif s.street.festival:
 		title = "Your next big opening"
 		summary = "A new flagship · trained crew stay with you"

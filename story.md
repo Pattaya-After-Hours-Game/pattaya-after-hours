@@ -1,4 +1,4 @@
-# Pattaya After Hours: From One Bar to the Whole Soi
+# Pattaya Kings: From One Bar to the Whole Soi
 
 This is the story reference for the game: the premise, recurring cast, chapter
 arc and tone to preserve when adding content. The chapter and venue names match
@@ -477,7 +477,7 @@ The player has built a mixed street rather than discarded every small business
 on the way to the largest one. Beer bars, Hostess bars and gogos each have a role.
 Neighbours, managers and regulars give the district its character.
 
-The **After Hours Street Festival** brings the first arc together: a crowd,
+The **Pattaya Kings Street Festival** brings the first arc together: a crowd,
 shared preparations and a headline guest with dorsal plates. Serve Godzilla's
 giant drinks and he becomes a sleeping tourist attraction. Fail and the street
 has repairs to make, but the business and story continue.
@@ -555,7 +555,7 @@ is not tied permanently to one venue type.
 | **Low Season** | Give regulars and modest venues their moment; a quiet business still has costs. |
 | **Anton's Grand Re-Reopening** | Invite the player to profit from a rival's excess rather than simply imitate it. |
 | **Godzilla Wants a Cold One** | Escalate the normal service problem to an absurd scale. |
-| **After Hours Street Festival** | Bring the whole street and the first story arc together. |
+| **Pattaya Kings Street Festival** | Bring the whole street and the first story arc together. |
 | **Rat Plague** | A swarm pours in from the restaurant down the street. Guests bolt while Bo tackles the bulk of it and Anong looks for stragglers. |
 
 Free Pool Night, Happy Hour, Pool Tournament and Sports Night are player-run

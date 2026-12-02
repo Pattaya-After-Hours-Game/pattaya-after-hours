@@ -1,4 +1,4 @@
-# Agent guide — Pattaya After Hours
+# Agent guide — Pattaya Kings
 
 ## Product goal
 

@@ -115,7 +115,9 @@ for name,target in [('counter',(800,236)),('event-inspection',(160,192))]:
         if name=='counter': im=im.crop(im.getbbox()).resize(target,NEAREST)
         else: im=normalize(im,target,180)
         im.save(OUT/(name+'.png'))
-if (SRC/'icon.png').exists():
+# Historical icon remains as provenance; current branding has its own scoped packer.
+# Run godot --headless --path . --script tools/prepare_brand.gd to repack it.
+if (SRC/'icon.png').exists() and not (ROOT/'art/brand/sources/monogram.png').exists():
     emblem=Image.open(SRC/'icon.png').convert('RGBA')
     emblem.putalpha(emblem.getchannel('A').point(lambda a: 0 if a<100 else 255))
     emblem=emblem.resize((432,432),NEAREST)

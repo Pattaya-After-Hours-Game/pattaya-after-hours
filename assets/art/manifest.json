@@ -5,7 +5,7 @@
       432,
       432
     ],
-    "sha256": "7550296daa4d62c4358c1ab71ee985bc8b9b54d14f41b4a3c35ae1986c0d071c"
+    "sha256": "82520deb72f89f8dab4d9db77773ae0d0c9400eb1b018b143443ba7ad2d2e4f0"
   },
   "adaptive-foreground": {
     "file": "res://assets/art/adaptive-foreground.png",
@@ -13,7 +13,7 @@
       432,
       432
     ],
-    "sha256": "0fe67c76980e6ab80f4c9da6dd02b393d356bcbf8517798449f8cb3e6f8afcf8"
+    "sha256": "3456ae26aedba6089a7b945e918b379d9ede1fe154eab13d814c7973bfe807a2"
   },
   "anong-service": {
     "file": "res://assets/art/anong-service.png",
@@ -357,7 +357,7 @@
       192,
       192
     ],
-    "sha256": "113566b3cf1618fb81b1c813b7424ec79a3cc50dbffa3124956e5992e2e90132"
+    "sha256": "145e34d5034ba053f9a4071894306b5579a999402308028e0234b883dec612cd"
   },
   "jin": {
     "file": "res://assets/art/jin.png",
@@ -1662,5 +1662,13 @@
       256
     ],
     "sha256": "f47bf52f29fa0600c9b3731c85dac65c1304693725674606a5d33bad5677945a"
+  },
+  "pattaya-kings-logo": {
+    "file": "res://assets/art/pattaya-kings-logo.png",
+    "size": [
+      1200,
+      448
+    ],
+    "sha256": "3549c50315c529c9554f7adcb03746898205f5d4bfefdf1288078d47326dc2bb"
   }
 }

@@ -68,7 +68,7 @@ func check() -> void:
 func ask() -> void:
 	if tag.is_empty() or busy: return
 	var confirm := ConfirmationDialog.new()
-	confirm.title = "Pattaya After Hours update"
+	confirm.title = "Pattaya Kings update"
 	confirm.exclusive = true
 	confirm.dialog_text = "%s is ready. Download it and restart the game?" % tag
 	confirm.ok_button_text = "Update & restart"
@@ -98,7 +98,7 @@ func install_update() -> void:
 	if busy: return
 	busy = true
 	progress = AcceptDialog.new()
-	progress.title = "Updating Pattaya After Hours"
+	progress.title = "Updating Pattaya Kings"
 	progress.exclusive = true
 	progress.dialog_text = "Checking the download…"
 	progress.get_ok_button().hide()
@@ -216,7 +216,7 @@ static func apply_update(tree: SceneTree) -> void:
 
 static func worker_error(tree: SceneTree, message: String, lock: String = "") -> void:
 	if not lock.is_empty(): DirAccess.remove_absolute(lock)
-	OS.alert(message,"Pattaya After Hours")
+	OS.alert(message,"Pattaya Kings")
 	tree.quit(1)
 
 func confirm_restart() -> void:

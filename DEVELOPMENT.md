@@ -99,7 +99,7 @@ For the premise and cast, see [story.md](story.md). For gameplay help, see the
 [player guide](docs/PLAYER_GUIDE.md). [Testing and release checks](docs/TESTING.md)
 records coverage and remaining platform verification.
 
-Pattaya After Hours is an offline Godot/GDScript game. The entry point is
+Pattaya Kings is an offline Godot/GDScript game. The entry point is
 `project.godot` → `main.tscn` → `scripts/main.gd`. There is no web server,
 database, npm install, Python virtual environment, or .NET dependency.
 
@@ -281,6 +281,21 @@ and detail controls use pure offers; no UI read books or spends. Regression
 coverage is in `tests/tour_manager_check.gd`; previews use `tour-manager-*`.
 
 ## Saves and settings
+
+Pattaya Kings pins the **pre-rebrand** desktop user directory explicitly:
+`Godot/app_userdata/Pattaya After Hours` on Windows/macOS and
+`godot/app_userdata/Pattaya After Hours` on Linux/BSD (the `linuxbsd` feature
+override). Android keeps its original package ID and signing key. No files are
+moved, copied, renamed or migrated by the title change. Campaign, backup,
+pre-prestige archive and settings remain in place. `tools/test-branding.sh`
+seeds a disposable old-name project and boots the current one against the same
+isolated data root, checking progress, settings and read-only menu behavior.
+
+The Windows updater and published download filenames intentionally retain
+`PattayaAfterHours`; public application/launcher labels and release headings
+use Pattaya Kings. The [website/browser port](docs/design/PATTAYA_KINGS_WEBSITE.md)
+is a separate planned stage. `tools/prepare_brand.gd` packages the new logo and
+icons without regenerating production rooms or characters.
 
 The bottom-right version button exports formatted JSON from `main.debug_report()`.
 The versioned report envelope contains build/engine/platform, UTC capture time,
@@ -474,7 +489,9 @@ Prepared on **25 November 2026**, Ubuntu 26.04.1 x86-64:
 - Java commands (`java`, `javac`, `keytool`, `jar`, `jarsigner`) linked in
   `/home/zak/.local/bin` for terminal use.
 - Existing Android SDK: `/home/zak/Android/Sdk`; paths configured in Godot.
-- Application-menu shortcut: **Pattaya After Hours — Godot Editor**.
+- Existing local editor shortcut (legacy label): **Pattaya After Hours — Godot Editor**.
+  The packaged game's launcher is **Pattaya Kings**; this machine-specific editor
+  shortcut is independent of the game's branding and save paths.
 - No production Android signing key was installed as part of setup.
 
 Verified during setup: the full automated suite passes; tests preserve the

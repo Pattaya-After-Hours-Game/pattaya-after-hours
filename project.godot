@@ -1,7 +1,11 @@
 config_version=5
 
 [application]
-config/name="Pattaya After Hours"
+config/name="Pattaya Kings"
+; Keep the pre-rebrand desktop save/settings path, including Linux's lowercase godot.
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/Pattaya After Hours"
+config/custom_user_dir_name.linuxbsd="godot/app_userdata/Pattaya After Hours"
 config/version="1.0.7"
 config/description="A neon nightlife management sim"
 run/main_scene="res://main.tscn"

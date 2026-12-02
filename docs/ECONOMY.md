@@ -1,5 +1,10 @@
 # Customer economy
 
+The 2 December 2026 Pattaya Kings rebrand changes presentation only. The festival
+is displayed as **Pattaya Kings Street Festival**; its internal event identity,
+gates, costs, rewards and saved completion remain unchanged. No economy or save
+schema changes accompany the name/logo update.
+
 ## Prestige seasons — 29 November 2026
 
 User-authorised optional seasons are defined in [Prestige seasons](design/PRESTIGE_SEASONS.md).

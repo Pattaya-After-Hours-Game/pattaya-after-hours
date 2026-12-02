@@ -1,5 +1,13 @@
 # Blue Hour production art
 
+## Pattaya Kings branding — 2 December 2026
+
+The [brand pack](brand/README.md) supplies the generated neon crown wordmark,
+PK application/adaptive icons and future website artwork, with exact prompts
+and a scoped Godot packing script. The title now presents Pattaya Kings while
+retaining the illustrated cast, controls and skippable 3.6-second sequence.
+Earlier title/engine-lettering notes below describe the previous branding.
+
 ## Prestige flagship rooms — 29 November 2026
 
 `assets/art/prestige-1.png` through `prestige-3.png` are new built-in ImageGen
