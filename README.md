@@ -33,7 +33,9 @@ Keep your trained staff in a career roster, earn Legacy Stars and choose a new
 audience theme. Rehire colleagues at normal contract prices, with all their paid
 training intact. The flagship moves through Jade Lounge, Skyline Terrace and
 Grand Lotus, with later numbered luxury collections. The existing street can
-keep trading for as long as you like; AFK never resets it.
+keep trading for as long as you like; AFK never resets it. Event restrictions
+remain visible beside the reset button, with the event name and live countdown.
+The festival unlocks prestige; full equipment upgrades are not required.
 See [season rules and rewards](docs/design/PRESTIGE_SEASONS.md) and the
 [player guide](docs/PLAYER_GUIDE.md#starting-another-season).
 

@@ -23,6 +23,9 @@ one/two/three stars per rank; they never create free orders or stocked inventory
 Audience themes and real-transaction objectives make returning runs different.
 No automatic reset, retroactive stars, offline-estimate objective progress or
 revaluation of existing stock. Full AFK catch-up follows normal season rules.
+Event warnings and active events still block prestige, including paid preparation.
+Festival eligibility is separate from the optional eight-stage-three bonus;
+neither requires every equipment upgrade.
 
 
 The charcoal-suited supplied-reference guest uses ordinary admission, budgets,

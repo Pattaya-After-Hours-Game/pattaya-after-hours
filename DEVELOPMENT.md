@@ -26,7 +26,14 @@ Generated sources, packing and exact prompts are in [the art notes](art/README.m
 ## Prestige implementation — 29 November 2026
 
 `prestige.gd` supplies pure career quotes, collection, objectives and bounded star
-purchases. `campaign.start_next_season(theme, expected_season)` archives the old
+purchases. Event reasons include the current phase and timer (or remaining rats).
+`main.update_prestige_controls` refreshes the adjacent status, reward and objectives
+from read-only quotes. Automatic `render(..., live_refresh=true)` keeps the visible
+Seasons drawer attached to the same parent while rebuilding the surrounding HUD;
+removing or reparenting a pressed control would lose its mouse release. Explicit
+navigation and modal transitions still use normal full renders.
+
+`campaign.start_next_season(theme, expected_season)` archives the old
 street, saves an independent candidate, then swaps the live model only on success.
 The expected-season argument rejects stale confirmation callbacks. Optional
 schema-17 career/roster/history fields validate without giving old saves rewards.

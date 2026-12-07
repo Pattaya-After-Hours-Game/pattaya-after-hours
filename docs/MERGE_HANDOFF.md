@@ -1,5 +1,20 @@
 # Current implementation and release handoff
 
+## Prestige control clarity — 7 December 2026
+
+The Seasons panel keeps the existing event gate and shows the named blocker with
+its warning/active countdown immediately beside Review and final confirmation.
+Untimed rat incidents show remaining rats. Eligibility and optional bonus stars
+are explained separately; equipment completion is not required. Automatic HUD
+refreshes retain the Seasons controls, preventing an in-progress mouse click
+from being discarded while surrounding street controls continue updating.
+
+The isolated full suite and desktop/short landscape previews passed. See
+[prestige control verification](TESTING.md#prestige-controls--7-december-2026).
+This change is prepared on `codex/prestige-controls`; it has not been published
+to the hosted browser game or native release downloads.
+
+
 ## AFK two-hour limit — 2 December 2026
 
 Normal AFK trading pauses after 7,200 real seconds without input. The saved

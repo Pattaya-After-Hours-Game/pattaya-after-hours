@@ -118,6 +118,7 @@ func run() -> void:
 	await load("res://tests/debug_report_check.gd").new().run(self)
 	await load("res://tests/ui_layout_check.gd").new().run_ui(self)
 	await load("res://tests/prestige_check.gd").new().run_ui(self)
+	await load("res://tests/prestige_controls_check.gd").new().run_ui(self)
 	await load("res://tests/finance_check.gd").new().run_ui(self)
 	await load("res://tests/action_check.gd").new().run_ui(self)
 	await load("res://tests/celebration_check.gd").new().run_ui(self)

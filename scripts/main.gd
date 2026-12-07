@@ -132,6 +132,7 @@ var team_page := ""
 var career_page := 0
 var career_role := 4
 var prestige_open := false
+var prestige_controls: Dictionary = {}
 var prestige_confirm := -1
 var prestige_theme := "locals"
 var team_member := -1
@@ -562,9 +563,15 @@ func change_tab(index: int) -> void:
 	message = ""
 	render()
 
-func render(keep_scroll: bool = false) -> void:
+func render(keep_scroll: bool = false, live_refresh: bool = false) -> void:
 	var help_view := [model.get_instance_id(),boot_menu,model.s.phase,model.s.street.selected,
 		drawer_open,tab,service_section,team_page,team_member,fridge_open,upgrades_open,upgrades_ready_only,guide]
+	# Keep the Seasons subtree in the tree during automatic HUD refreshes. Even
+	# reparenting a pressed button can cancel its release or steal keyboard focus.
+	var preserve_prestige: bool = (live_refresh and prestige_open and drawer_open and tab==3
+		and model.s.phase=="plan" and not boot_menu and not afk_paused and not model.street.catching_up()
+		and rendered_help_view==help_view and is_instance_valid(drawer)
+		and not prestige_controls.is_empty() and not is_instance_valid(service_help_panel))
 	expanded_help.clear()
 	if keep_scroll and rendered_help_view==help_view:
 		for key in inline_help:
@@ -574,7 +581,9 @@ func render(keep_scroll: bool = false) -> void:
 		close_stat_tip()
 	inline_help.clear()
 	rendered_help_view = help_view
-	drawer_close_button = null
+	if not preserve_prestige:
+		drawer_close_button = null
+		prestige_controls.clear()
 	live_labels.clear()
 	live_meters.clear()
 	action_controls.clear()
@@ -590,21 +599,25 @@ func render(keep_scroll: bool = false) -> void:
 	stock_controls.clear()
 	refresh_street = false
 	var previous := scroll.scroll_vertical if keep_scroll and is_instance_valid(scroll) else 0
-	var previous_ui := root_ui
-	root_ui = Control.new()
-	root_ui.size = Vector2(960,540)
-	add_child(root_ui)
+	if preserve_prestige:
+		for child in root_ui.get_children():
+			if child in [drawer,city,reputation_float,stat_tip]: continue
+			root_ui.remove_child(child)
+			child.queue_free()
+	else:
+		var previous_ui := root_ui
+		root_ui = Control.new()
+		root_ui.size = Vector2(960,540)
+		add_child(root_ui)
+		# The room's routes and animation clocks survive full UI rebuilds too.
+		if is_instance_valid(city): city.reparent(root_ui)
+		if is_instance_valid(previous_ui):
+			if is_instance_valid(reputation_float): reputation_float.reparent(root_ui)
+			remove_child(previous_ui)
+			previous_ui.queue_free()
 	# GUI hit testing follows sibling order, not the version's drawing z-index.
 	move_child($BuildVersion,get_child_count()-1)
 	$BuildVersion.set_process_input(false)
-	# A HUD rebuild must not rebuild the live room: its routes and animation
-	# clocks belong to the visible scene, not to buttons or management panels.
-	if is_instance_valid(city): city.reparent(root_ui)
-	if is_instance_valid(previous_ui):
-		# Keep the popup moving when a street refresh rebuilds the HUD.
-		if is_instance_valid(reputation_float): reputation_float.reparent(root_ui)
-		remove_child(previous_ui)
-		previous_ui.queue_free()
 	if not character_mode.is_empty() and not new_game_confirmation:
 		if is_instance_valid(city):
 			city.hide()
@@ -820,40 +833,43 @@ func render(keep_scroll: bool = false) -> void:
 		stay.add_theme_font_size_override("font_size",15)
 		stay.text = model.street.night_prep_text()
 		live_labels.append([stay,func() -> String: return model.street.night_prep_text()])
-	drawer = Control.new()
-	drawer.position = Vector2(570,54)
-	drawer.size = Vector2(380,422)
-	drawer.clip_contents = true
-	root_ui.add_child(drawer)
-	pane(drawer,Rect2(0,0,380,422),DARK)
-	pane(drawer,Rect2(14,42,352,1),EDGE,Color.TRANSPARENT)
 	var show_fridge: bool = fridge_open and not practicing and model.s.phase in ["plan","guided"]
-	var drawer_title: String = TAB_NAMES[tab].to_upper()
-	if tab==0 and not service_section.is_empty(): drawer_title = service_section.to_upper()
-	if tab==0 and service_section=="team":
-		drawer_title = {"hire":"HIRE FLOOR STAFF","hosts":"HOST SETTINGS"}.get(team_page,"TEAM")
-	if tab==0 and upgrades_open: drawer_title = "UPGRADES"
-	if practicing or model.s.phase not in ["plan","guided"]: drawer_title = "SHIFT DESK"
-	if show_fridge: drawer_title = "FRIDGE"
-	abs_text(drawer,Rect2(16,5,286,30),drawer_title,16,GOLD)
-	if not practicing and model.s.phase in ["plan","guided"]:
-		drawer_close_button = at_button(drawer,Rect2(313,0,59,44),"×",close_drawer_layer)
-		update_drawer_navigation()
-	scroll = ScrollContainer.new()
-	scroll.position = Vector2(14,52)
-	scroll.size = Vector2(352,358)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.follow_focus = true
-	scroll.scroll_deadzone = 8
-	drawer.add_child(scroll)
-	column = VBoxContainer.new()
-	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	column.add_theme_constant_override("separation",9)
-	scroll.add_child(column)
-	drawer.visible = drawer_open or practicing or model.s.phase != "plan"
+	if not preserve_prestige:
+		drawer = Control.new()
+		drawer.position = Vector2(570,54)
+		drawer.size = Vector2(380,422)
+		drawer.clip_contents = true
+		root_ui.add_child(drawer)
+		pane(drawer,Rect2(0,0,380,422),DARK)
+		pane(drawer,Rect2(14,42,352,1),EDGE,Color.TRANSPARENT)
+		var drawer_title: String = TAB_NAMES[tab].to_upper()
+		if tab==0 and not service_section.is_empty(): drawer_title = service_section.to_upper()
+		if tab==0 and service_section=="team":
+			drawer_title = {"hire":"HIRE FLOOR STAFF","hosts":"HOST SETTINGS"}.get(team_page,"TEAM")
+		if tab==0 and upgrades_open: drawer_title = "UPGRADES"
+		if practicing or model.s.phase not in ["plan","guided"]: drawer_title = "SHIFT DESK"
+		if show_fridge: drawer_title = "FRIDGE"
+		abs_text(drawer,Rect2(16,5,286,30),drawer_title,16,GOLD)
+		if not practicing and model.s.phase in ["plan","guided"]:
+			drawer_close_button = at_button(drawer,Rect2(313,0,59,44),"×",close_drawer_layer)
+			update_drawer_navigation()
+		scroll = ScrollContainer.new()
+		scroll.position = Vector2(14,52)
+		scroll.size = Vector2(352,358)
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		scroll.follow_focus = true
+		scroll.scroll_deadzone = 8
+		drawer.add_child(scroll)
+		column = VBoxContainer.new()
+		column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		column.add_theme_constant_override("separation",9)
+		scroll.add_child(column)
+		drawer.visible = drawer_open or practicing or model.s.phase != "plan"
 	var action_label := ""
 	var action: Callable
-	match "tutorial" if practicing else model.s.phase:
+	match "prestige_live" if preserve_prestige else "tutorial" if practicing else model.s.phase:
+		"prestige_live":
+			update_prestige_controls()
 		"tutorial":
 			tutorial_panel()
 		"plan":
@@ -968,9 +984,10 @@ func render(keep_scroll: bool = false) -> void:
 		abs_text(welcome,Rect2(24,59,500,30),"Estimated managed profit: "+cash(offline_notice)+" net.",21,TEAL)
 		abs_text(welcome,Rect2(24,96,500,26),"Demand and costs included · estimates in Journal",14,MUTED)
 		at_button(welcome,Rect2(24,142,512,40),"Back to the street",dismiss_offline,true)
-	if previous > 0: scroll.set_deferred("scroll_vertical",previous)
+	if preserve_prestige: root_ui.move_child(drawer,root_ui.get_child_count()-1)
+	elif previous > 0: scroll.set_deferred("scroll_vertical",previous)
 	if is_instance_valid(service_help_panel): service_help_panel.reparent(drawer,false)
-	if is_instance_valid(stat_tip): stat_tip.reparent(root_ui,false)
+	if is_instance_valid(stat_tip) and stat_tip.get_parent()!=root_ui: stat_tip.reparent(root_ui,false)
 	draw_event_overlay()
 	update_reputation_hud()
 
@@ -1817,6 +1834,33 @@ func confirm_new_season(expected: int) -> void:
 		show_tutorial_hint = false
 	render()
 
+func review_new_season() -> void:
+	# Review is a read, and stale input may arrive after a live event has begun.
+	if not Campaign.Prestige.quote(model.s).enabled or campaign_before_tuning!=null:
+		update_prestige_controls()
+		return
+	prestige_confirm = int(model.s.career.season)
+	render(true)
+
+func update_prestige_controls() -> void:
+	if not prestige_open or not drawer_open or tab!=3 or prestige_controls.is_empty(): return
+	if not is_instance_valid(prestige_controls.get("action")): return
+	var offer: Dictionary = Campaign.Prestige.quote(model.s)
+	var reason: String = offer.reason
+	if campaign_before_tuning!=null: reason = "Return to your main campaign before starting a season."
+	var enabled := reason.is_empty()
+	var status: String = "Prestige available · %d Legacy %s\nAwarded when you start the next season." % [offer.stars,"Star" if offer.stars==1 else "Stars"] if enabled else reason
+	if not enabled and model.s.street.event.has("remaining") and model.s.phase=="plan":
+		status += "\nEvent timers advance while venues trade."
+	prestige_controls.status.text = status
+	prestige_controls.status.add_theme_color_override("font_color",TEAL if enabled else PINK)
+	prestige_controls.action.disabled = not enabled
+	prestige_controls.action.tooltip_text = status
+	prestige_controls.reward.text = "FAREWELL REWARD · %d Legacy Stars" % offer.stars
+	prestige_controls.crew.text = "KEEP · %d colleagues, discovered talents, all paid service / audience / host training, guide training, Legacy Stars and career records." % offer.staff
+	var challenge: Dictionary = Campaign.Prestige.challenge(model.s)
+	prestige_controls.objectives.text = "\n".join(challenge.lines)+("\nObjective complete · +1 star at prestige" if challenge.complete else "\nFinish both goals for +1 star at prestige.") if not challenge.lines.is_empty() else "Relaxed season · no objective bonus."
+
 func prestige_panel() -> void:
 	var P = Campaign.Prestige
 	var career: Dictionary = model.s.career
@@ -1825,8 +1869,7 @@ func prestige_panel() -> void:
 	body("Season %d · %d Legacy Stars\n%s" % [career.season,career.stars,P.room_name(int(career.season))],TEAL,17)
 	var challenge: Dictionary = P.challenge(model.s)
 	body(challenge.name,GOLD,15)
-	for line in challenge.lines: body(line,WHITE,13)
-	if not challenge.lines.is_empty(): body("Objective complete · +1 star at prestige" if challenge.complete else "Finish both goals for +1 star at prestige.",TEAL,12)
+	prestige_controls.objectives = body("",TEAL,13)
 	body("NEXT FLAGSHIP · "+str(offer.room),GOLD,16)
 	var preview := TextureRect.new()
 	preview.texture = Art.texture("prestige-%d" % P.room(int(offer.next)))
@@ -1835,9 +1878,10 @@ func prestige_panel() -> void:
 	preview.custom_minimum_size = Vector2(0,184)
 	column.add_child(preview)
 	body("New architecture and a different counter layout. Renovations still earn capacity and equipment. Later Grand Lotus collections add their own floor inlays and honours.",MUTED,13)
-	body("FAREWELL REWARD · %d Legacy Stars" % offer.stars,GOLD,15)
-	body("1 for the festival · +1 for eight stage-3 venues · +1 for your season objective. Repeating a festival cannot pay twice.",WHITE,13)
-	if not offer.enabled: body(offer.reason,PINK,14)
+	prestige_controls.reward = body("",GOLD,15)
+	body("Complete the festival to unlock prestige and earn 1 star. Stars arrive when you start the next season.",WHITE,13)
+	body("BONUS STARS · Optional",GOLD,14)
+	body("+1 for all eight venues at stage 3 · +1 for both season objectives. You do not need every equipment upgrade. Repeating a festival cannot pay twice.",WHITE,13)
 	body("CHOOSE YOUR NEXT SEASON",GOLD,14)
 	for key in P.THEMES:
 		var theme: Dictionary = P.THEMES[key]
@@ -1847,17 +1891,21 @@ func prestige_panel() -> void:
 			body("Audience: %d%% local · %d%% tourist · %d%% nightlife" % theme.mix,MUTED,12)
 			var next_objective: Dictionary = P.challenge({"career":{"season":offer.next,"theme":key,"stats":P.defaults().stats}})
 			body("Next season objective · +1 star\n"+"\n".join(next_objective.lines) if not next_objective.lines.is_empty() else "Relaxed season · no objective bonus.",TEAL,12)
-	body("KEEP · %d colleagues, discovered talents, all paid service / audience / host training, guide training, Legacy Stars and career records." % offer.staff,WHITE,14)
+	prestige_controls.crew = body("",WHITE,14)
 	body("START FRESH · Day 1, one stage-1 flagship, %s and twelve drinks. Venues, equipment, old cash, unpaid tips, local reputation, visits and contracts reset. Returning crew need normal paid contracts and free positions." % cash(offer.cash),WHITE,14)
 	body("Your old street is archived before the new season is saved. AFK never starts a season for you.",MUTED,13)
 	if prestige_confirm==int(career.season):
 		body("Ready to leave this street? This starts a new run.",PINK,16)
-		var confirm := row_button("Archive street & start season %d" % offer.next,confirm_new_season.bind(prestige_confirm),true)
-		confirm.disabled = not offer.enabled or campaign_before_tuning!=null
+	prestige_controls.status = body("",TEAL,14)
+	prestige_controls.status.name = "PrestigeStatus"
+	# Stable height keeps the action under the pointer as the countdown changes.
+	prestige_controls.status.custom_minimum_size.y = 100
+	if prestige_confirm==int(career.season):
+		prestige_controls.action = row_button("Archive street & start season %d" % offer.next,confirm_new_season.bind(prestige_confirm),true)
 		row_button("Keep this street",func(): prestige_confirm = -1; render(true))
 	else:
-		var start := row_button("Review & start a new season",func(): prestige_confirm = int(career.season); render(true),true)
-		start.disabled = not offer.enabled or campaign_before_tuning!=null
+		prestige_controls.action = row_button("Review & start a new season",review_new_season,true)
+	prestige_controls.action.name = "PrestigeAction"
 	body("LEGACY BENEFITS · bounded permanent upgrades",GOLD,14)
 	for key in P.PERKS:
 		var perk: Dictionary = P.PERKS[key]
@@ -1868,6 +1916,7 @@ func prestige_panel() -> void:
 		buy.disabled = not quote.enabled or campaign_before_tuning!=null
 		body(perk.detail,MUTED,13)
 		if not quote.enabled: body(quote.reason,MUTED,12)
+	update_prestige_controls()
 	if not career.history.is_empty():
 		body("YOUR PREVIOUS STREETS",GOLD,14)
 		for previous in career.history:
@@ -3706,6 +3755,7 @@ func _process(delta: float) -> void:
 		update_time_meters()
 		update_bartender_hud()
 		update_bar_fine_controls()
+		update_prestige_controls()
 		live_seconds += minf(delta,1.0)
 		save_seconds += minf(delta,1.0)
 		if live_seconds >= 1.0:
@@ -3713,7 +3763,7 @@ func _process(delta: float) -> void:
 			update_lease_controls()
 			sync_event_badge()
 			if not is_instance_valid(fight) and not is_instance_valid(district): sync_upgrade_badge(true)
-			if refresh_street and model.s.phase in ["plan","guided","guided_choice","guided_report"] and not is_instance_valid(fight) and not is_instance_valid(district): render(true)
+			if refresh_street and model.s.phase in ["plan","guided","guided_choice","guided_report"] and not is_instance_valid(fight) and not is_instance_valid(district): render(true,true)
 			for entry in live_labels:
 				if is_instance_valid(entry[0]): entry[0].text = entry[1].call()
 		if save_seconds >= 15.0:

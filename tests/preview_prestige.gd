@@ -35,6 +35,22 @@ func run() -> void:
 	app.show_tutorial_hint = false
 	app.open_prestige()
 	await capture(app,"prestige-preview")
+	app.model.s.street.bars[5].stage = 1
+	app.model.s.street.bars[6].stage = 1
+	app.model.street.announce(4)
+	app.model.s.street.event.prepared = true
+	app.model.s.street.event.remaining = 14
+	await capture(app,"prestige-warning","Review & start")
+	app.model.street.start_event()
+	await capture(app,"prestige-active","Review & start")
+	app.model.street.finish_event()
+	await capture(app,"prestige-ready","Review & start")
+	app.prestige_confirm = 1
+	app.model.street.announce(4)
+	await capture(app,"prestige-confirm-blocked","Archive street")
+	app.model.s.street.event = {}
+	app.model.s.street.bars[5].stage = 3
+	app.model.s.street.bars[6].stage = 3
 	app.prestige_confirm = 1
 	await capture(app,"prestige-confirm","Archive street")
 	app.confirm_new_season(1)

@@ -989,6 +989,14 @@ Complete the Pattaya Kings Street Festival, then open **Empire → Seasons**. Yo
 keep playing your existing street indefinitely. A new season requires Review and
 a second **Archive street & start season** confirmation; AFK never presses it.
 
+You do not need every upgrade to prestige. Festival completion earns one star;
+all eight venues at stage three add a bonus star. Equipment completion is not
+required. The live status immediately above Review and final confirmation names
+anything temporarily blocking the reset. A warning countdown means the event
+is about to start; prestige stays locked until that event finishes, even if you
+paid for preparation. Event timers advance while venues trade. The button
+unlocks automatically when the blocker clears; Seasons keeps normal street time.
+
 You keep every colleague's paid service, audience and hosting training, named
 talents, guide training, Legacy Stars and career records. Old cash, unpaid tips,
 venues, equipment, local reputation, visits and contracts reset. The preview

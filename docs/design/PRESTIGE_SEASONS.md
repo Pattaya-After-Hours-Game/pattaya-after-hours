@@ -11,6 +11,14 @@ exact opening money. Review opens a second explicit confirmation. The festival
 must be complete, normal plan play active, and any event or AFK catch-up finished.
 Practice and tuning copies cannot reset a real campaign. AFK never prestiges.
 
+The status beside Review and confirmation names the current blocker. Event warnings
+show time until the event starts, active timed events show remaining trading
+seconds, and Rat Plague shows rats left. Paying for preparation does not bypass
+the restriction. The panel runs normal live time and updates eligibility without
+replacing the pressed button during routine HUD refreshes. Final confirmation
+revalidates the model. Festival eligibility and optional bonus stars are separate;
+buying all equipment is never a reset requirement.
+
 A new season starts on day one, with one stage-one flagship, twelve drinks and
 ฿1,500 plus any previously purchased Opening fund ranks. Initial campaigns still
 start with ฿228. Old cash, tips, property, equipment, contracts, local reputation,

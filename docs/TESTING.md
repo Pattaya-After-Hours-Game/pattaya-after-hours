@@ -1,5 +1,35 @@
 # Testing and release checks
 
+## Prestige controls — 7 December 2026
+
+The complete isolated `tools/test.sh` suite passed, including the existing save,
+UI, AFK and pacing checks. `tests/prestige_controls_check.gd` adds live warning →
+active → finished transitions, prepared-event gating, adjacent reason/action
+visibility, one-star eligibility with undeveloped venues, live objective rewards,
+untimed rat status, and stale Review/final confirmation rejection.
+
+Real mouse press/release crosses the normal automatic HUD refresh path while
+checking button identity, focus and scroll. An additional isolated replay of the
+supplied day-72 report completed 90 boundary-aligned pointer attempts without a
+lost click; the pre-fix reproduction lost nine. This stress result is not an
+estimate of normal user failure frequency.
+
+`tests/preview_prestige.gd` through `tools/preview-art.sh` was inspected at 960×540
+and an 844×390 requested window. Captures include warning, active, available,
+blocked confirmation, successful confirmation, returning crew and legacy benefits.
+The event explanation and action fit in the same visible panel.
+
+The production Web export was exercised in an isolated Chrome profile with a
+copy of the supplied day-72 report. Ordinary live ticks moved Songkran from warning
+to active to finished while the panel stayed open. Real pointer input opened
+Review and confirmed season two: one Legacy Star, one venue and all 29 colleagues
+in the career roster. IndexedDB retained the eight-venue pre-prestige archive.
+A fresh browser launch loaded season two, one star and 29 retained colleagues;
+the in-game debug export confirmed that state while paused on the menu.
+No original campaign or source report was modified. Physical mobile touch,
+Safari and Firefox remain unverified.
+
+
 ## AFK two-hour limit — 2 December 2026
 
 `afk_offline_check.gd` exercises the 7,200-second cap, one window across active

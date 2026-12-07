@@ -56,13 +56,23 @@ static func reward(s: Dictionary) -> int:
 	var all_built: bool = s.street.bars.size()==C.NAMES.size() and s.street.bars.all(func(b: Dictionary) -> bool: return int(b.stage)==3)
 	return 1+int(all_built)+int(challenge(s).complete)
 
+static func event_reason(event: Dictionary) -> String:
+	var name_text: String = C.EVENTS[int(event.id)][0]
+	if event.get("phase","")=="warning":
+		return "%s starts in %ds. Prestige unlocks after the event finishes." % [name_text,maxi(0,ceili(float(event.get("remaining",0))))]
+	if event.has("remaining"):
+		return "%s active · %ds of trading left. Finish the event to prestige." % [name_text,maxi(0,ceili(float(event.remaining)))]
+	if event.has("rats"):
+		return "%s · %d rats left. Clear them or use Events to close for the day." % [name_text,event.rats.size()]
+	return "Finish %s before starting a new season." % name_text
+
 static func quote(s: Dictionary) -> Dictionary:
 	var crew := gather(s)
 	var reason := ""
 	if s.get("practice",false) or s.phase!="plan": reason = "Return to the live street first."
 	elif not s.street.get("afk_catchup",{}).is_empty(): reason = "Finish catching up first."
 	elif not s.street.festival: reason = "Complete the Pattaya Kings Street Festival first."
-	elif not s.street.event.is_empty(): reason = "Finish the current street event first."
+	elif not s.street.event.is_empty(): reason = event_reason(s.street.event)
 	elif s.get("buffalo_derby",{}).get("visit",{}).get("phase")=="RACING": reason = "Finish the paid Buffalo Derby race first."
 	elif crew.roster.size()>MAX_ROSTER: reason = "The career roster is full."
 	var next := int(s.career.season)+1
