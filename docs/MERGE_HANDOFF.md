@@ -1,5 +1,13 @@
 # Current implementation and release handoff
 
+## Browser download delivery — 9 December 2026
+
+Production verification of v1.0.104 found the Pages worker exhausting its CPU
+allowance while pumping download chunks in JavaScript. The hosting worker now
+uses native `pipeTo` transfers and a `FixedLengthStream` to concatenate the
+existing payload pieces. The game files, save location and economy are unchanged.
+See [delivery verification](TESTING.md#browser-download-delivery--9-december-2026).
+
 ## Prestige control clarity — 7 December 2026
 
 The Seasons panel keeps the existing event gate and shows the named blocker with

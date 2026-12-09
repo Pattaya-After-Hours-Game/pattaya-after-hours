@@ -2,7 +2,7 @@
 const packages = __PACKAGES__;
 const history = __HISTORY__;
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.hostname === 'www.pattayakings.com') {
       url.hostname = 'pattayakings.com';
@@ -36,26 +36,20 @@ export default {
       await Promise.all(pieces.map(piece => piece.body?.cancel()));
       return new Response('Game payload unavailable. Reload to retry.', {status:503,headers:{'Cache-Control':'no-store'}});
     }
-    let index = 0;
-    let reader = pieces[0].body.getReader();
-    const stream = new ReadableStream({
-      async pull(controller) {
-        try {
-          while (index < pieces.length) {
-            const {done,value} = await reader.read();
-            if (!done) { controller.enqueue(value); return; }
-            reader.releaseLock();
-            index++;
-            if (index < pieces.length) reader = pieces[index].body.getReader();
-          }
-          controller.close();
-        } catch(error) { controller.error(error); }
-      },
-      async cancel(reason) {
-        await reader.cancel(reason);
-        for (let i = index+1; i < pieces.length; i++) await pieces[i].body.cancel(reason);
+    // Keep byte pumping in the runtime: per-chunk JavaScript can exhaust the
+    // Pages CPU allowance during a full game download. Enforce the exact size
+    // so an interrupted transfer cannot look like a successful shorter file.
+    const {readable,writable} = new FixedLengthStream(item.size);
+    ctx.waitUntil((async () => {
+      try {
+        for (let i = 0; i < pieces.length; i++) {
+          await pieces[i].body.pipeTo(writable, {preventClose:i < pieces.length-1});
+        }
+      } catch(error) {
+        await Promise.allSettled(pieces.filter(piece => !piece.body.locked).map(piece => piece.body.cancel(error)));
+        await writable.abort(error).catch(() => {});
       }
-    });
-    return new Response(stream, {headers,encodeBody:'manual'});
+    })());
+    return new Response(readable, {headers,encodeBody:'manual'});
   }
 };

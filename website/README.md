@@ -15,7 +15,9 @@ payloads. No accounts, analytics, mailing list, database or cloud saves.
   produces `dist/cloudflare/`: the WASM is gzip-compressed to about 10 MB and the
   PCK split into 20 MiB pieces. A small Pages Function streams these through the
   normal engine URLs with backpressure, without duplicating the whole payload in
-  worker memory. No R2 account, paid service purchase or separate origin is used.
+  worker memory. Native `pipeTo` transfers join the pieces through a
+  `FixedLengthStream`; avoid per-chunk JavaScript, which can exhaust the Pages CPU
+  allowance and truncate downloads. No R2 account, paid service purchase or separate origin is used.
   This transport uses Pages Functions request quotas; ordinary site assets stay static.
 - `tools/deploy-cloudflare.sh preview` uses the existing Wrangler login (or an
   explicitly configured Cloudflare token) and existing project

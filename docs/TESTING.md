@@ -46,6 +46,17 @@ and reopening from the notification. The production-duration build scheduled
 the reminder at the two-hour deadline and canceled it on an early return.
 Physical Android hardware remains unverified.
 
+## Browser download delivery — 9 December 2026
+
+Publishing v1.0.104 exposed truncated downloads on production: Cloudflare tail
+reported `exceededCpu` in the per-chunk JavaScript stream. Native `pipeTo`
+transfers through a `FixedLengthStream` now join the payload pieces with
+backpressure and enforce the advertised total length. The hosted preview passed
+`tools/test-web.py` and a fresh Chrome launch with an exported v1.0.104 debug
+report, paused startup menu and no engine/page errors. A repeated integrity run
+recorded successful worker outcomes with 0 ms WASM and 1 ms PCK CPU time.
+This changes the hosting transport only; game data and saved campaigns are untouched.
+
 ## Browser game and website — 2 December 2026
 
 The complete isolated `tools/test.sh` suite passed after the browser adapter,
