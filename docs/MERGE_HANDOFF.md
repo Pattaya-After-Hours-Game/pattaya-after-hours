@@ -11,8 +11,10 @@ from being discarded while surrounding street controls continue updating.
 
 The isolated full suite and desktop/short landscape previews passed. See
 [prestige control verification](TESTING.md#prestige-controls--7-december-2026).
-This change is prepared on `codex/prestige-controls`; it has not been published
-to the hosted browser game or native release downloads.
+Initially verified on `codex/prestige-controls` and integrated for release on
+9 December 2026. Native publication is tracked by the main release workflow;
+the browser deployment is tracked by the production `/build.json`. The earlier
+local Web build was a development artifact, not a hosted release.
 
 
 ## AFK two-hour limit — 2 December 2026
